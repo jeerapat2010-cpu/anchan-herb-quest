@@ -10,9 +10,10 @@ const THREE_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.mi
 
 const herbs = JSON.parse(read('src/data/herbs.json'));
 const quests = JSON.parse(read('src/data/quests.json'));
+const lessons = JSON.parse(read('src/data/lessons.json'));
 // ข้อมูลส่วนตรวจทาน (review) ใช้สำหรับผู้เชี่ยวชาญเท่านั้น ไม่ต้องใส่ในเกม
 const gameHerbs = Object.fromEntries(Object.entries(herbs).map(([k, { review, ...h }]) => [k, h]));
-const gameData = `const GAME_DATA=${JSON.stringify({ herbs: gameHerbs, quests })};`;
+const gameData = `const GAME_DATA=${JSON.stringify({ herbs: gameHerbs, quests, lessons })};`;
 
 function build(offline) {
   const three = offline

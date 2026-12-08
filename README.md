@@ -18,7 +18,8 @@ src/
   styles/main.css     หน้าตา UI
   js/main.js          โค้ดเกม (ฉาก ตัวละคร การเล่น)
   data/herbs.json     ฐานข้อมูลสมุนไพร  <- ผู้เชี่ยวชาญตรวจที่นี่
-  data/quests.json    ด่าน / โจทย์อาการ
+  data/quests.json    ด่าน / โจทย์อาการ แยกตามบท (garden, beach)
+  data/lessons.json   บทเรียนในห้องเรียน + คำถาม ที่ปลดล็อกสกิล
 vendor/three/         three.js r128 (MIT) สำหรับไฟล์ออฟไลน์
 tools/
   build.mjs           รวมทุกอย่างเป็นไฟล์เดียวใน dist/

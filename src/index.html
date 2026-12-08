@@ -4,97 +4,129 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>อัญชันนักปรุงยา</title>
-<meta name="claude:search" content="เกมผจญภัย 3 มิติบนเว็บ ผู้เล่นเป็นนักปรุงยาสาวผมม่วงชุดขาว ออกล่าสมุนไพรไทยบนเกาะสวนยามเย็นตามโจทย์อาการเจ็บป่วยแต่ละด่าน แล้วนำไปปรุงยาวิเศษในหม้อยาที่ศาลาไทย ระหว่างทางหลบหรือกระโดดเหยียบด้วงจอมซน เก็บหยดน้ำค้าง และปลดล็อกการ์ดความรู้สรรพคุณกับข้อควรระวังของสมุนไพร เล่นได้ทั้งคีย์บอร์ดและจอยสัมผัสบนมือถือ แนวเกมล่าสมบัติสะสมของแบบ 3D low-poly">
+<meta name="claude:search" content="เกมผจญภัยแฟนตาซี 3 มิติบนเว็บ ผู้เล่นเป็นนักปรุงยาสาวผมม่วงชุดขาว เดินทางตามแผนที่ผ่านสวนสมุนไพรและชายหาด เข้าห้องเรียนเพื่อปลดล็อกสกิล ล่าสมุนไพรไทยตามโจทย์อาการ ปรุงยาวิเศษ ต่อสู้มอนสเตอร์โรคร้ายและบอสใหญ่ มีเพลงประกอบ หน้าปกแบบ JRPG และการ์ดความรู้สรรพคุณกับข้อควรระวังของสมุนไพร เล่นได้ทั้งคีย์บอร์ดและจอยสัมผัสบนมือถือ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
 <!-- @inline-css src/styles/main.css -->
 </style>
 </head>
 <body>
-<div id="load">กำลังเตรียมสวนสมุนไพร…</div>
+<div id="load">กำลังเปิดประตูสู่หมู่เกาะสมุนไพร…</div>
 <canvas id="c"></canvas>
 <div class="hud" id="hud" style="display:none">
   <div class="pill" id="hearts"></div>
-  <div class="pill" id="lv">ด่าน 1/6</div>
+  <div class="pill" id="lv"></div>
   <div class="pill" id="time">2:00</div>
   <div class="sp"></div>
   <div class="pill"><span id="sc">0</span></div>
   <button class="ib" id="bookBtn" aria-label="สมุดสมุนไพร"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 5c3-1.5 5.5-1.5 8 0v15c-2.5-1.5-5-1.5-8 0zM20 5c-3-1.5-5.5-1.5-8 0v15c2.5-1.5 5-1.5 8 0z"/></svg></button>
-  <button class="ib" id="sndBtn" aria-label="เปิดปิดเสียง"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path id="sndW" d="M16 8a5 5 0 010 8M18.5 5.5a8.5 8.5 0 010 13"/></svg></button>
+  <button class="ib sndBtn" aria-label="เปิดปิดเสียง"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path class="sndW" d="M16 8a5 5 0 010 8M18.5 5.5a8.5 8.5 0 010 13"/></svg></button>
 </div>
 <div class="qp" id="quest"><b id="qT"></b><small id="qS"></small><div id="qList"></div><div class="go" id="qGo"></div></div>
-<canvas id="map" width="224" height="224"></canvas>
+<div id="boss"><span id="bossName"></span><div class="bar"><i id="bossHp"></i></div></div>
+<canvas id="map" width="216" height="216"></canvas>
 <div id="tag"></div>
 <div id="toast"></div>
 <div id="joy"><div id="knob"></div></div>
-<button id="jump" aria-label="กระโดด">กระโดด</button>
+<div id="pad">
+  <button class="sk" id="skPress" aria-label="ประคบร้อน"><span class="cd"></span>ประคบ<small>K</small></button>
+  <button class="sk" id="skShot" aria-label="ลูกยาสมุนไพร"><span class="cd"></span>ลูกยา<small>J</small></button>
+  <button class="sk" id="jump" aria-label="กระโดด">กระโดด<small>Space</small></button>
+</div>
 
 <div class="ov" id="title">
-  <div class="sheet ttl">
-    <p class="kick">เกมล่าสมบัติสมุนไพรไทย</p>
-    <h1>อัญชันนักปรุงยา</h1>
-    <p>ชาวบ้านรอบเกาะสวนสมุนไพรต่างไม่สบาย อัญชันนักปรุงยาฝึกหัดต้องออกตามหาสมุนไพรที่ถูกต้องตามอาการ แล้วนำกลับไปปรุงยาวิเศษในหม้อยาที่ศาลากลางสวน ให้ครบทั้ง 6 ตำรับก่อนตะวันลับฟ้า</p>
-    <button class="btn" id="startBtn">เริ่มผจญภัย</button>
-    <div class="keys" id="keys"><span>WASD หรือลูกศร เดิน</span><span>Space กระโดด</span><span>ลากเมาส์ หมุนกล้อง</span><span>เหยียบด้วงได้ 50 แต้ม</span></div>
+  <div id="sparks"></div>
+  <div class="logo">
+    <svg class="crest" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".5" stop-color="#f2c45a"/><stop offset="1" stop-color="#a8641a"/></linearGradient>
+      <radialGradient id="gm"><stop offset="0" stop-color="#e6d6ff"/><stop offset=".6" stop-color="#7a52e0"/><stop offset="1" stop-color="#3a1f8a"/></radialGradient></defs>
+      <circle cx="100" cy="100" r="86" fill="none" stroke="url(#gd)" stroke-width="4"/>
+      <circle cx="100" cy="100" r="74" fill="none" stroke="url(#gd)" stroke-width="1.5" stroke-dasharray="3 6"/>
+      <g fill="url(#gd)"><path d="M100 6l7 22h-14z"/><path d="M100 194l7-22h-14z"/><path d="M6 100l22-7v14z"/><path d="M194 100l-22-7v14z"/></g>
+      <g transform="translate(100 100)">
+        <g fill="url(#gm)" stroke="#f6dc8a" stroke-width="1.5"><path d="M0-58C16-40 16-18 0-8-16-18-16-40 0-58z"/><path d="M0-58C16-40 16-18 0-8-16-18-16-40 0-58z" transform="rotate(72)"/><path d="M0-58C16-40 16-18 0-8-16-18-16-40 0-58z" transform="rotate(144)"/><path d="M0-58C16-40 16-18 0-8-16-18-16-40 0-58z" transform="rotate(216)"/><path d="M0-58C16-40 16-18 0-8-16-18-16-40 0-58z" transform="rotate(288)"/></g>
+        <circle r="12" fill="#fff3b8"/><circle r="6" fill="#f2c45a"/>
+      </g>
+    </svg>
+    <h1>อัญชัน</h1>
+    <p class="sub">นักปรุงยาแห่งหมู่เกาะสมุนไพร</p>
+    <div class="line"></div>
+    <div class="press" id="press">แตะหรือกดปุ่มใดก็ได้เพื่อเริ่ม</div>
+    <div class="menu" id="menu">
+      <button class="mbtn" id="mStart">เริ่มการผจญภัย</button>
+      <button class="mbtn" id="mCred">เครดิต</button>
+      <button class="mbtn sndBtn" id="mSnd">เสียง: เปิด</button>
+    </div>
+  </div>
+  <div class="copy">ริเริ่มโดย ภก.จีรภัทร · สสจ.สมุทรปราการ</div>
+</div>
+
+<div class="ov hide" id="credits"><button class="ib" id="credX" aria-label="ปิดเครดิต"><svg viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="roll" id="roll">
+    <h2>อัญชัน</h2>
+    <p>นักปรุงยาแห่งหมู่เกาะสมุนไพร</p>
+    <h3>ผู้ริเริ่มโครงการและที่ปรึกษาด้านเนื้อหา</h3>
+    <p class="me">ภก.จีรภัทร</p><p>สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</p>
+    <h3>งานด้านเนื้อหา</h3><p>เภสัชกรรม · แพทย์แผนไทย · สมุนไพรไทย</p>
+    <h3>ออกแบบเกม ภาพ 3 มิติ และเพลงประกอบ</h3><p>น้องมายด์ ผู้ช่วย AI</p>
+    <h3>ตัวละคร</h3><p>อัญชัน นักปรุงยาฝึกหัด</p><p>ครูหมอยาบัวคำ · ครูหมอนวดสายใจ</p><p>และชาวหมู่เกาะสมุนไพรทุกคน</p>
+    <h3>เทคโนโลยี</h3><p>Three.js · Web Audio</p>
+    <h3>ข้อควรทราบ</h3><p style="max-width:30em;margin:0 auto">ความรู้ในเกมเป็นข้อมูลเบื้องต้นเพื่อการเรียนรู้<br>ก่อนใช้สมุนไพรควรปรึกษาแพทย์ เภสัชกร หรือแพทย์แผนไทย</p>
+    <h3 style="margin-top:60px">ขอบคุณที่ร่วมผจญภัย</h3>
   </div>
 </div>
 
-<div class="ov hide" id="intro">
-  <div class="sheet">
-    <p class="kick" id="iNo"></p>
-    <h2 id="iT"></h2>
-    <div class="patient"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#e9e0fb"/><circle cx="28" cy="24" r="10" fill="#ffd9bf"/><path d="M12 50c2-10 8-14 16-14s14 4 16 14" fill="#8e6fd0"/><circle cx="24" cy="23" r="1.6" fill="#333"/><circle cx="32" cy="23" r="1.6" fill="#333"/><path d="M24 29q4-2 8 0" stroke="#333" stroke-width="1.5" fill="none"/></svg><div><b id="iWho" style="font-family:Mitr;font-weight:500"></b><p id="iSym"></p></div></div>
-    <h3>ตำรับที่ต้องหา</h3>
-    <div id="iNeed"></div>
-    <p class="note">สมุนไพรบนเกาะมีหลายชนิดปะปนกัน เก็บผิดชนิดจะเสียเวลา 8 วินาที เก็บครบแล้วรีบกลับไปปรุงยาที่หม้อยาในศาลากลางสวน</p>
-    <div class="row"><button class="btn" id="iGo">ออกล่าสมุนไพร</button></div>
-  </div>
-</div>
+<div class="ov hide" id="mapov"><div class="sheet mapsheet">
+  <p class="kick">บันทึกการเดินทาง</p><h2>แผนที่หมู่เกาะสมุนไพร</h2>
+  <div class="nodes" id="nodes"></div>
+  <div class="row"><button class="btn ghost" id="mapBook">สมุดสมุนไพร</button><button class="btn ghost" id="mapTitle">หน้าปก</button></div>
+  <div style="text-align:center"><button class="lnk" id="mapReset">ล้างความคืบหน้าแล้วเริ่มใหม่</button></div>
+</div></div>
 
-<div class="ov hide" id="card">
-  <div class="sheet">
-    <div class="cardtop"><svg id="cIcon" viewBox="0 0 80 80"></svg><div><p class="kick">สมุดสมุนไพร</p><h2 id="cName"></h2><p class="sci" id="cSci"></p></div></div>
-    <span class="tag2" id="cPart"></span>
-    <h3>สรรพคุณ</h3><p id="cUse"></p>
-    <h3 class="w">ข้อควรระวัง</h3><p id="cWarn"></p>
-    <p class="fact" id="cFact"></p>
-    <p class="note">ความรู้เบื้องต้นเพื่อการเรียนรู้ ก่อนใช้สมุนไพรควรปรึกษาแพทย์ เภสัชกร หรือแพทย์แผนไทย</p>
-    <div class="row"><button class="btn alt" id="cGo">กลับไปที่สมุด</button></div>
-  </div>
-</div>
+<div class="ov hide" id="lesson"><div class="sheet" id="lessonBody"></div></div>
 
-<div class="ov hide" id="potion">
-  <div class="sheet">
-    <div class="cardtop"><svg viewBox="0 0 80 80" id="pIcon"></svg><div><p class="kick" id="pNo"></p><h2 id="pT"></h2></div></div>
-    <p id="pFor"></p>
-    <h3>ส่วนผสมในตำรับนี้</h3>
-    <div class="recipe" id="pRec"></div>
-    <p class="fact" id="pTip"></p>
-    <p class="note">ความรู้เบื้องต้นเพื่อการเรียนรู้ ก่อนใช้สมุนไพรควรปรึกษาแพทย์ เภสัชกร หรือแพทย์แผนไทย</p>
-    <div class="row"><button class="btn" id="pGo">ด่านต่อไป</button></div>
-  </div>
-</div>
+<div class="ov hide" id="intro"><div class="sheet">
+  <p class="kick" id="iNo"></p><h2 id="iT"></h2>
+  <div class="patient"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#e9e0fb"/><circle cx="28" cy="24" r="10" fill="#ffd9bf"/><path d="M12 50c2-10 8-14 16-14s14 4 16 14" fill="#8e6fd0"/><circle cx="24" cy="23" r="1.6" fill="#333"/><circle cx="32" cy="23" r="1.6" fill="#333"/><path d="M24 29q4-2 8 0" stroke="#333" stroke-width="1.5" fill="none"/></svg><div><b id="iWho" style="font-family:Mitr;font-weight:500"></b><p id="iSym"></p></div></div>
+  <h3 id="iNeedH">ตำรับที่ต้องหา</h3><div id="iNeed"></div>
+  <div class="foe" id="iFoe"></div>
+  <p class="note" id="iNote"></p>
+  <div class="row"><button class="btn" id="iGo">ออกเดินทาง</button></div>
+</div></div>
 
-<div class="ov hide" id="book">
-  <div class="sheet">
-    <h2>สมุดสมุนไพร</h2>
-    <p class="kick" id="bookSub"></p>
-    <div class="grid" id="grid"></div>
-    <div class="row"><button class="btn alt" id="bookClose">กลับไปเล่น</button></div>
-  </div>
-</div>
+<div class="ov hide" id="card"><div class="sheet">
+  <div class="cardtop"><svg id="cIcon" viewBox="0 0 80 80"></svg><div><p class="kick">สมุดสมุนไพร</p><h2 id="cName"></h2><p class="sci" id="cSci"></p></div></div>
+  <span class="tag2" id="cPart"></span>
+  <h3>สรรพคุณ</h3><p id="cUse"></p>
+  <h3 class="w">ข้อควรระวัง</h3><p id="cWarn"></p>
+  <p class="fact" id="cFact"></p>
+  <p class="note">ความรู้เบื้องต้นเพื่อการเรียนรู้ ก่อนใช้สมุนไพรควรปรึกษาแพทย์ เภสัชกร หรือแพทย์แผนไทย</p>
+  <div class="row"><button class="btn alt" id="cGo">กลับไปที่สมุด</button></div>
+</div></div>
 
-<div class="ov hide" id="end">
-  <div class="sheet">
-    <h2 id="eTitle" style="text-align:center"></h2>
-    <div class="stars" id="eStars"></div>
-    <div class="big" id="eScore"></div>
-    <div class="stat" id="eStat"></div>
-    <div class="row"><button class="btn" id="again">เล่นด่านนี้อีกครั้ง</button><button class="btn alt" id="eBook">เปิดสมุดสมุนไพร</button></div>
-    <div class="row" style="margin-top:10px"><button class="btn alt" id="restart" style="background:#7a6a8a">เริ่มใหม่ตั้งแต่ด่านแรก</button></div>
-  </div>
-</div>
+<div class="ov hide" id="potion"><div class="sheet">
+  <div class="cardtop"><svg viewBox="0 0 80 80" id="pIcon"></svg><div><p class="kick" id="pNo"></p><h2 id="pT"></h2></div></div>
+  <p id="pFor"></p>
+  <h3 id="pRecH">ส่วนผสมในตำรับนี้</h3><div class="recipe" id="pRec"></div>
+  <p class="fact" id="pTip"></p>
+  <p class="note">ความรู้เบื้องต้นเพื่อการเรียนรู้ ก่อนใช้สมุนไพรควรปรึกษาแพทย์ เภสัชกร หรือแพทย์แผนไทย</p>
+  <div class="row"><button class="btn" id="pGo">ไปต่อ</button></div>
+</div></div>
+
+<div class="ov hide" id="book"><div class="sheet">
+  <h2>สมุดสมุนไพร</h2><p class="kick" id="bookSub"></p>
+  <div class="grid" id="grid"></div>
+  <div class="row"><button class="btn alt" id="bookClose">ปิด</button></div>
+</div></div>
+
+<div class="ov hide" id="end"><div class="sheet">
+  <h2 id="eTitle" style="text-align:center"></h2>
+  <div class="stars" id="eStars"></div>
+  <div class="big" id="eScore"></div>
+  <div class="stat" id="eStat"></div>
+  <div class="row"><button class="btn" id="again">ลองด่านนี้อีกครั้ง</button><button class="btn alt" id="toMap">กลับแผนที่</button></div>
+</div></div>
 
 <!-- @three -->
 <script>
