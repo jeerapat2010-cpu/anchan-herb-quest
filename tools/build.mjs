@@ -1,0 +1,34 @@
+// รวมไฟล์ใน src/ เป็นเกม HTML ไฟล์เดียว
+//   node tools/build.mjs            -> dist/index.html (โหลด three.js จาก CDN) + dist/anchan-offline.html (ฝัง three.js เล่นได้ไม่ต้องต่อเน็ต)
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (p) => readFileSync(join(root, p), 'utf8');
+const THREE_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+
+const herbs = JSON.parse(read('src/data/herbs.json'));
+const quests = JSON.parse(read('src/data/quests.json'));
+// ข้อมูลส่วนตรวจทาน (review) ใช้สำหรับผู้เชี่ยวชาญเท่านั้น ไม่ต้องใส่ในเกม
+const gameHerbs = Object.fromEntries(Object.entries(herbs).map(([k, { review, ...h }]) => [k, h]));
+const gameData = `const GAME_DATA=${JSON.stringify({ herbs: gameHerbs, quests })};`;
+
+function build(offline) {
+  const three = offline
+    ? `<script>${read('vendor/three/three.min.js')}</script>`
+    : `<script src="${THREE_CDN}"></script>`;
+  return read('src/index.html')
+    .replace(/<!-- @inline-css (\S+) -->\n?/, (_, f) => read(f))
+    .replace(/<!-- @inline-js (\S+) -->\n?/, (_, f) => read(f))
+    .replace('<!-- @game-data -->', () => gameData)
+    .replace('<!-- @three -->', () => three);
+}
+
+mkdirSync(join(root, 'dist'), { recursive: true });
+for (const [name, offline] of [['index.html', false], ['anchan-offline.html', true]]) {
+  const html = build(offline);
+  if (html.includes('<!-- @')) throw new Error(`ยังมี placeholder ค้างใน ${name}`);
+  writeFileSync(join(root, 'dist', name), html);
+  console.log(`dist/${name}  ${(html.length / 1024).toFixed(1)} KB`);
+}

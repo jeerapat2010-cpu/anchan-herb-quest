@@ -1,0 +1,12 @@
+{
+  "name": "anchan-herb-quest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "อัญชันนักปรุงยา เกมผจญภัย 3 มิติ สมุนไพรไทย",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "herbs:csv": "node tools/herbs-to-csv.mjs"
+  },
+  "license": "UNLICENSED"
+}

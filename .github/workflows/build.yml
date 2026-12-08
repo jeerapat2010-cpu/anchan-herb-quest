@@ -1,0 +1,19 @@
+name: build
+on:
+  push:
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm run build && npm run herbs:csv
+      - name: ตรวจว่า dist/ และ CSV อัปเดตตาม src/ แล้ว
+        run: git diff --exit-code -- dist docs/herbs-review.csv || (echo "รัน npm run build && npm run herbs:csv แล้ว commit ใหม่" && exit 1)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anchan-game
+          path: dist/
