@@ -188,6 +188,7 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
       <button class="mbtn" id="mStart">เริ่มการผจญภัย</button>
       <button class="mbtn" id="mCred">เครดิต</button>
       <button class="mbtn sndBtn" id="mSnd">เสียง: เปิด</button>
+      <button class="mbtn" id="mQual">ภาพ: สูง</button>
     </div>
   </div>
   <div class="copy">ริเริ่มโดย ภก.จีรภัทร · สสจ.สมุทรปราการ</div>
@@ -270,6 +271,7 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
 const GAME_DATA={"herbs":{"fa":{"name":"ฟ้าทะลายโจร","sci":"Andrographis paniculata (Burm.f.) Nees","part":"ส่วนที่ใช้: ใบ และส่วนเหนือดิน","col":"#3f9a3a","short":"ใช้บรรเทาเจ็บคอและอาการหวัด","use":"บรรเทาอาการเจ็บคอ และอาการของโรคหวัด เช่น ไข้ ปวดเมื่อย รวมถึงบรรเทาอาการท้องเสียแบบไม่ติดเชื้อ","warn":"ห้ามใช้ในหญิงตั้งครรภ์และหญิงให้นมบุตร อาจเกิดผื่นแพ้หรือลมพิษ ระวังในผู้ที่ใช้ยาลดความดันหรือยาต้านการแข็งตัวของเลือด หากใช้ 3 วันแล้วอาการไม่ดีขึ้นควรพบแพทย์","fact":"รสขมจัดมาก ตำราแพทย์แผนไทยจัดเป็นยารสขมเย็น สารสำคัญคือกลุ่มแลคโตน เช่น แอนโดรกราโฟไลด์"},"kamin":{"name":"ขมิ้นชัน","sci":"Curcuma longa L.","part":"ส่วนที่ใช้: เหง้า","col":"#ef8a12","short":"ใช้บรรเทาท้องอืด ท้องเฟ้อ อาหารไม่ย่อย","use":"บรรเทาอาการท้องอืด ท้องเฟ้อ แน่นจุกเสียด และอาการอาหารไม่ย่อย","warn":"ห้ามใช้ในผู้ที่มีท่อน้ำดีอุดตัน ระวังในผู้ที่มีนิ่วในถุงน้ำดี และผู้ที่ใช้ยาต้านการแข็งตัวของเลือดหรือยาต้านเกล็ดเลือด","fact":"สีเหลืองส้มของขมิ้นชันมาจากสารเคอร์คูมิน (curcumin)"},"khing":{"name":"ขิง","sci":"Zingiber officinale Roscoe","part":"ส่วนที่ใช้: เหง้า","col":"#c99a52","short":"ใช้บรรเทาคลื่นไส้อาเจียน เมารถเมาเรือ และท้องอืด","use":"บรรเทาอาการคลื่นไส้อาเจียน เช่น เมารถ เมาเรือ และช่วยขับลม บรรเทาอาการท้องอืดท้องเฟ้อ","warn":"อาจทำให้แสบร้อนกลางอก ระวังในผู้ที่ใช้ยาต้านการแข็งตัวของเลือด และผู้ที่มีนิ่วในถุงน้ำดี","fact":"ความเผ็ดร้อนของขิงมาจากสารกลุ่มจินเจอรอล (gingerols) ซึ่งเปลี่ยนเป็นโชกาออลเมื่อขิงถูกทำให้แห้ง"},"aloe":{"name":"ว่านหางจระเข้","sci":"Aloe vera (L.) Burm.f.","part":"ส่วนที่ใช้: วุ้นในใบ","col":"#6fb08c","short":"วุ้นใช้ทาแผลไฟไหม้ น้ำร้อนลวกเล็กน้อย","use":"ใช้ทาภายนอก บรรเทาแผลไฟไหม้ น้ำร้อนลวกที่ไม่รุนแรง และผิวไหม้แดด","warn":"ล้างยางสีเหลืองบริเวณเปลือกออกให้หมดก่อนใช้ เพราะระคายเคืองผิว ควรทดสอบการแพ้ที่ท้องแขนก่อน และไม่ใช้กับแผลลึกหรือแผลติดเชื้อ","fact":"ควรเลือกใบล่างสุดของต้น เพราะเป็นใบแก่ที่มีวุ้นมาก"},"buabok":{"name":"บัวบก","sci":"Centella asiatica (L.) Urb.","part":"ส่วนที่ใช้: ใบ และทั้งต้น","col":"#5cc04a","short":"ใช้ช่วยสมานแผล ตำรายาไทยใช้แก้ช้ำใน","use":"ช่วยสมานแผลเมื่อใช้ภายนอกในรูปครีมหรือเจลสารสกัด ตำรายาไทยใช้แก้อาการช้ำใน","warn":"บางคนแพ้ เกิดผื่นคันเมื่อทา ไม่ควรดื่มน้ำบัวบกปริมาณมากติดต่อกันเป็นเวลานาน ผู้ที่มีโรคตับควรปรึกษาแพทย์ก่อนใช้","fact":"สารสำคัญที่ช่วยเรื่องแผลคือกลุ่มไตรเทอร์พีน เช่น เอเชียติโคไซด์ (asiaticoside)"},"takrai":{"name":"ตะไคร้","sci":"Cymbopogon citratus (DC.) Stapf","part":"ส่วนที่ใช้: ลำต้นและเหง้า","col":"#a8d050","short":"ใช้ขับลม บรรเทาท้องอืดท้องเฟ้อ","use":"ขับลม บรรเทาอาการท้องอืด ท้องเฟ้อ แน่นจุกเสียด ตำรายาไทยใช้ขับปัสสาวะ และเป็นส่วนผสมในลูกประคบ","warn":"ใช้ในปริมาณพอเหมาะ หญิงตั้งครรภ์ควรหลีกเลี่ยงการดื่มน้ำตะไคร้เข้มข้นในปริมาณมาก","fact":"ตะไคร้หอม (Cymbopogon nardus) เป็นคนละชนิดกับตะไคร้แกง น้ำมันของตะไคร้หอมนิยมใช้ไล่ยุง"},"senna":{"name":"มะขามแขก","sci":"Senna alexandrina Mill.","part":"ส่วนที่ใช้: ใบ และฝัก","col":"#e8c51c","short":"เป็นยาระบาย ใช้แก้ท้องผูก","use":"เป็นยาระบาย บรรเทาอาการท้องผูก","warn":"ห้ามใช้ในหญิงตั้งครรภ์ ผู้ที่มีภาวะลำไส้อุดตัน หรือปวดท้องโดยไม่ทราบสาเหตุ อาจทำให้ปวดมวนท้อง ไม่ควรใช้ติดต่อกันนานเพราะลำไส้อาจชินยา","fact":"ฤทธิ์ระบายมาจากสารกลุ่มแอนทราควิโนน คือ เซนโนไซด์ (sennosides)"},"plai":{"name":"ไพล","sci":"Zingiber montanum (J.Koenig) Link ex A.Dietr.","part":"ส่วนที่ใช้: เหง้า","col":"#d9a92a","short":"ใช้ภายนอก บรรเทาปวดเมื่อย เคล็ดขัดยอก","use":"ใช้ภายนอกในรูปครีม น้ำมันไพล หรือลูกประคบ บรรเทาอาการปวดเมื่อยกล้ามเนื้อ เคล็ดขัดยอก และฟกช้ำ","warn":"ห้ามทาบริเวณแผลเปิด เยื่อบุ หรือรอบดวงตา หากมีผื่นหรือระคายเคืองให้หยุดใช้","fact":"ไพลเป็นสมุนไพรหลักในลูกประคบสมุนไพรของการนวดไทย"}},"quests":{"garden":[{"t":"ยาวิเศษแก้เจ็บคอ","who":"คุณตาเย็น","sym":"เป็นหวัด เจ็บคอ มีไข้ต่ำๆ มาสองวัน","need":{"fa":3},"potion":"ยาฟ้าทะลายโจร","pc":"#3f9a3a","foe":["เชื้อหวัดจอมไอ","#79c84a"],"tip":"ถ้ามีไข้สูง หายใจลำบาก หรือใช้แล้ว 3 วันอาการไม่ดีขึ้น ควรไปพบแพทย์"},{"t":"ยาขับลมสีทอง","who":"ป้าแก้ว","sym":"กินอิ่มเกินไป ท้องอืด ท้องเฟ้อ แน่นจุกเสียด","need":{"kamin":1,"khing":1,"takrai":1},"potion":"ยาขับลมสมุนไพร","pc":"#ef8a12","foe":["ภูตลมท้องอืด","#a98cf0"],"tip":"ขมิ้นชัน ขิง และตะไคร้ ต่างก็ช่วยขับลม บรรเทาท้องอืดได้ หากปวดท้องรุนแรง ปวดไม่หาย หรืออาเจียนเป็นเลือด ต้องรีบพบแพทย์"},{"t":"ครีมสมานแผล","who":"น้องภูมิ","sym":"หกล้มเข่าถลอก ล้างแผลสะอาดแล้ว อยากให้แผลหายไว","need":{"buabok":2},"potion":"ครีมบัวบก","pc":"#5cc04a","foe":["เชื้อร้ายแผลสกปรก","#b98a4a"],"tip":"ทำความสะอาดแผลก่อนเสมอ หากแผลบวมแดง มีหนอง หรือมีไข้ อาจติดเชื้อ ควรพบแพทย์"},{"t":"ลูกประคบวิเศษ","who":"คุณยายบุญมา","sym":"ปวดเมื่อยหลังและไหล่ กล้ามเนื้อตึงจากการทำสวนทั้งวัน","need":{"plai":2,"kamin":1,"takrai":1},"potion":"ลูกประคบสมุนไพร","pc":"#d9a92a","foe":["ปีศาจปวดเมื่อย","#e2675a"],"tip":"ลูกประคบมีไพลเป็นหลัก ร่วมกับขมิ้นชัน ตะไคร้ ผิวมะกรูด และการบูร ห้ามประคบบนแผลเปิด ไม่ควรประคบร้อนในอาการอักเสบเฉียบพลันช่วง 24 ชั่วโมงแรก และระวังในผู้ป่วยเบาหวานที่รับรู้ความร้อนได้น้อย"}],"beach":[{"t":"ยาวิเศษกันเมาเรือ","who":"น้องต้นกล้า","sym":"กำลังจะนั่งเรือไปเกาะข้างๆ แต่เมาเรือ คลื่นไส้ทุกครั้ง","need":{"khing":2},"potion":"น้ำขิงอุ่น","pc":"#c99a52","foe":["ภูตคลื่นเหียน","#4fc8c0"],"tip":"ดื่มน้ำขิงหรือกินขิงก่อนออกเดินทางประมาณครึ่งถึงหนึ่งชั่วโมง ช่วยลดอาการคลื่นไส้จากการเมารถเมาเรือ"},{"t":"เจลคลายแดดเผา","who":"พี่ฝ้าย ไกด์นำเที่ยว","sym":"ตากแดดทั้งวัน ผิวแขนแดง แสบร้อน ไม่มีตุ่มพอง","need":{"aloe":2},"potion":"เจลว่านหางจระเข้","pc":"#6fb08c","foe":["ภูตแดดเผา","#ff9a3c"],"tip":"ให้ล้างหรือประคบผิวด้วยน้ำเย็นสะอาดก่อน แล้วจึงทาวุ้นว่าน หลีกเลี่ยงแดดจัดช่วงสายถึงบ่าย ถ้าผิวพองมาก มีไข้ หรือเวียนศีรษะ ต้องพบแพทย์"},{"t":"ยาระบายชาวเล","who":"ลุงทองชาวประมง","sym":"ออกเรือหลายวัน กินผักน้อย ท้องผูกไม่ถ่ายมา 4 วัน","need":{"senna":2},"potion":"ชามะขามแขก","pc":"#e8c51c","foe":["ภูตลำไส้ขี้เกียจ","#9b7a4a"],"tip":"ดื่มน้ำให้พอ กินผักผลไม้ที่มีใยอาหาร และขยับร่างกาย ใช้ยาระบายเป็นครั้งคราวเท่านั้น หากท้องผูกเรื้อรัง ปวดท้องมาก หรือถ่ายเป็นเลือด ต้องพบแพทย์"},{"boss":true,"t":"ศึกจอมมารหวัดเจ็บคอ","who":"ชาวหมู่บ้านริมหาด","sym":"จอมมารหวัดเจ็บคอบุกชายหาด ปล่อยละอองไอไปทั่ว ชาวบ้านล้มป่วยกันทั้งหมู่บ้าน","potion":"ชัยชนะเหนือจอมมารหวัด","pc":"#79c84a","foe":["จอมมารหวัดเจ็บคอ","#7bbf3a"],"tip":"ป้องกันหวัดได้ด้วยการล้างมือบ่อยๆ สวมหน้ากากอนามัยเมื่อป่วยหรืออยู่ในที่แออัด พักผ่อนให้พอ ฟ้าทะลายโจรช่วยบรรเทาอาการหวัดได้ แต่ไม่ใช่ยาป้องกันและไม่ใช่วัคซีน หากไข้สูง หอบเหนื่อย หรืออาการไม่ดีขึ้น ต้องพบแพทย์"}]},"lessons":[{"t":"รสยาไทย","teacher":"ครูหมอยาบัวคำ","skill":"shot","col":"#5b8f3a","pts":["ตำราการแพทย์แผนไทยแบ่งรสยาเป็น 9 รส คือ ฝาด หวาน เมาเบื่อ ขม เผ็ดร้อน มัน หอมเย็น เค็ม และเปรี้ยว (บางตำรานับรสจืดเพิ่ม)","รสขม เช่น ฟ้าทะลายโจร บอระเพ็ด ใช้แก้ไข้ บำรุงน้ำดี","รสเผ็ดร้อน เช่น ขิง ข่า พริกไทย ช่วยขับลม แก้ท้องอืดท้องเฟ้อ","รสฝาด ช่วยสมานแผล แก้ท้องเสีย"],"quiz":[{"q":"ฟ้าทะลายโจรจัดเป็นยารสใด","o":["รสขม","รสหวาน","รสเค็ม"],"a":0,"why":"ฟ้าทะลายโจรรสขมจัด จัดเป็นยารสขม ใช้แก้ไข้"},{"q":"ถ้าท้องอืดท้องเฟ้อ ควรเลือกยารสใด","o":["รสเปรี้ยว","รสเผ็ดร้อน","รสเค็ม"],"a":1,"why":"ยารสเผ็ดร้อน เช่น ขิง ช่วยขับลม บรรเทาท้องอืด"},{"q":"รสฝาดมีสรรพคุณเด่นเรื่องใด","o":["ขับลม","บำรุงไขมัน","สมานแผล แก้ท้องเสีย"],"a":2,"why":"รสฝาดช่วยสมานแผลและแก้ท้องเสีย เช่น เปลือกมังคุด"}]},{"t":"ลูกประคบและการนวดไทย","teacher":"ครูหมอนวดสายใจ","skill":"press","col":"#d9772a","pts":["ลูกประคบใช้ความร้อนร่วมกับตัวยาสมุนไพร ช่วยลดปวดเมื่อยและคลายกล้ามเนื้อ","ส่วนผสมหลักคือไพล ร่วมกับขมิ้นชัน ตะไคร้ ผิวมะกรูด ใบมะขาม การบูร และเกลือ","ก่อนประคบต้องทดสอบความร้อนที่ท้องแขนก่อนเสมอ","ไม่ควรประคบร้อนบริเวณที่บวม แดง ร้อน จากการอักเสบเฉียบพลันใน 24 ชั่วโมงแรก ให้ประคบเย็นก่อน"],"quiz":[{"q":"สมุนไพรหลักในลูกประคบคืออะไร","o":["มะขามแขก","ไพล","ว่านหางจระเข้"],"a":1,"why":"ไพลเป็นสมุนไพรหลักของลูกประคบ ช่วยลดปวดเมื่อยและฟกช้ำ"},{"q":"ข้อเท้าแพลงใหม่ๆ บวมแดงใน 24 ชั่วโมงแรก ควรทำอย่างไร","o":["ประคบเย็นก่อน","ประคบร้อนทันที","นวดแรงๆ"],"a":0,"why":"ช่วงอักเสบเฉียบพลันควรประคบเย็นก่อน ถ้าประคบร้อนจะบวมมากขึ้น"},{"q":"ก่อนประคบ ควรทดสอบความร้อนที่ใด","o":["หน้าผาก","ไม่ต้องทดสอบ","ท้องแขน"],"a":2,"why":"ทดสอบที่ท้องแขนก่อน เพื่อป้องกันผิวไหม้พอง"}]}]};
 {
 const $=s=>document.querySelector(s);
+const gaEvent=(n,p)=>{try{if(window.gtag)window.gtag('event',n,p||{})}catch(e){}};
 if(!window.THREE){$('#load').textContent='โหลดเกมไม่สำเร็จ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่';throw 0}
 const HERBS=GAME_DATA.herbs;
 const HK=Object.keys(HERBS);
@@ -290,13 +292,45 @@ if(isTouch)document.body.classList.add('touch');
 
 /* ---------- renderer & scene ---------- */
 const cv=$('#c');
+const QSET={high:{name:'สูง',pr:2,shadow:2048,post:true,msaa:4,grass:1,tex:2048},mid:{name:'กลาง',pr:1.5,shadow:1024,post:true,msaa:0,grass:.7,tex:1024},low:{name:'ประหยัด',pr:1,shadow:1024,post:false,msaa:0,grass:.45,tex:1024}};
+let quality=(()=>{try{return localStorage.getItem('anchan-quality')}catch(e){}})();if(!QSET[quality])quality=isTouch?'mid':'high';
+const QS=()=>QSET[quality];
 const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,isTouch?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,QS().pr));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.fog=new THREE.Fog('#f4c08e',70,210);
 const camera=new THREE.PerspectiveCamera(55,1,.1,1200);
-function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<innerHeight?70:55;camera.updateProjectionMatrix()}
-addEventListener('resize',resize);resize();
+function resize(){renderer.setSize(innerWidth,innerHeight,false);sizePost();camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<innerHeight?70:55;camera.updateProjectionMatrix()}
+/* post-processing: bloom + FXAA + color grade + vignette */
+const post={};
+const fsCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1),fsScene=new THREE.Scene(),fsQuad=new THREE.Mesh(new THREE.PlaneGeometry(2,2));fsQuad.frustumCulled=false;fsScene.add(fsQuad);
+const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
+const fsMat=(u,f)=>new THREE.ShaderMaterial({uniforms:u,vertexShader:VS,fragmentShader:f,depthTest:false,depthWrite:false});
+const brightM=fsMat({t:{value:null},th:{value:.78}},'uniform sampler2D t;uniform float th;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(th,th+.3,l),1.);}');
+const blurM=fsMat({t:{value:null},d:{value:new THREE.Vector2()}},'uniform sampler2D t;uniform vec2 d;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb*.227027;c+=(texture2D(t,vUv+d*1.3846).rgb+texture2D(t,vUv-d*1.3846).rgb)*.3162162;c+=(texture2D(t,vUv+d*3.2308).rgb+texture2D(t,vUv-d*3.2308).rgb)*.0702703;gl_FragColor=vec4(c,1.);}');
+const finalM=fsMat({t:{value:null},b:{value:null},bs:{value:.6},px:{value:new THREE.Vector2()},fx:{value:1}},`uniform sampler2D t,b;uniform float bs,fx;uniform vec2 px;varying vec2 vUv;
+const vec3 LU=vec3(.299,.587,.114);
+vec3 fxaa(vec2 uv){vec3 nw=texture2D(t,uv+vec2(-1.,-1.)*px).rgb,ne=texture2D(t,uv+vec2(1.,-1.)*px).rgb,sw=texture2D(t,uv+vec2(-1.,1.)*px).rgb,se=texture2D(t,uv+vec2(1.,1.)*px).rgb,m=texture2D(t,uv).rgb;
+ float a=dot(nw,LU),bb=dot(ne,LU),c=dot(sw,LU),d=dot(se,LU),l=dot(m,LU),mn=min(l,min(min(a,bb),min(c,d))),mx=max(l,max(max(a,bb),max(c,d)));
+ vec2 dir=vec2(-((a+bb)-(c+d)),(a+c)-(bb+d));float rd=max((a+bb+c+d)*.03125,1./128.);float rc=1./(min(abs(dir.x),abs(dir.y))+rd);dir=clamp(dir*rc,vec2(-8.),vec2(8.))*px;
+ vec3 A=.5*(texture2D(t,uv+dir*(-1./6.)).rgb+texture2D(t,uv+dir*(1./6.)).rgb);vec3 B=A*.5+.25*(texture2D(t,uv-dir*.5).rgb+texture2D(t,uv+dir*.5).rgb);float lb=dot(B,LU);return (lb<mn||lb>mx)?A:B;}
+void main(){vec3 c=fx>.5?fxaa(vUv):texture2D(t,vUv).rgb;c+=texture2D(b,vUv).rgb*bs;
+ c=c-max(c-.85,0.)*.55;float l=dot(c,LU);c=mix(vec3(l),c,1.12);c=(c-.5)*1.04+.5;
+ float v=smoothstep(.95,.3,length((vUv-.5)*vec2(1.1,1.)));c*=mix(.72,1.,v);gl_FragColor=vec4(clamp(c,0.,1.),1.);}`);
+function makeRT(w,h,ms){const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat};if(ms&&renderer.capabilities.isWebGL2&&THREE.WebGLMultisampleRenderTarget){const r=new THREE.WebGLMultisampleRenderTarget(w,h,o);r.samples=ms;return r}return new THREE.WebGLRenderTarget(w,h,o)}
+function sizePost(){['main','a','b'].forEach(k=>{if(post[k]){post[k].dispose();post[k]=null}});if(!QS().post)return;
+ const pr=renderer.getPixelRatio(),w=Math.max(2,Math.floor(innerWidth*pr)),h=Math.max(2,Math.floor(innerHeight*pr));
+ post.main=makeRT(w,h,QS().msaa);post.ms=post.main.isWebGLMultisampleRenderTarget;post.a=makeRT(Math.ceil(w/3),Math.ceil(h/3));post.b=makeRT(Math.ceil(w/3),Math.ceil(h/3));
+ finalM.uniforms.px.value.set(1/w,1/h);finalM.uniforms.fx.value=post.ms?0:1}
+function render(){if(!QS().post||!post.main){renderer.setRenderTarget(null);renderer.render(scene,camera);return}
+ renderer.setRenderTarget(post.main);renderer.render(scene,camera);
+ fsQuad.material=brightM;brightM.uniforms.t.value=post.main.texture;renderer.setRenderTarget(post.a);renderer.render(fsScene,fsCam);
+ for(let i=0;i<2;i++){fsQuad.material=blurM;blurM.uniforms.t.value=post.a.texture;blurM.uniforms.d.value.set((1+i*1.5)/post.a.width,0);renderer.setRenderTarget(post.b);renderer.render(fsScene,fsCam);
+  blurM.uniforms.t.value=post.b.texture;blurM.uniforms.d.value.set(0,(1+i*1.5)/post.a.height);renderer.setRenderTarget(post.a);renderer.render(fsScene,fsCam)}
+ fsQuad.material=finalM;finalM.uniforms.t.value=post.main.texture;finalM.uniforms.b.value=post.a.texture;renderer.setRenderTarget(null);renderer.render(fsScene,fsCam)}
+function applyQuality(q){quality=q;try{localStorage.setItem('anchan-quality',q)}catch(e){}renderer.setPixelRatio(Math.min(devicePixelRatio,QS().pr));
+ sun.shadow.mapSize.set(QS().shadow,QS().shadow);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}resize();if(curTheme){const t=curTheme;curTheme=null;buildWorld(t)}const b=document.getElementById('mQual');if(b)b.textContent='ภาพ: '+QS().name}
+addEventListener('resize',resize);
 const sunDir=new THREE.Vector3();
 const skyU={sd:{value:sunDir},top:{value:new THREE.Color()},mid:{value:new THREE.Color()},hor:{value:new THREE.Color()}};
 scene.add(new THREE.Mesh(new THREE.SphereGeometry(500,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:skyU,
@@ -304,30 +338,44 @@ scene.add(new THREE.Mesh(new THREE.SphereGeometry(500,32,16),new THREE.ShaderMat
  fragmentShader:'uniform vec3 sd,top,mid,hor;varying vec3 p;void main(){float h=p.y;vec3 c=mix(mid,top,smoothstep(.05,.6,h));c=mix(hor,c,smoothstep(-.05,.12,h));float s=max(dot(p,sd),0.);c+=vec3(1.,.9,.65)*pow(s,300.)*1.5+vec3(1.,.65,.35)*pow(s,8.)*.4;gl_FragColor=vec4(c,1.);}'})));
 const hemi=new THREE.HemisphereLight('#ffe0c8','#4c6b3c',.78);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffc98f',1.05);sun.castShadow=true;
-sun.shadow.mapSize.set(isTouch?1024:2048,isTouch?1024:2048);
-Object.assign(sun.shadow.camera,{left:-52,right:52,top:52,bottom:-52,near:1,far:200});sun.shadow.bias=-.0008;scene.add(sun);
-const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8,flatShading:true},o));
+sun.shadow.mapSize.set(QS().shadow,QS().shadow);
+Object.assign(sun.shadow.camera,{left:-52,right:52,top:52,bottom:-52,near:1,far:220});sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;scene.add(sun);scene.add(sun.target);
+let shadowSpan=52;function setShadowSpan(v){if(v===shadowSpan)return;shadowSpan=v;Object.assign(sun.shadow.camera,{left:-v,right:v,top:v,bottom:-v});sun.shadow.camera.updateProjectionMatrix()}
+resize();
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.75,flatShading:false},o));
+const F=(c,o={})=>M(c,Object.assign({flatShading:true},o));
 const S=(c,o={})=>M(c,Object.assign({flatShading:false,roughness:.55},o));
 const mesh=(geo,mat,x=0,y=0,z=0,cast=true)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;return m};
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const sc2=document.createElement('canvas');sc2.width=sc2.height=64;{const x=sc2.getContext('2d'),gg=x.createRadialGradient(32,32,0,32,32,32);gg.addColorStop(0,'rgba(255,255,255,1)');gg.addColorStop(.3,'rgba(255,255,255,.6)');gg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gg;x.fillRect(0,0,64,64)}
 const dotTex=new THREE.CanvasTexture(sc2);
 const ADD={transparent:true,depthWrite:false,blending:THREE.AdditiveBlending};
+const seaU={t:{value:0},deep:{value:new THREE.Color()},shallow:{value:new THREE.Color()},sky:{value:new THREE.Color()},sd:{value:null},fc:{value:new THREE.Color()},fn:{value:70},ff:{value:210}};
+const seaMat=new THREE.ShaderMaterial({uniforms:seaU,vertexShader:'varying vec3 wp;void main(){vec4 w=modelMatrix*vec4(position,1.);wp=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+ fragmentShader:`uniform float t,fn,ff;uniform vec3 deep,shallow,sky,sd,fc;varying vec3 wp;
+ void main(){vec2 p=wp.xz;float r=length(p);vec2 g=vec2(cos(p.x*.35+t*1.3),cos(p.y*.3+t*1.1))*.35+vec2(cos((p.x+p.y)*.8+t*2.1),cos((p.x-p.y)*.7+t*1.7))*.18+vec2(cos(p.x*2.1-t*3.),cos(p.y*2.3+t*2.6))*.06;
+ vec3 n=normalize(vec3(-g.x*.22,1.,-g.y*.22));vec3 v=normalize(cameraPosition-wp);float fr=pow(1.-max(dot(n,v),0.),3.);
+ vec3 c=mix(shallow,deep,smoothstep(${46+1}.,${46+38}.,r));c=mix(c,sky,fr*.55);
+ vec3 h=normalize(normalize(sd)+v);c+=vec3(1.,.95,.82)*pow(max(dot(n,h),0.),220.)*1.8;
+ float fo=smoothstep(${46+3.5},${46+.3},r)*(.55+.45*sin(r*3.2-t*2.2));c=mix(c,vec3(1.,.99,.95),fo*.6);
+ c=mix(c,fc,smoothstep(fn,ff,length(wp-cameraPosition)));gl_FragColor=vec4(c,1.);}`});
+const cloudTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');for(let i=0;i<22;i++){const px=rnd(40,216),py=rnd(50,90),r=rnd(18,42),g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,256,128)}return new THREE.CanvasTexture(c)})();
 const uT={value:0};
 
 /* ---------- worlds ---------- */
 const TH={
- garden:{sky:['#45459a','#f79e80','#ffd199'],sun:[-1,.32,-.7],sunC:'#ffc98f',sunI:1.05,hemi:['#ffe0c8','#4c6b3c',.78],fog:'#f4c08e',sea:'#5b8fae',ground:'#71ad49',hue:[80,115],edge:'#e8d2a0',pond:{x:-15,z:12,r:6.2,c:'#3f8aa3'},roof:['#b8322a','#cf4a32'],palm:.3,flowers:1,grass:1,ff:1},
- beach:{sky:['#2f7fd8','#8fcdf2','#e6f6ff'],sun:[.45,.85,-.35],sunC:'#fff0d0',sunI:.9,hemi:['#e8f4ff','#b89a66',.62],fog:'#cfeaf7',sea:'#2fb0c4',ground:'#dcc08a',hue:[38,55],edge:'#f6e7c0',pond:{x:15,z:-12,r:6.5,c:'#3fd0d0'},roof:['#2f7fa8','#3f9ac0'],palm:.85,flowers:.3,grass:.45,ff:.25}};
+ garden:{sky:['#45459a','#f79e80','#ffd199'],sun:[-1,.32,-.7],sunC:'#ffc98f',sunI:1.05,hemi:['#ffe0c8','#4c6b3c',.78],fog:'#f4c08e',sea:'#5b8fae',seaDeep:'#2d5f8a',seaShallow:'#6fb4c4',cloud:'#ffd9c0',ground:'#71ad49',hue:[80,115],edge:'#e8d2a0',pond:{x:-15,z:12,r:6.2,c:'#3f8aa3'},roof:['#b8322a','#cf4a32'],palm:.3,flowers:1,grass:1,ff:1},
+ beach:{sky:['#2f7fd8','#8fcdf2','#e6f6ff'],sun:[.45,.85,-.35],sunC:'#fff0d0',sunI:.9,hemi:['#e8f4ff','#b89a66',.62],fog:'#cfeaf7',sea:'#2fb0c4',seaDeep:'#127fb4',seaShallow:'#58e0d4',cloud:'#ffffff',ground:'#dcc08a',hue:[38,55],edge:'#f6e7c0',pond:{x:15,z:-12,r:6.5,c:'#3fd0d0'},roof:['#2f7fa8','#3f9ac0'],palm:.85,flowers:.3,grass:.45,ff:.25}};
 let world=new THREE.Group();scene.add(world);
 let OBST=[],TREES=[],POND={x:0,z:0,r:1},curTheme=null,potLiquid,potGlow,potBeam,ffGeo,ffPos,ffBase=[],FF=0;
 function disposeWorld(){world.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m.map&&m.map!==dotTex)m.map.dispose();m.dispose()})}});scene.remove(world);world=new THREE.Group();scene.add(world)}
 const okSpot=(x,z,pad)=>Math.hypot(x-POND.x,z-POND.z)>POND.r+pad&&Math.hypot(x,z)>7+pad&&OBST.every(o=>Math.hypot(x-o.x,z-o.z)>o.r+pad)&&Math.abs(Math.hypot(x,z)-24)>2.2;
+function blobGeo(r){const g=new THREE.IcosahedronGeometry(r,2),a=g.attributes.position,v=new THREE.Vector3(),sd=rnd(0,9);for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i);const k=1+.08*Math.sin(v.x*2.3+sd)*Math.cos(v.y*2.1+sd)+.05*Math.sin(v.z*3.1+sd);v.multiplyScalar(k);a.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g}
 function regTree(t,x,z){const mats=[];t.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.transparent=true;mats.push(o.material)}});TREES.push({x,z,mats,o:1})}
-function buildWorld(name){if(curTheme===name)return;curTheme=name;disposeWorld();const T=TH[name],W=world;OBST=[{x:0,z:0,r:5}];TREES=[];POND=T.pond;
+function buildWorld(name){seaU.sd.value=sunDir;if(curTheme===name)return;curTheme=name;disposeWorld();const T=TH[name],W=world;OBST=[{x:0,z:0,r:5}];TREES=[];POND=T.pond;
  skyU.top.value.set(T.sky[0]);skyU.mid.value.set(T.sky[1]);skyU.hor.value.set(T.sky[2]);sunDir.set(...T.sun).normalize();sun.position.copy(sunDir).multiplyScalar(80);sun.color.set(T.sunC);sun.intensity=T.sunI;
  hemi.color.set(T.hemi[0]);hemi.groundColor.set(T.hemi[1]);hemi.intensity=T.hemi[2];scene.fog.color.set(T.fog);
- const gc=document.createElement('canvas');gc.width=gc.height=1024;const g=gc.getContext('2d'),tc=(x,z)=>[(x/R+1)*512,(z/R+1)*512];
+ const TX=QS().tex,gc=document.createElement('canvas');gc.width=gc.height=1024;const g0=gc.getContext('2d'),g=g0,tc=(x,z)=>[(x/R+1)*512,(z/R+1)*512];
  g.fillStyle=T.ground;g.fillRect(0,0,1024,1024);
  for(let i=0;i<3000;i++){g.fillStyle=`hsla(${T.hue[0]+Math.random()*(T.hue[1]-T.hue[0])},${40+Math.random()*25}%,${name==='beach'?52+Math.random()*20:30+Math.random()*28}%,.3)`;g.beginPath();g.arc(Math.random()*1024,Math.random()*1024,2+Math.random()*16,0,7);g.fill()}
  if(name==='beach'){const gr=g.createRadialGradient(512,512,40,512,512,330);gr.addColorStop(0,'rgba(110,170,70,.95)');gr.addColorStop(.7,'rgba(130,175,80,.6)');gr.addColorStop(1,'rgba(130,175,80,0)');g.fillStyle=gr;g.fillRect(0,0,1024,1024)}
@@ -336,11 +384,14 @@ function buildWorld(name){if(curTheme===name)return;curTheme=name;disposeWorld()
  {const [px,pz]=tc(POND.x,POND.z);g.fillStyle=name==='beach'?'#d9c08a':'#6b7f46';g.beginPath();g.arc(px,pz,(POND.r+1.4)/R*512,0,7);g.fill()}
  const rg=g.createRadialGradient(512,512,420,512,512,512);rg.addColorStop(0,'rgba(255,255,255,0)');rg.addColorStop(.6,T.edge);rg.addColorStop(1,T.edge);g.fillStyle=rg;g.fillRect(0,0,1024,1024);
  g.fillStyle='#cbbba0';g.fillRect(...tc(-5.5,-5.5),11/R*512,11/R*512);
- const gtex=new THREE.CanvasTexture(gc);gtex.anisotropy=4;
+ for(let i=0;i<9000;i++){g.fillStyle=`rgba(${name==='beach'?'255,250,235':'30,60,20'},${Math.random()*.06})`;g.fillRect(Math.random()*1024,Math.random()*1024,1+Math.random()*2,1+Math.random()*2)}
+ let gsrc=gc;if(TX>1024){gsrc=document.createElement('canvas');gsrc.width=gsrc.height=TX;const gx=gsrc.getContext('2d');gx.imageSmoothingQuality='high';gx.drawImage(gc,0,0,TX,TX);for(let i=0;i<26000;i++){gx.fillStyle=`rgba(${Math.random()<.5?'255,255,230':'20,40,10'},${Math.random()*.07})`;gx.fillRect(Math.random()*TX,Math.random()*TX,1.5,1.5)}}
+ const gtex=new THREE.CanvasTexture(gsrc);gtex.anisotropy=renderer.capabilities.getMaxAnisotropy();
  const ground=mesh(new THREE.CircleGeometry(R,96),new THREE.MeshLambertMaterial({map:gtex}),0,0,0,false);ground.rotation.x=-Math.PI/2;W.add(ground);
  W.add(mesh(new THREE.CylinderGeometry(R,R-6,9,96,1,true),M(name==='beach'?'#d8bf88':'#9a7447'),0,-4.5,0,false));
- const sea=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),new THREE.MeshPhongMaterial({color:T.sea,specular:'#ffe8c0',shininess:90}));sea.rotation.x=-Math.PI/2;sea.position.y=-1.3;W.add(sea);
- const foam=new THREE.Mesh(new THREE.RingGeometry(R-.6,R+2.2,96),new THREE.MeshBasicMaterial({color:'#fff8e8',transparent:true,opacity:.6}));foam.rotation.x=-Math.PI/2;foam.position.y=-1.2;W.add(foam);
+ seaU.deep.value.set(T.seaDeep);seaU.shallow.value.set(T.seaShallow);seaU.sky.value.set(T.sky[2]);seaU.fc.value.set(T.fog);
+ const sea=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),seaMat);sea.rotation.x=-Math.PI/2;sea.position.y=-1.3;W.add(sea);
+ for(let i=0;i<14;i++){const a=i/14*Math.PI*2+rnd(-.2,.2),d=rnd(230,330),c=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,color:T.cloud,transparent:true,opacity:rnd(.55,.9),depthWrite:false,fog:false}));c.position.set(Math.cos(a)*d,rnd(45,120),Math.sin(a)*d);const sc=rnd(90,170);c.scale.set(sc,sc*.45,1);W.add(c)}
  const pond=mesh(new THREE.CircleGeometry(POND.r,48),new THREE.MeshPhongMaterial({color:T.pond.c,specular:'#ffe0b0',shininess:120}),POND.x,.04,POND.z,false);pond.rotation.x=-Math.PI/2;W.add(pond);
  if(name==='garden'){const padM=M('#4f9a3e'),petM=M('#f08aa5',{emissive:'#5a1a2a',emissiveIntensity:.3}),petIn=M('#ffd25e');
   for(let i=0;i<11;i++){const a=rnd(0,7),r=rnd(1,POND.r-1),x=POND.x+Math.cos(a)*r,z=POND.z+Math.sin(a)*r;const pad=mesh(new THREE.CylinderGeometry(.65,.65,.05,14,1,false,0,5.8),padM,x,.08,z,false);pad.rotation.y=rnd(0,7);W.add(pad);
@@ -355,8 +406,8 @@ function buildWorld(name){if(curTheme===name)return;curTheme=name;disposeWorld()
  {const s=new THREE.Group(),wood=M('#7a2e1f'),gold=M('#e6b422',{metalness:.6,roughness:.35});
   s.add(mesh(new THREE.BoxGeometry(9.5,.7,9.5),M('#d6c4a4'),0,.35,0));
   for(const [x,z] of [[3.8,3.8],[-3.8,3.8],[3.8,-3.8],[-3.8,-3.8]])s.add(mesh(new THREE.CylinderGeometry(.24,.28,3.8,8),wood,x,2.5,z));
-  const r1=mesh(new THREE.ConeGeometry(7.4,2.3,4),M(T.roof[0]),0,5.3,0);r1.rotation.y=Math.PI/4;s.add(r1);
-  const r2=mesh(new THREE.ConeGeometry(4.8,2.6,4),M(T.roof[1]),0,6.9,0);r2.rotation.y=Math.PI/4;s.add(r2);
+  const r1=mesh(new THREE.ConeGeometry(7.4,2.3,4),F(T.roof[0]),0,5.3,0);r1.rotation.y=Math.PI/4;s.add(r1);
+  const r2=mesh(new THREE.ConeGeometry(4.8,2.6,4),F(T.roof[1]),0,6.9,0);r2.rotation.y=Math.PI/4;s.add(r2);
   s.add(mesh(new THREE.ConeGeometry(.22,2,8),gold,0,9.1,0));
   for(const [x,z] of [[1,1],[-1,1],[1,-1],[-1,-1]]){const t=mesh(new THREE.ConeGeometry(.16,1.2,6),gold,x*5.15,4.6,z*5.15);t.rotation.set(z*.6,0,-x*.6);s.add(t);
    const lan=new THREE.Mesh(new THREE.SphereGeometry(.38,12,10),new THREE.MeshBasicMaterial({color:'#ffb347'}));lan.position.set(x*3.2,3.5,z*3.2);s.add(lan)}
@@ -372,7 +423,7 @@ function buildWorld(name){if(curTheme===name)return;curTheme=name;disposeWorld()
  const trunkM=M('#6b4a2e'),leafMs=['#3d8a3a','#4f9e3c','#2f7a3c','#5aa845'].map(c=>M(c)),pinkM=M('#f2a0c0'),yelM=M('#f2c62e'),purM=M('#a98ce0'),frondM=M('#4c9a3a',{side:THREE.DoubleSide}),coco=M('#5a3d1e');
  const roundTree=(x,z)=>{const t=new THREE.Group();t.position.set(x,0,z);const h=rnd(2,3);t.add(mesh(new THREE.CylinderGeometry(.22,.38,h,6),trunkM,0,h/2,0));
   const kind=Math.random(),mt=kind<.12?pinkM:kind<.24?yelM:kind<.32?purM:leafMs[Math.floor(Math.random()*4)];
-  for(let i=0;i<3;i++)t.add(mesh(new THREE.IcosahedronGeometry(rnd(1.4,2.1),0),mt,rnd(-.8,.8),h+rnd(.4,1.4),rnd(-.8,.8)));
+  for(let i=0;i<4;i++)t.add(mesh(blobGeo(rnd(1.2,1.9)),mt,rnd(-.8,.8),h+rnd(.4,1.4),rnd(-.8,.8)));
   t.rotation.y=rnd(0,7);t.scale.setScalar(rnd(.9,1.25));W.add(t);OBST.push({x,z,r:.8});regTree(t,x,z)};
  const palm=(x,z)=>{const t=new THREE.Group();t.position.set(x,0,z);const lean=rnd(-.3,.3);let y=0,px=0;
   for(let i=0;i<6;i++){const s=mesh(new THREE.CylinderGeometry(.2,.26,1.1,6),trunkM,px,y+.55,0);s.rotation.z=-lean;t.add(s);y+=1.05;px+=Math.sin(lean)*1.05}
@@ -380,13 +431,13 @@ function buildWorld(name){if(curTheme===name)return;curTheme=name;disposeWorld()
   for(let i=0;i<3;i++)t.add(mesh(new THREE.SphereGeometry(.22,6,5),coco,px+Math.cos(i*2)*.25,y-.25,Math.sin(i*2)*.25));
   t.rotation.y=rnd(0,7);W.add(t);OBST.push({x,z,r:.6});regTree(t,x,z)};
  let tries=0,placed=0;while(placed<40&&tries<3000){tries++;const a=rnd(0,7),r=rnd(9,43),x=Math.cos(a)*r,z=Math.sin(a)*r;if(!okSpot(x,z,2.4))continue;(Math.random()<T.palm+(r>36?.3:0)?palm:roundTree)(x,z);placed++}
- const rockM=M(name==='beach'?'#b8a890':'#9b9384');for(let i=0;i<14;i++){const a=rnd(0,7),r=rnd(10,44),x=Math.cos(a)*r,z=Math.sin(a)*r;if(!okSpot(x,z,1))continue;const s=rnd(.5,1.2);const k=mesh(new THREE.DodecahedronGeometry(s,0),rockM,x,s*.4,z);k.rotation.set(rnd(0,3),rnd(0,3),0);W.add(k);OBST.push({x,z,r:s*.9})}
- const bushM=M(name==='beach'?'#5f9a3e':'#3f7f36');for(let i=0;i<20;i++){const a=rnd(0,7),r=rnd(8,38),x=Math.cos(a)*r,z=Math.sin(a)*r;if(!okSpot(x,z,1))continue;const b=mesh(new THREE.IcosahedronGeometry(rnd(.7,1.1),0),bushM,x,.5,z);b.scale.y=.75;W.add(b)}
+ const rockM=F(name==='beach'?'#b8a890':'#9b9384');for(let i=0;i<14;i++){const a=rnd(0,7),r=rnd(10,44),x=Math.cos(a)*r,z=Math.sin(a)*r;if(!okSpot(x,z,1))continue;const s=rnd(.5,1.2);const k=mesh(new THREE.DodecahedronGeometry(s,0),rockM,x,s*.4,z);k.rotation.set(rnd(0,3),rnd(0,3),0);W.add(k);OBST.push({x,z,r:s*.9})}
+ const bushM=M(name==='beach'?'#5f9a3e':'#3f7f36');for(let i=0;i<20;i++){const a=rnd(0,7),r=rnd(8,38),x=Math.cos(a)*r,z=Math.sin(a)*r;if(!okSpot(x,z,1))continue;const b=mesh(blobGeo(rnd(.7,1.1)),bushM,x,.5,z);b.scale.y=.75;W.add(b)}
  /* grass + flowers */
  const grassM=new THREE.MeshLambertMaterial({color:'#fff'});
  grassM.onBeforeCompile=sh=>{sh.uniforms.uT=uT;sh.vertexShader='uniform float uT;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloat sw=sin(uT*2.2+instanceMatrix[3].x*.35+instanceMatrix[3].z*.25)*.18*position.y;transformed.x+=sw;transformed.z+=sw*.6;')};
  const bladeG=new THREE.ConeGeometry(.07,.7,3);bladeG.translate(0,.35,0);
- const GN=Math.floor((isTouch?2200:3800)*T.grass),grass=new THREE.InstancedMesh(bladeG,grassM,GN),dm=new THREE.Object3D(),col=new THREE.Color();
+ const GN=Math.floor(4600*QS().grass*T.grass),grass=new THREE.InstancedMesh(bladeG,grassM,GN),dm=new THREE.Object3D(),col=new THREE.Color();
  const maxR=name==='beach'?30:R-2.5;
  for(let i=0;i<GN;i++){let x,z;do{const a=rnd(0,7),r=Math.sqrt(Math.random())*maxR;x=Math.cos(a)*r;z=Math.sin(a)*r}while(Math.hypot(x-POND.x,z-POND.z)<POND.r+.3||(Math.abs(x)<5.5&&Math.abs(z)<5.5)||Math.abs(Math.hypot(x,z)-24)<1.6);
   dm.position.set(x,0,z);dm.rotation.set(rnd(-.2,.2),rnd(0,7),rnd(-.2,.2));dm.scale.setScalar(rnd(.6,1.4));dm.updateMatrix();grass.setMatrixAt(i,dm.matrix);grass.setColorAt(i,col.setHSL(rnd(.2,.3),rnd(.45,.65),rnd(.3,.46)))}
@@ -400,7 +451,7 @@ function buildWorld(name){if(curTheme===name)return;curTheme=name;disposeWorld()
  W.add(new THREE.Points(ffGeo,new THREE.PointsMaterial(Object.assign({color:name==='beach'?'#ffffff':'#fff2a0',size:.55,map:dotTex},ADD))))}
 
 /* ---------- herb plants (one prototype per kind, cloned) ---------- */
-const LEAF=new THREE.SphereGeometry(1,8,5);LEAF.translate(0,0,1);
+const LEAF=new THREE.SphereGeometry(1,12,8);LEAF.translate(0,0,1);
 function addLeaf(gp,mat,len,wid,az,tilt,y,x=0,z=0){const p=new THREE.Group();p.rotation.order='YXZ';p.rotation.set(-tilt,az,0);p.position.set(x,y,z);const l=new THREE.Mesh(LEAF,mat);l.scale.set(wid,.05,len/2);p.add(l);gp.add(p)}
 const stem=(gp,mat,h,x,z,r=.045)=>gp.add(new THREE.Mesh(new THREE.CylinderGeometry(r*.7,r,h,5),mat).translateX(x).translateY(h/2).translateZ(z));
 const blob=(gp,mat,r,x,y,z,sx,sy,sz)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,6,5),mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);gp.add(m)};
@@ -462,6 +513,11 @@ const RIG={};
  RIG.feet=[-1,1].map(s=>{const f=mesh(new THREE.SphereGeometry(.13,10,8),lav,s*.18,.1,.05);f.scale.set(1,.8,1.5);body.add(f);return f});
  const bag=mesh(new THREE.BoxGeometry(.3,.3,.14),M('#8e6fd0'),.5,.95,-.1);bag.rotation.y=-.4;body.add(bag);}
 P.scale.setScalar(1.05);scene.add(P);
+{const gt=new THREE.DataTexture(new Uint8Array([150,150,150,255,205,205,205,255,255,255,255,255]),3,1,THREE.RGBAFormat);gt.minFilter=gt.magFilter=THREE.NearestFilter;gt.needsUpdate=true;
+ const olM=new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:{c:{value:new THREE.Color('#3b2758')}},vertexShader:'void main(){vec3 p=position+normal*.018;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c,1.);}'});
+ const conv=new Map(),list=[];P.traverse(o=>{if(o.isMesh)list.push(o)});
+ list.forEach(o=>{const m=o.material;if(!conv.has(m))conv.set(m,new THREE.MeshToonMaterial({color:m.color,gradientMap:gt,emissive:m.emissive,emissiveIntensity:m.emissiveIntensity*.6,side:m.side}));o.material=conv.get(m);
+  o.geometry.computeBoundingSphere();const s=o.scale,r=o.geometry.boundingSphere.radius*Math.max(s.x,s.y,s.z);if(r>.12&&o.geometry.type!=='TorusGeometry'){const ol=new THREE.Mesh(o.geometry,olM);ol.castShadow=false;o.add(ol)}})}
 const pShadow=new THREE.Mesh(new THREE.CircleGeometry(.65,20),new THREE.MeshBasicMaterial({color:'#000',transparent:true,opacity:.25,depthWrite:false}));pShadow.rotation.x=-Math.PI/2;scene.add(pShadow);
 
 const trail=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(60*3),3)),new THREE.PointsMaterial(Object.assign({color:'#d9c2ff',size:.35,map:dotTex,opacity:.8},ADD)));scene.add(trail);let trI=0;
@@ -582,6 +638,7 @@ function wake(){if(titleReady||$('#title').classList.contains('hide'))return;tit
 $('#title').addEventListener('pointerdown',e=>{if(!titleReady){e.preventDefault();wake()}});
 addEventListener('keydown',()=>{if(state==='title')wake()});
 $('#mStart').onclick=()=>{sfx.ui();openMap()};
+$('#mQual').textContent='ภาพ: '+QS().name;$('#mQual').onclick=()=>{sfx.ui();applyQuality({high:'mid',mid:'low',low:'high'}[quality])};
 $('#mCred').onclick=()=>{sfx.ui();showOv('#credits');setMusic('calm');const r=$('#roll');r.style.animation='none';r.offsetHeight;r.style.animation=''};
 $('#credX').onclick=()=>{showOv('#title');setMusic('title')};
 $('#roll').addEventListener('animationend',()=>{if(!$('#credits').classList.contains('hide')){showOv('#title');setMusic('title')}});
@@ -610,7 +667,7 @@ function startLesson(i){const L=LESSONS[i];state='lesson';setMusic('calm');let q
   body.querySelector('.opts').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||body.dataset.lock)return;const k=+b.dataset.k;
    if(k===Q.a){b.classList.add('right');sfx.ok();body.dataset.lock=1;$('#lWhy').innerHTML=`<p class="why">ถูกต้อง! ${Q.why}</p><div class="row"><button class="btn" id="lNext">${qi<L.quiz.length-1?'ข้อต่อไป':'รับสกิล'}</button></div>`;$('#lNext').onclick=()=>{body.dataset.lock='';qi++;qi<L.quiz.length?ask():reward()}}
    else{b.classList.add('wrong');wrongs++;sfx.wrong();$('#lWhy').innerHTML=`<p class="why">ยังไม่ถูก ลองอีกครั้งนะ คำใบ้: ย้อนนึกถึงสิ่งที่ครูสอน</p>`}}};
- const reward=()=>{const sk=SKILLS[L.skill];if(!SAVE.skills.includes(L.skill))SAVE.skills.push(L.skill);completeNode();sfx.win();
+ const reward=()=>{gaEvent('lesson_complete',{lesson:L.t,wrong:wrongs});const sk=SKILLS[L.skill];if(!SAVE.skills.includes(L.skill))SAVE.skills.push(L.skill);completeNode();sfx.win();
   body.innerHTML=`<div class="skillnew"><p class="kick">ปลดล็อกสกิลใหม่</p><div class="orb" style="background:${sk.bg}">${sk.name}</div><h2>${sk.name}</h2><p style="margin-top:6px">${sk.desc}</p><p class="note">ตอบผิดระหว่างเรียน ${wrongs} ครั้ง</p><div class="row"><button class="btn" id="lDone">กลับแผนที่</button></div></div>`;$('#lDone').onclick=openMap};
  intro();showOv('#lesson')}
 
@@ -628,7 +685,7 @@ function showIntro(){const q=Q();state='intro';hudShow(false);document.body.clas
  const sk=SAVE.skills.map(s=>`${SKILLS[s].name} (${SKILLS[s].key})`).join(' และ ');
  $('#iNote').textContent=(q.boss?'':'สมุนไพรบนเกาะมีหลายชนิดปะปนกัน เก็บผิดจะเสียเวลา 8 วินาที เก็บครบแล้วกลับไปปรุงยาที่หม้อยาในศาลา ')+(sk?`สกิลที่มี: ${sk} กระโดดเหยียบศัตรูก็ได้`:'ยังไม่มีสกิลโจมตี ใช้การกระโดดเหยียบศัตรูแทน');
  $('#iGo').textContent=q.boss?'เข้าสู่การต่อสู้':'ออกเดินทาง';showOv('#intro');setTimeout(()=>$('#iGo').focus(),50)}
-$('#iGo').onclick=()=>{hideAll();setupLevel();state='play';document.body.classList.add('playing');hudShow(true);setMusic(Q().boss?'boss':'field');
+$('#iGo').onclick=()=>{gaEvent('level_start',{chapter:C().id,level:li+1,boss:!!Q().boss});hideAll();setupLevel();state='play';document.body.classList.add('playing');hudShow(true);setMusic(Q().boss?'boss':'field');
  if(Q().boss){sfx.roar();toast('จอมมารหวัดเจ็บคอปรากฏตัวแล้ว!',true)}else toast('มองหาลำแสงสมุนไพร เดินเข้าไปเพื่อเก็บ')};
 function clearShots(){shots.forEach(s=>scene.remove(s.m));shots.length=0;drops.forEach(s=>scene.remove(s.m));drops.length=0;waves.forEach(w=>scene.remove(w.m));waves.length=0}
 function setupLevel(){const q=Q();clearPicks();clearFoes();clearShots();if(boss){scene.remove(boss.g);boss=null}
@@ -663,7 +720,7 @@ $('#bookBtn').onclick=()=>{if(state==='play')openBook('play')};
 $('#bookClose').onclick=()=>{if(bookFrom==='play'){hideAll();state='play'}else if(bookFrom==='end')showOv('#end');else openMap()};
 function markSeen(k){if(!seen.has(k)){seen.add(k);SAVE.seen=[...seen];save();return true}return false}
 
-function showPotion(){const q=Q();state='potion';document.body.classList.remove('playing');hudShow(false);setMusic('calm');
+function showPotion(){const q=Q();gaEvent(q.boss?'boss_defeated':'level_complete',{chapter:C().id,level:li+1,score});state='potion';document.body.classList.remove('playing');hudShow(false);setMusic('calm');
  $('#pIcon').innerHTML=q.boss?swordIcon:bottleIcon(q.pc);$('#pNo').textContent=q.boss?'ชนะบอสแล้ว':`ปรุงสำเร็จ ด่าน ${ch+1}-${li+1}`;$('#pT').textContent=q.potion;
  $('#pFor').textContent=q.boss?'จอมมารหวัดสลายเป็นละอองแสง ชาวหมู่บ้านริมหาดค่อยๆ หายป่วย ขอบคุณอัญชันมาก':`${q.who} อาการดีขึ้นแล้ว ขอบคุณอัญชันมาก`;
  $('#pRecH').style.display=q.boss?'none':'';
@@ -671,7 +728,7 @@ function showPotion(){const q=Q();state='potion';document.body.classList.remove(
  $('#pTip').textContent=(q.boss?'ความรู้คู่ชัยชนะ: ':'เคล็ดลับนักปรุงยา: ')+q.tip;$('#pGo').textContent=li<C().levels.length-1?'ไปด่านต่อไป':'สรุปผลบทนี้';showOv('#potion');setTimeout(()=>$('#pGo').focus(),50)}
 $('#pGo').onclick=()=>{if(li<C().levels.length-1){li++;showIntro()}else end(true)};
 const starSvg=on=>`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="${on?'#e8a317':'#e3d6ec'}"/></svg>`;
-function end(win){state='end';document.body.classList.remove('playing');hudShow(false);clearShots();
+function end(win){gaEvent(win?'chapter_complete':'level_fail',{chapter:C().id,level:li+1,score});state='end';document.body.classList.remove('playing');hudShow(false);clearShots();
  if(win){completeNode();SAVE.best[C().id]=Math.max(SAVE.best[C().id]||0,score);save()}
  const st=win?1+(wrongN<=2)+(kills>=8):0;
  $('#eTitle').textContent=win?`ผ่านบทที่ ${ch+1} ${C().name} แล้ว!`:(hearts<=0?'อัญชันหมดแรง ต้องถอยกลับไปตั้งหลัก':'หมดเวลาเสียแล้ว');
@@ -791,10 +848,12 @@ function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.
  else{const d=Q().boss?15:12.5,h=d*Math.sin(camPitch),hd=d*Math.cos(camPitch);camT.set(P.position.x+Math.sin(camYaw)*hd,P.position.y*.5+h+1.5,P.position.z+Math.cos(camYaw)*hd);
   camera.position.lerp(camT,1-Math.exp(-8*dt));if(shake>0){shake-=dt;camera.position.x+=rnd(-.3,.3);camera.position.y+=rnd(-.3,.3)}
   look.set(P.position.x,P.position.y*.6+1.7,P.position.z);camera.lookAt(look)}
+ if(state==='play'||state==='brew'){setShadowSpan(30);sun.target.position.set(P.position.x,0,P.position.z)}else{setShadowSpan(52);sun.target.position.set(0,0,0)}
+ sun.position.copy(sun.target.position).addScaledVector(sunDir,90);seaU.t.value=gtime;
  if(state==='play'||state==='brew'){const cx=camera.position.x,cz=camera.position.z,px=P.position.x,pz=P.position.z,vx=px-cx,vz=pz-cz,L=vx*vx+vz*vz||1;
   TREES.forEach(t=>{let u=((t.x-cx)*vx+(t.z-cz)*vz)/L;let tgt=1;if(u>-.1&&u<.95){u=Math.max(0,u);const ex=cx+vx*u-t.x,ez=cz+vz*u-t.z;if(ex*ex+ez*ez<9)tgt=.22}
    if(Math.abs(t.o-tgt)>.01){t.o+=(tgt-t.o)*Math.min(1,dt*8);t.mats.forEach(m=>{m.opacity=t.o;m.depthWrite=t.o>.9})}})}
- renderer.render(scene,camera);
+ render();
  if(state==='play')drawMap()}
 const mc=$('#map').getContext('2d');
 function drawMap(){const SZ=216,c=SZ/2,k=c/(R+2)*1.35,ca=Math.cos(camYaw),sa=Math.sin(camYaw),m=(x,z)=>{const dx=x-P.position.x,dz=z-P.position.z;return[c+(dx*ca-dz*sa)*k,c+(dx*sa+dz*ca)*k]};
