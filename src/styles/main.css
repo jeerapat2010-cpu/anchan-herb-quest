@@ -159,3 +159,22 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
 #skGuard{background:radial-gradient(circle at 35% 30%,#9fe8f0,#2f8fa8);grid-column:1;grid-row:1}
 @media(max-width:600px){.stbox{padding:12px 14px;gap:10px}.stport{margin-top:-40px}.stmain{min-height:80px}}
 @media (prefers-reduced-motion:reduce){#story .lb,.stbox,.stnext{animation:none}}
+
+/* อาวุธวิเศษ */
+.pill.elem{pointer-events:auto;cursor:pointer;gap:7px}
+.pill.elem i#elemDot{width:14px;height:14px;border-radius:50%;box-shadow:0 0 10px currentColor,0 0 0 2px #fff;flex:none}
+.pill .mana{display:block;width:64px;height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.pill .mana i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9fe8f0,#c9ff9a,#ffe27a);transition:width .2s}
+.pill.elem.low #elemName{opacity:.55}
+#skShot{box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 3px var(--ec,#c9ff9a)}
+.sk.mini{width:48px;height:48px;font-size:12px;background:radial-gradient(circle at 35% 30%,#fff3b0,#c98a1a);position:absolute;right:calc(100% + 6px);bottom:0}
+#pad{position:fixed}
+#combo{position:fixed;right:24px;top:40%;z-index:4;font:600 clamp(22px,4vw,34px) Mitr,sans-serif;color:#ffe27a;text-shadow:0 3px 0 #6a3a10,0 0 16px rgba(255,180,60,.8);opacity:0;transition:opacity .4s;pointer-events:none}
+#combo.bump{animation:bump .25s ease-out}
+@keyframes bump{from{transform:scale(1.5)}}
+.wplist{display:grid;gap:8px;margin-top:6px}
+.wpi{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start;background:#fff;border:1px solid #eadff7;border-radius:14px;padding:9px 12px}
+.wpi i{width:16px;height:16px;border-radius:50%;margin-top:5px;box-shadow:0 0 8px rgba(0,0,0,.2)}
+.wpi b{font-family:Mitr,sans-serif;font-weight:500;color:var(--pur)}.wpi small{color:#7a6a8a;font-weight:400}
+.wpi p{font-size:14.5px;line-height:1.45}.wpi.no{opacity:.55}
+@media(max-width:600px){.pill .mana{width:40px}#elemName{display:none}}

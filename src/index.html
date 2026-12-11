@@ -20,6 +20,7 @@
   <div class="pill" id="lv"></div>
   <div class="pill" id="time">2:00</div>
   <div class="sp"></div>
+  <div class="pill elem" id="elemPill" title="แตะหรือกด R เพื่อสลับพลังสมุนไพร"><i id="elemDot"></i><span id="elemName"></span><b class="mana"><i id="manaBar"></i></b></div>
   <div class="pill"><span id="sc">0</span></div>
   <button class="ib" id="bookBtn" aria-label="สมุดสมุนไพร"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 5c3-1.5 5.5-1.5 8 0v15c-2.5-1.5-5-1.5-8 0zM20 5c-3-1.5-5.5-1.5-8 0v15c2.5-1.5 5-1.5 8 0z"/></svg></button>
   <button class="ib sndBtn" aria-label="เปิดปิดเสียง"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path class="sndW" d="M16 8a5 5 0 010 8M18.5 5.5a8.5 8.5 0 010 13"/></svg></button>
@@ -29,11 +30,13 @@
 <canvas id="map" width="216" height="216"></canvas>
 <div id="tag"></div>
 <div id="toast"></div>
+<div id="combo"></div>
 <div id="joy"><div id="knob"></div></div>
 <div id="pad">
   <button class="sk" id="skPress" aria-label="ประคบร้อน"><span class="cd"></span>ประคบ<small>K</small></button>
   <button class="sk" id="skGuard" aria-label="ม่านใบบัว"><span class="cd"></span>ม่านบัว<small>L</small></button>
-  <button class="sk" id="skShot" aria-label="ลูกยาสมุนไพร"><span class="cd"></span>ลูกยา<small>J</small></button>
+  <button class="sk" id="skShot" aria-label="โจมตีด้วยไม้เท้าวิเศษ"><span class="cd"></span><span class="lb2">โจมตี</span><small>J</small></button>
+  <button class="sk mini" id="skElem" aria-label="สลับพลังสมุนไพร"><span class="lb2">ธาตุ</span><small>R</small></button>
   <button class="sk" id="jump" aria-label="กระโดด">กระโดด<small>Space</small></button>
 </div>
 
@@ -84,7 +87,7 @@
 <div class="ov hide" id="mapov"><div class="sheet mapsheet">
   <p class="kick" id="mapKick">บันทึกการเดินทาง</p><h2>แผนที่หมู่เกาะสมุนไพร</h2>
   <div class="nodes" id="nodes"></div>
-  <div class="row"><button class="btn ghost" id="mapBook">สมุดสมุนไพร</button><button class="btn ghost" id="mapStory">ชมเรื่องราวล่าสุด</button><button class="btn ghost" id="mapTitle">หน้าปก</button></div>
+  <div class="row"><button class="btn ghost" id="mapBook">สมุดสมุนไพร</button><button class="btn ghost" id="mapWeapon">อาวุธวิเศษ</button><button class="btn ghost" id="mapStory">ชมเรื่องราวล่าสุด</button><button class="btn ghost" id="mapTitle">หน้าปก</button></div>
   <div style="text-align:center"><button class="lnk" id="mapReset">ล้างความคืบหน้าแล้วเริ่มใหม่</button></div>
 </div></div>
 
@@ -129,6 +132,15 @@
   <button class="lnk" id="stSkip">ข้าม ›</button>
   <div class="stbox"><div class="stport" id="stPort"></div><div class="stmain"><b id="stName"></b><p id="stText"></p><small class="stnext"><span id="stCount"></span> · แตะเพื่อไปต่อ</small></div></div>
 </div>
+
+<div class="ov hide" id="weapon"><div class="sheet">
+  <div class="cardtop"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#c9b6ee" opacity=".35"/><path d="M28 70L52 22" stroke="#8a5a3a" stroke-width="5" stroke-linecap="round"/><circle cx="54" cy="18" r="9" fill="none" stroke="#e8b84a" stroke-width="3"/><g fill="#3f3fd0"><circle cx="54" cy="12" r="4"/><circle cx="60" cy="17" r="4"/><circle cx="57" cy="24" r="4"/><circle cx="50" cy="24" r="4"/><circle cx="48" cy="17" r="4"/></g><circle cx="54" cy="18" r="2.4" fill="#ffe066"/><circle cx="54" cy="18" r="14" fill="#c9ff9a" opacity=".25"/></svg><div><p class="kick">ได้รับอาวุธวิเศษ</p><h2>ไม้เท้าดอกอัญชัน</h2></div></div>
+  <p>ไม้เท้าประจำตระกูลหมอยาของแม่ ใส่พลังของสมุนไพรที่เคยค้นพบได้ ศัตรูอยู่ใกล้จะฟาดด้วยไม้เท้า ศัตรูอยู่ไกลจะยิงลูกยาวิเศษ (หลังเรียนวิชารสยาไทย)</p>
+  <h3>พลังสมุนไพร (กด 1 ถึง 5 หรือ R เพื่อสลับ)</h3><div class="wplist" id="wpList"></div>
+  <p class="fact">แถบพลังสมุนไพรเพิ่มขึ้นเมื่อเก็บน้ำค้าง เก็บสมุนไพรถูกต้น ปราบศัตรู และทำคอมโบ ถ้าพลังไม่พอ ไม้เท้าจะใช้พลังดอกอัญชันพื้นฐาน</p>
+  <p class="note">พลังในเกมเป็นจินตนาการที่หยิบมาจากรสและลักษณะเด่นของสมุนไพร ไม่ใช่สรรพคุณทางการแพทย์</p>
+  <div class="row"><button class="btn" id="wpGo">พร้อมลุย!</button></div>
+</div></div>
 
 <div class="ov hide" id="end"><div class="sheet">
   <h2 id="eTitle" style="text-align:center"></h2>
