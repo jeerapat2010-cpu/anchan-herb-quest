@@ -13,6 +13,8 @@ const quests = JSON.parse(read('src/data/quests.json'));
 const lessons = JSON.parse(read('src/data/lessons.json'));
 const story = JSON.parse(read('src/data/story.json'));
 const config = JSON.parse(read('src/config.json'));
+// เวอร์ชันและเวลาอัปเดต (แก้ที่ src/config.json ทุกครั้งที่ปล่อยเวอร์ชันใหม่) แสดงในเมนูหน้าปกและเครดิต
+const versionText = `เวอร์ชัน ${config.version} · อัปเดต ${new Date(config.updated).toLocaleString('th-TH', { timeZone: 'Asia/Bangkok', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })} น.`;
 const ga4 = /^G-[A-Z0-9]{4,}$/.test(config.ga4 || '') ? config.ga4 : '';
 // GA4 ใส่เฉพาะไฟล์เว็บ (ไฟล์ออฟไลน์ไม่ส่งข้อมูลออก)
 const analytics = (offline) => !ga4 || offline ? '' :
@@ -27,10 +29,11 @@ function build(offline) {
     : `<script src="${THREE_CDN}"></script>`;
   return read('src/index.html')
     .replace(/<!-- @inline-css (\S+) -->\n?/, (_, f) => read(f))
-    .replace(/<!-- @inline-js (\S+) -->\n?/, (_, f) => read(f))
+    .replace(/<!-- @inline-js (\S+) -->\n?/g, (_, f) => read(f))
     .replace('<!-- @game-data -->', () => gameData)
     .replace('<!-- @three -->', () => three)
-    .replace(/<!-- @analytics -->\n?/, () => analytics(offline));
+    .replace(/<!-- @analytics -->\n?/, () => analytics(offline))
+    .replace(/<!-- @version -->/g, () => versionText);
 }
 
 mkdirSync(join(root, 'dist'), { recursive: true });

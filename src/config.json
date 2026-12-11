@@ -1,4 +1,6 @@
 {
   "_note": "ใส่ GA4 Measurement ID (รูปแบบ G-XXXXXXXXXX) แล้วรัน npm run build จะติด Google Analytics เฉพาะไฟล์เว็บ dist/index.html",
-  "ga4": "G-DT9E54XRZZ"
+  "ga4": "G-DT9E54XRZZ",
+  "version": "4.2",
+  "updated": "2026-12-11T19:45:00+07:00"
 }

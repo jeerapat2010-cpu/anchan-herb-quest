@@ -178,3 +178,24 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
 .wpi b{font-family:Mitr,sans-serif;font-weight:500;color:var(--pur)}.wpi small{color:#7a6a8a;font-weight:400}
 .wpi p{font-size:14.5px;line-height:1.45}.wpi.no{opacity:.55}
 @media(max-width:600px){.pill .mana{width:40px}#elemName{display:none}}
+
+/* สมุดภาพสมุนไพร (Herbarium) */
+.copy .ver{font-size:12px;opacity:.8}
+.hbhead{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-top:10px;flex-wrap:wrap}
+.hbprog{flex:1;min-width:180px}.hbprog p{margin:0 0 4px!important;color:#5a4a6a;font-size:14.5px}
+.hbbar{height:10px;border-radius:99px;background:#eadff7;overflow:hidden}.hbbar i{display:block;height:100%;background:linear-gradient(90deg,#7bd06a,#e8b84a)}
+.trophies{display:flex;gap:8px}
+.tro{width:62px;text-align:center;font:500 11px/1.2 Mitr,sans-serif;color:#7a6a8a}
+.tro svg{width:52px;height:52px;display:block;margin:0 auto 2px}
+.tro.off svg{filter:grayscale(1) opacity(.35)}
+.tro.on svg{filter:drop-shadow(0 0 8px rgba(232,184,74,.8));animation:float 3s ease-in-out infinite}
+.grid.hb{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}
+.grid.hb .slot{background:linear-gradient(180deg,#fffdf6,#f3ecdc);border:1px solid #e6d8b8;min-height:150px;padding:8px 6px;gap:2px}
+.grid.hb .slot svg{width:96px;height:96px}
+.grid.hb .slot.no svg{filter:brightness(0) opacity(.18)}
+.slot .stars3{color:#e8a317;font-size:13px;letter-spacing:1px}.slot .stars3 .o{color:#d8cce6}
+.slot small{font:12px Sarabun,sans-serif;color:#7a6a8a}
+.cart{width:110px;height:110px;flex:none}.cart svg{width:100%;height:100%}
+.cnt{margin:4px 0 0!important;font:500 14px Mitr,sans-serif;color:#a8641a}
+.trosheet{text-align:center}.trobig svg{width:140px;height:140px;filter:drop-shadow(0 0 22px rgba(232,184,74,.9));animation:float 3s ease-in-out infinite}
+#title{grid-template-rows:1fr auto}#title .copy{position:static;padding-bottom:env(safe-area-inset-bottom)}

@@ -17,10 +17,10 @@ const NODES=[{type:'lesson',i:0},{type:'ch',i:0},{type:'lesson',i:1},{type:'ch',
 const DIFF={easy:{name:'ง่าย',foeN:.7,spd:.85,time:1.3,boss:.7,hp:1,wrong:5,spit:0},normal:{name:'ปกติ',foeN:1,spd:1,time:1,boss:1,hp:0,wrong:8,spit:0},hard:{name:'ยาก',foeN:1.4,spd:1.18,time:.82,boss:1.35,hp:0,wrong:12,spit:.35,wrongHeart:true}};
 let diff=(()=>{try{return localStorage.getItem('anchan-diff')}catch(e){}})();if(!DIFF[diff])diff='normal';
 const DF=()=>DIFF[diff];
-let SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[]};
+let SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[],hc:{},tro:[],troNew:[]};
 try{const s=JSON.parse(localStorage.getItem('anchan-save-v2')||'null');if(s)SAVE=Object.assign(SAVE,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('anchan-save-v2',JSON.stringify(SAVE))}catch(e){}};
-SAVE.st=SAVE.st||[];SAVE.pages=SAVE.pages||[];NODES.forEach((n,i)=>{if(n.type==='ch'&&i<SAVE.prog&&!SAVE.pages.includes(CH[n.i].id))SAVE.pages.push(CH[n.i].id)});
+SAVE.st=SAVE.st||[];SAVE.pages=SAVE.pages||[];SAVE.hc=SAVE.hc||{};SAVE.tro=SAVE.tro||[];SAVE.troNew=SAVE.troNew||[];(SAVE.seen||[]).forEach(k=>{if(!SAVE.hc[k])SAVE.hc[k]=1});NODES.forEach((n,i)=>{if(n.type==='ch'&&i<SAVE.prog&&!SAVE.pages.includes(CH[n.i].id))SAVE.pages.push(CH[n.i].id)});
 const seen=new Set(SAVE.seen);
 const R=46,TIME=120;
 const isTouch=matchMedia('(pointer:coarse)').matches;
@@ -414,7 +414,7 @@ $('#skElem').addEventListener('pointerdown',e=>{e.preventDefault();elemReq=true}
 $('#elemPill').addEventListener('pointerdown',e=>{e.preventDefault();elemReq=true});
 
 /* ---------- ui helpers ---------- */
-const OVS=['#title','#credits','#mapov','#lesson','#intro','#card','#potion','#book','#end','#story','#weapon'];
+const OVS=['#title','#credits','#mapov','#lesson','#intro','#card','#potion','#book','#end','#story','#weapon','#trophy'];
 const showOv=id=>{OVS.forEach(s=>$(s).classList.toggle('hide',s!==id))};
 const hideAll=()=>OVS.forEach(s=>$(s).classList.add('hide'));
 let toastT;function toast(t,bad){const e=$('#toast');e.textContent=t;e.classList.toggle('bad',!!bad);e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,bad?3200:2400)}
@@ -488,13 +488,13 @@ function openMap(){state='map';document.body.classList.remove('playing');hudShow
   const st=n.type==='soon'?'เร็วๆ นี้':done?'สำเร็จแล้ว':now?'ไปต่อเลย':'ล็อกอยู่';
   return `<button class="node ${done?'done':''} ${now&&n.type!=='soon'?'now':''} ${lock?'lock':''}" data-n="${i}" ${lock?'disabled':''}>${nodeIcon(n.type,c)}<span><b>${t}</b><small>${d}</small></span><span class="st">${st}</span></button>`}).join('');
  $('#mapKick').textContent=`บันทึกการเดินทาง · คัมภีร์ใบลาน ${SAVE.pages.length}/6 หน้า · ความยาก${DF().name}`;
- showOv('#mapov')}
+ showOv('#mapov');checkTrophy();if(SAVE.troNew.length)setTimeout(()=>showTrophy(openMap),300)}
 $('#nodes').onclick=e=>{const b=e.target.closest('[data-n]');if(!b||b.disabled)return;sfx.ui();const n=NODES[+b.dataset.n];curNode=+b.dataset.n;if(n.type==='lesson')startLesson(n.i);else if(n.type==='ch')startChapter(n.i)};
 $('#mapStory').onclick=()=>{sfx.ui();const ks=['prologue',...CH.flatMap(c=>[c.id+'_in',c.id+'_boss',c.id+'_out'])].filter(stSeen);const k=ks[ks.length-1]||'prologue';playStory(k,openMap,true)};
 $('#mapTitle').onclick=()=>{state='title';titleReady=true;showOv('#title');setMusic('title')};
 $('#mapBook').onclick=()=>openBook();
 $('#mapWeapon').onclick=()=>{sfx.ui();showWeapon(null)};
-$('#mapReset').onclick=()=>{const b=$('#mapReset');if(b.dataset.c){SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[]};seen.clear();save();b.dataset.c='';b.textContent='ล้างความคืบหน้าแล้วเริ่มใหม่';openMap()}else{b.dataset.c='1';b.textContent='แตะอีกครั้งเพื่อยืนยันการล้างข้อมูล'}};
+$('#mapReset').onclick=()=>{const b=$('#mapReset');if(b.dataset.c){SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[],hc:{},tro:[],troNew:[]};seen.clear();save();b.dataset.c='';b.textContent='ล้างความคืบหน้าแล้วเริ่มใหม่';openMap()}else{b.dataset.c='1';b.textContent='แตะอีกครั้งเพื่อยืนยันการล้างข้อมูล'}};
 let curNode=0;
 function completeNode(){SAVE.prog=Math.max(SAVE.prog,curNode+1);save()}
 
@@ -555,12 +555,29 @@ function updQuest(){const q=Q();$('#qT').textContent=q.t;
  $('#qList').innerHTML=Object.entries(q.need).map(([k,n])=>q.riddle&&have[k]===0?`<div class="chip riddle"><i style="background:#9aa3b8"></i><span>? 0/${n} · ${q.clue[k]}</span></div>`:`<div class="chip ${have[k]>=n?'ok':''}"><i style="background:${HERBS[k].col}"></i><span>${HERBS[k].name} ${Math.min(have[k],n)}/${n}</span></div>`).join('');
  $('#qGo').textContent=ready?'ครบแล้ว! กลับไปปรุงยาที่ศาลา':''}
 function updBoss(){if(boss)$('#bossHp').style.width=Math.max(0,boss.hp/boss.max*100)+'%'}
-function showCard(k){const h=HERBS[k];$('#cIcon').innerHTML=leafIcon(h.col);$('#cName').textContent=h.name;$('#cSci').textContent=h.sci;$('#cPart').textContent=h.part;$('#cUse').textContent=h.use;$('#cWarn').textContent=h.warn;$('#cFact').textContent='รู้ไหม? '+h.fact;showOv('#card')}
+/* ---------- สมุดภาพสมุนไพร (Herbarium) + ถ้วยรางวัล ---------- */
+const MASTER=5;
+const hcount=k=>SAVE.hc[k]||0;
+const starsOf=k=>!seen.has(k)?0:hcount(k)>=MASTER?3:hcount(k)>=3?2:1;
+const whereFound=k=>CH.filter(c=>c.levels.some(q=>(q.need&&q.need[k])||q.heal===k)).map(c=>c.name);
+const cupSvg=(c1,c2)=>`<svg viewBox="0 0 80 80"><path d="M22 12h36v14c0 12-8 22-18 22S22 38 22 26z" fill="${c1}" stroke="${c2}" stroke-width="2.5"/><path d="M22 18H12c0 10 6 16 12 16M58 18h10c0 10-6 16-12 16" fill="none" stroke="${c2}" stroke-width="3.5"/><path d="M36 48h8v10h-8z" fill="${c2}"/><rect x="24" y="58" width="32" height="10" rx="3" fill="${c1}" stroke="${c2}" stroke-width="2.5"/><path d="M40 18l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#fff8d8"/></svg>`;
+const TROPHY={all:{name:'นักสำรวจแห่งหมู่เกาะ',desc:`ค้นพบสมุนไพรครบทั้ง ${HK.length} ชนิด สมุดภาพของอัญชันสมบูรณ์แล้ว!`,c:['#f0c27a','#9a5a1a'],ok:()=>HK.every(k=>seen.has(k))},
+ master:{name:'ปรมาจารย์สมุนไพร',desc:`เก็บสมุนไพรทุกชนิดอย่างน้อยชนิดละ ${MASTER} ครั้ง ได้สามดาวครบทุกหน้า`,c:['#ffe27a','#b8730f'],ok:()=>HK.every(k=>hcount(k)>=MASTER)}};
+function collectHerb(k){SAVE.hc[k]=hcount(k)+1;save();if(hcount(k)===MASTER)toast(`${HERBS[k].name} ได้สามดาวในสมุดภาพแล้ว!`);checkTrophy()}
+function checkTrophy(){Object.entries(TROPHY).forEach(([id,t])=>{if(!SAVE.tro.includes(id)&&t.ok()){SAVE.tro.push(id);SAVE.troNew.push(id);save();gaEvent('trophy',{trophy:id});sfx.win();toast(`🏆 ได้รับถ้วยรางวัล ${t.name}!`);if(state==='play')burst(P.position.clone().setY(2),'#ffe27a',80,8)}})}
+function showTrophy(next){const id=SAVE.troNew.shift();save();if(!id){next&&next();return}const t=TROPHY[id];$('#troIcon').innerHTML=cupSvg(...t.c);$('#troName').textContent=t.name;$('#troDesc').textContent=t.desc;sfx.win();showOv('#trophy');$('#troGo').onclick=()=>{sfx.ui();showTrophy(next)}}
+function showCard(k){const h=HERBS[k],st=starsOf(k);$('#cIcon').innerHTML=HERB_ART[k];$('#cName').textContent=h.name;$('#cSci').textContent=h.sci;
+ $('#cCnt').textContent=`${'★'.repeat(st)}${'☆'.repeat(3-st)} · เก็บแล้ว ${hcount(k)} ครั้ง${st<3?` (อีก ${Math.max(0,(st<2?3:MASTER)-hcount(k))} ครั้งได้ดาวเพิ่ม)`:''}`;
+ $('#cPart').textContent=h.part;$('#cUse').textContent=h.use;$('#cWarn').textContent=h.warn;$('#cFact').textContent='รู้ไหม? '+h.fact;gaEvent('herb_card',{herb:k});showOv('#card')}
 $('#cGo').onclick=()=>openBook(bookFrom);
 let bookFrom='map';
-function openBook(from){if(typeof from!=='string')from=state==='play'?'play':state==='end'?'end':'map';bookFrom=from;if(state==='play')state='book';
- $('#grid').innerHTML=HK.map(k=>seen.has(k)?`<button class="slot" data-k="${k}"><svg viewBox="0 0 80 80">${leafIcon(HERBS[k].col)}</svg>${HERBS[k].name}</button>`:`<div class="slot no"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#cfc2e0"/><text x="40" y="52" text-anchor="middle" font-size="34" fill="#fffaf0" font-family="Mitr">?</text></svg>ยังไม่พบ</div>`).join('');
- $('#bookSub').textContent=`พบแล้ว ${seen.size} จาก ${HK.length} ชนิด แตะเพื่ออ่านการ์ดความรู้`;$('#bookClose').textContent=from==='play'?'กลับไปเล่น':'ปิด';showOv('#book')}
+function openBook(from){if(typeof from!=='string')from=state==='play'?'play':state==='end'?'end':'map';bookFrom=from;if(state==='play')state='book';gaEvent('herbarium_open',{found:seen.size});
+ $('#grid').innerHTML=HK.map(k=>{const h=HERBS[k],st=starsOf(k);if(!seen.has(k)){const w=whereFound(k);return `<div class="slot no">${HERB_ART[k]}<span>ยังไม่พบ</span><small>${w.length?'เบาะแส: '+w[0]:'ปริศนา'}</small></div>`}
+  return `<button class="slot" data-k="${k}">${HERB_ART[k]}<span>${h.name}</span><span class="stars3">${'★'.repeat(st)}<span class="o">${'★'.repeat(3-st)}</span></span><small>เก็บ ${hcount(k)} ครั้ง</small></button>`}).join('');
+ const tot=HK.reduce((a,k)=>a+starsOf(k),0);
+ $('#bookSub').textContent=`พบแล้ว ${seen.size}/${HK.length} ชนิด · ดาวสะสม ${tot}/${HK.length*3} · แตะภาพเพื่ออ่านการ์ดความรู้`;$('#bookBar').style.width=tot/(HK.length*3)*100+'%';
+ $('#trophies').innerHTML=Object.entries(TROPHY).map(([id,t])=>`<div class="tro ${SAVE.tro.includes(id)?'on':'off'}" title="${t.desc}">${cupSvg(...t.c)}${t.name}</div>`).join('');
+ $('#bookClose').textContent=from==='play'?'กลับไปเล่น':'ปิด';showOv('#book')}
 $('#grid').onclick=e=>{const b=e.target.closest('[data-k]');if(b)showCard(b.dataset.k)};
 $('#bookBtn').onclick=()=>{if(state==='play')openBook('play')};
 $('#bookClose').onclick=()=>{if(bookFrom==='play'){hideAll();state='play'}else if(bookFrom==='end')showOv('#end');else openMap()};
@@ -725,6 +742,7 @@ function tick(){requestAnimationFrame(tick);let dt=Math.min(clock.getDelta(),.05
   const q=Q();let near=null,nd=1e9;
   for(let i=picks.length-1;i>=0;i--){const p=picks[i],d=Math.hypot(p.gp.position.x-P.position.x,p.gp.position.z-P.position.z);if(d<nd){nd=d;near=p}
    if(d<2){const h=HERBS[p.k],first=markSeen(p.k),pos=p.gp.position.clone().setY(1.5);removePick(p);picks.splice(i,1);if(near===p){near=null;nd=1e9}
+    if(q.boss||q.need[p.k])collectHerb(p.k);
     if(q.boss){addMana(12);if(hearts<maxHearts){hearts++;pop(pos,'+1 พลังใจ','#ffb3d0')}else{score+=50;pop(pos,'+50','#fff')}sfx.herb();burst(pos,h.col,30);toast(q.healMsg||'ฟื้นพลังใจ!');healT=diff==='hard'?13:9}
     else if(q.need[p.k]){const n=q.need[p.k];if(have[p.k]<n){have[p.k]++;score+=100;addMana(15);sfx.herb();burst(pos,h.col,36);pop(pos,`+100 ${h.name}`,'#fff2b0');toast(`${h.name}: ${h.short}`+(first?' (เพิ่มในสมุดแล้ว)':''))}
      else{score+=20;sfx.dew(2);pop(pos,'+20 สำรองไว้','#fff')}

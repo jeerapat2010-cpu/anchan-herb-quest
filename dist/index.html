@@ -190,6 +190,27 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
 .wpi b{font-family:Mitr,sans-serif;font-weight:500;color:var(--pur)}.wpi small{color:#7a6a8a;font-weight:400}
 .wpi p{font-size:14.5px;line-height:1.45}.wpi.no{opacity:.55}
 @media(max-width:600px){.pill .mana{width:40px}#elemName{display:none}}
+
+/* สมุดภาพสมุนไพร (Herbarium) */
+.copy .ver{font-size:12px;opacity:.8}
+.hbhead{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-top:10px;flex-wrap:wrap}
+.hbprog{flex:1;min-width:180px}.hbprog p{margin:0 0 4px!important;color:#5a4a6a;font-size:14.5px}
+.hbbar{height:10px;border-radius:99px;background:#eadff7;overflow:hidden}.hbbar i{display:block;height:100%;background:linear-gradient(90deg,#7bd06a,#e8b84a)}
+.trophies{display:flex;gap:8px}
+.tro{width:62px;text-align:center;font:500 11px/1.2 Mitr,sans-serif;color:#7a6a8a}
+.tro svg{width:52px;height:52px;display:block;margin:0 auto 2px}
+.tro.off svg{filter:grayscale(1) opacity(.35)}
+.tro.on svg{filter:drop-shadow(0 0 8px rgba(232,184,74,.8));animation:float 3s ease-in-out infinite}
+.grid.hb{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}
+.grid.hb .slot{background:linear-gradient(180deg,#fffdf6,#f3ecdc);border:1px solid #e6d8b8;min-height:150px;padding:8px 6px;gap:2px}
+.grid.hb .slot svg{width:96px;height:96px}
+.grid.hb .slot.no svg{filter:brightness(0) opacity(.18)}
+.slot .stars3{color:#e8a317;font-size:13px;letter-spacing:1px}.slot .stars3 .o{color:#d8cce6}
+.slot small{font:12px Sarabun,sans-serif;color:#7a6a8a}
+.cart{width:110px;height:110px;flex:none}.cart svg{width:100%;height:100%}
+.cnt{margin:4px 0 0!important;font:500 14px Mitr,sans-serif;color:#a8641a}
+.trosheet{text-align:center}.trobig svg{width:140px;height:140px;filter:drop-shadow(0 0 22px rgba(232,184,74,.9));animation:float 3s ease-in-out infinite}
+#title{grid-template-rows:1fr auto}#title .copy{position:static;padding-bottom:env(safe-area-inset-bottom)}
 </style>
 </head>
 <body>
@@ -246,7 +267,7 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
       <button class="mbtn" id="mQual">ภาพ: สูง</button>
     </div>
   </div>
-  <div class="copy">ริเริ่มโดย ภก.จีรภัทร · สสจ.สมุทรปราการ</div>
+  <div class="copy">ริเริ่มโดย ภก.จีรภัทร · สสจ.สมุทรปราการ<br><span class="ver">เวอร์ชัน 4.2 · อัปเดต 11 ธ.ค. 2569 19:45 น.</span></div>
 </div>
 
 <div class="ov hide" id="credits"><button class="ib" id="credX" aria-label="ปิดเครดิต"><svg viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -260,6 +281,7 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
     <h3>ตัวละคร</h3><p>อัญชัน นักปรุงยาฝึกหัด</p><p>ครูหมอยาบัวคำ · ครูหมอนวดสายใจ · เภสัชกรแก้วตา</p><p>ตาหมอผาหมอก · หมอยาดาวเรือง</p><p>ราชันโรคา และเหล่าอสูรโรคร้าย</p><p>และชาวหมู่เกาะสมุนไพรทุกคน</p>
     <h3>เทคโนโลยี</h3><p>Three.js · Web Audio</p>
     <h3>ข้อควรทราบ</h3><p style="max-width:30em;margin:0 auto">ความรู้ในเกมเป็นข้อมูลเบื้องต้นเพื่อการเรียนรู้<br>ก่อนใช้สมุนไพรควรปรึกษาแพทย์ เภสัชกร หรือแพทย์แผนไทย</p>
+    <h3>เวอร์ชัน</h3><p>เวอร์ชัน 4.2 · อัปเดต 11 ธ.ค. 2569 19:45 น.</p>
     <h3 style="margin-top:60px">ขอบคุณที่ร่วมผจญภัย</h3>
   </div>
 </div>
@@ -267,7 +289,7 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
 <div class="ov hide" id="mapov"><div class="sheet mapsheet">
   <p class="kick" id="mapKick">บันทึกการเดินทาง</p><h2>แผนที่หมู่เกาะสมุนไพร</h2>
   <div class="nodes" id="nodes"></div>
-  <div class="row"><button class="btn ghost" id="mapBook">สมุดสมุนไพร</button><button class="btn ghost" id="mapWeapon">อาวุธวิเศษ</button><button class="btn ghost" id="mapStory">ชมเรื่องราวล่าสุด</button><button class="btn ghost" id="mapTitle">หน้าปก</button></div>
+  <div class="row"><button class="btn ghost" id="mapBook">สมุดภาพสมุนไพร</button><button class="btn ghost" id="mapWeapon">อาวุธวิเศษ</button><button class="btn ghost" id="mapStory">ชมเรื่องราวล่าสุด</button><button class="btn ghost" id="mapTitle">หน้าปก</button></div>
   <div style="text-align:center"><button class="lnk" id="mapReset">ล้างความคืบหน้าแล้วเริ่มใหม่</button></div>
 </div></div>
 
@@ -283,7 +305,7 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
 </div></div>
 
 <div class="ov hide" id="card"><div class="sheet">
-  <div class="cardtop"><svg id="cIcon" viewBox="0 0 80 80"></svg><div><p class="kick">สมุดสมุนไพร</p><h2 id="cName"></h2><p class="sci" id="cSci"></p></div></div>
+  <div class="cardtop"><div class="cart" id="cIcon"></div><div><p class="kick">สมุดภาพสมุนไพร</p><h2 id="cName"></h2><p class="sci" id="cSci"></p><p class="cnt" id="cCnt"></p></div></div>
   <span class="tag2" id="cPart"></span>
   <h3>สรรพคุณ</h3><p id="cUse"></p>
   <h3 class="w">ข้อควรระวัง</h3><p id="cWarn"></p>
@@ -302,8 +324,9 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
 </div></div>
 
 <div class="ov hide" id="book"><div class="sheet">
-  <h2>สมุดสมุนไพร</h2><p class="kick" id="bookSub"></p>
-  <div class="grid" id="grid"></div>
+  <p class="kick">สมุดภาพสมุนไพร · Herbarium</p><h2>สมุดภาพสมุนไพรของอัญชัน</h2>
+  <div class="hbhead"><div class="hbprog"><p id="bookSub"></p><div class="hbbar"><i id="bookBar"></i></div></div><div class="trophies" id="trophies"></div></div>
+  <div class="grid hb" id="grid"></div>
   <div class="row"><button class="btn alt" id="bookClose">ปิด</button></div>
 </div></div>
 
@@ -322,6 +345,11 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
   <div class="row"><button class="btn" id="wpGo">พร้อมลุย!</button></div>
 </div></div>
 
+<div class="ov hide" id="trophy"><div class="sheet trosheet">
+  <p class="kick">ได้รับถ้วยรางวัล</p><div class="trobig" id="troIcon"></div><h2 id="troName"></h2><p id="troDesc"></p>
+  <div class="row"><button class="btn" id="troGo">เยี่ยมไปเลย!</button></div>
+</div></div>
+
 <div class="ov hide" id="end"><div class="sheet">
   <h2 id="eTitle" style="text-align:center"></h2>
   <div class="stars" id="eStars"></div>
@@ -333,6 +361,79 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const GAME_DATA={"herbs":{"fa":{"name":"ฟ้าทะลายโจร","sci":"Andrographis paniculata (Burm.f.) Nees","part":"ส่วนที่ใช้: ใบ และส่วนเหนือดิน","col":"#3f9a3a","short":"ใช้บรรเทาเจ็บคอและอาการหวัด","use":"บรรเทาอาการเจ็บคอ และอาการของโรคหวัด เช่น ไข้ ปวดเมื่อย รวมถึงบรรเทาอาการท้องเสียแบบไม่ติดเชื้อ","warn":"ห้ามใช้ในหญิงตั้งครรภ์และหญิงให้นมบุตร อาจเกิดผื่นแพ้หรือลมพิษ ระวังในผู้ที่ใช้ยาลดความดันหรือยาต้านการแข็งตัวของเลือด หากใช้ 3 วันแล้วอาการไม่ดีขึ้นควรพบแพทย์","fact":"รสขมจัดมาก ตำราแพทย์แผนไทยจัดเป็นยารสขมเย็น สารสำคัญคือกลุ่มแลคโตน เช่น แอนโดรกราโฟไลด์"},"kamin":{"name":"ขมิ้นชัน","sci":"Curcuma longa L.","part":"ส่วนที่ใช้: เหง้า","col":"#ef8a12","short":"ใช้บรรเทาท้องอืด ท้องเฟ้อ อาหารไม่ย่อย","use":"บรรเทาอาการท้องอืด ท้องเฟ้อ แน่นจุกเสียด และอาการอาหารไม่ย่อย","warn":"ห้ามใช้ในผู้ที่มีท่อน้ำดีอุดตัน ระวังในผู้ที่มีนิ่วในถุงน้ำดี และผู้ที่ใช้ยาต้านการแข็งตัวของเลือดหรือยาต้านเกล็ดเลือด","fact":"สีเหลืองส้มของขมิ้นชันมาจากสารเคอร์คูมิน (curcumin)"},"khing":{"name":"ขิง","sci":"Zingiber officinale Roscoe","part":"ส่วนที่ใช้: เหง้า","col":"#c99a52","short":"ใช้บรรเทาคลื่นไส้อาเจียน เมารถเมาเรือ และท้องอืด","use":"บรรเทาอาการคลื่นไส้อาเจียน เช่น เมารถ เมาเรือ และช่วยขับลม บรรเทาอาการท้องอืดท้องเฟ้อ","warn":"อาจทำให้แสบร้อนกลางอก ระวังในผู้ที่ใช้ยาต้านการแข็งตัวของเลือด และผู้ที่มีนิ่วในถุงน้ำดี","fact":"ความเผ็ดร้อนของขิงมาจากสารกลุ่มจินเจอรอล (gingerols) ซึ่งเปลี่ยนเป็นโชกาออลเมื่อขิงถูกทำให้แห้ง"},"aloe":{"name":"ว่านหางจระเข้","sci":"Aloe vera (L.) Burm.f.","part":"ส่วนที่ใช้: วุ้นในใบ","col":"#6fb08c","short":"วุ้นใช้ทาแผลไฟไหม้ น้ำร้อนลวกเล็กน้อย","use":"ใช้ทาภายนอก บรรเทาแผลไฟไหม้ น้ำร้อนลวกที่ไม่รุนแรง และผิวไหม้แดด","warn":"ล้างยางสีเหลืองบริเวณเปลือกออกให้หมดก่อนใช้ เพราะระคายเคืองผิว ควรทดสอบการแพ้ที่ท้องแขนก่อน และไม่ใช้กับแผลลึกหรือแผลติดเชื้อ","fact":"ควรเลือกใบล่างสุดของต้น เพราะเป็นใบแก่ที่มีวุ้นมาก"},"buabok":{"name":"บัวบก","sci":"Centella asiatica (L.) Urb.","part":"ส่วนที่ใช้: ใบ และทั้งต้น","col":"#5cc04a","short":"ใช้ช่วยสมานแผล ตำรายาไทยใช้แก้ช้ำใน","use":"ช่วยสมานแผลเมื่อใช้ภายนอกในรูปครีมหรือเจลสารสกัด ตำรายาไทยใช้แก้อาการช้ำใน","warn":"บางคนแพ้ เกิดผื่นคันเมื่อทา ไม่ควรดื่มน้ำบัวบกปริมาณมากติดต่อกันเป็นเวลานาน ผู้ที่มีโรคตับควรปรึกษาแพทย์ก่อนใช้","fact":"สารสำคัญที่ช่วยเรื่องแผลคือกลุ่มไตรเทอร์พีน เช่น เอเชียติโคไซด์ (asiaticoside)"},"takrai":{"name":"ตะไคร้","sci":"Cymbopogon citratus (DC.) Stapf","part":"ส่วนที่ใช้: ลำต้นและเหง้า","col":"#a8d050","short":"ใช้ขับลม บรรเทาท้องอืดท้องเฟ้อ","use":"ขับลม บรรเทาอาการท้องอืด ท้องเฟ้อ แน่นจุกเสียด ตำรายาไทยใช้ขับปัสสาวะ และเป็นส่วนผสมในลูกประคบ","warn":"ใช้ในปริมาณพอเหมาะ หญิงตั้งครรภ์ควรหลีกเลี่ยงการดื่มน้ำตะไคร้เข้มข้นในปริมาณมาก","fact":"ตะไคร้หอม (Cymbopogon nardus) เป็นคนละชนิดกับตะไคร้แกง น้ำมันของตะไคร้หอมนิยมใช้ไล่ยุง"},"senna":{"name":"มะขามแขก","sci":"Senna alexandrina Mill.","part":"ส่วนที่ใช้: ใบ และฝัก","col":"#e8c51c","short":"เป็นยาระบาย ใช้แก้ท้องผูก","use":"เป็นยาระบาย บรรเทาอาการท้องผูก","warn":"ห้ามใช้ในหญิงตั้งครรภ์ ผู้ที่มีภาวะลำไส้อุดตัน หรือปวดท้องโดยไม่ทราบสาเหตุ อาจทำให้ปวดมวนท้อง ไม่ควรใช้ติดต่อกันนานเพราะลำไส้อาจชินยา","fact":"ฤทธิ์ระบายมาจากสารกลุ่มแอนทราควิโนน คือ เซนโนไซด์ (sennosides)"},"plai":{"name":"ไพล","sci":"Zingiber montanum (J.Koenig) Link ex A.Dietr.","part":"ส่วนที่ใช้: เหง้า","col":"#d9a92a","short":"ใช้ภายนอก บรรเทาปวดเมื่อย เคล็ดขัดยอก","use":"ใช้ภายนอกในรูปครีม น้ำมันไพล หรือลูกประคบ บรรเทาอาการปวดเมื่อยกล้ามเนื้อ เคล็ดขัดยอก และฟกช้ำ","warn":"ห้ามทาบริเวณแผลเปิด เยื่อบุ หรือรอบดวงตา หากมีผื่นหรือระคายเคืองให้หยุดใช้","fact":"ไพลเป็นสมุนไพรหลักในลูกประคบสมุนไพรของการนวดไทย"}},"quests":{"garden":[{"t":"ยาวิเศษแก้เจ็บคอ","who":"คุณตาเย็น","sym":"เป็นหวัด เจ็บคอ มีไข้ต่ำๆ มาสองวัน","need":{"fa":3},"potion":"ยาฟ้าทะลายโจร","pc":"#3f9a3a","foe":["เชื้อหวัดจอมไอ","#79c84a"],"tip":"ถ้ามีไข้สูง หายใจลำบาก หรือใช้แล้ว 3 วันอาการไม่ดีขึ้น ควรไปพบแพทย์"},{"t":"ยาขับลมสีทอง","who":"ป้าแก้ว","sym":"กินอิ่มเกินไป ท้องอืด ท้องเฟ้อ แน่นจุกเสียด","need":{"kamin":1,"khing":1,"takrai":1},"potion":"ยาขับลมสมุนไพร","pc":"#ef8a12","foe":["ภูตลมท้องอืด","#a98cf0"],"tip":"ขมิ้นชัน ขิง และตะไคร้ ต่างก็ช่วยขับลม บรรเทาท้องอืดได้ หากปวดท้องรุนแรง ปวดไม่หาย หรืออาเจียนเป็นเลือด ต้องรีบพบแพทย์"},{"t":"ครีมสมานแผล","who":"น้องภูมิ","sym":"หกล้มเข่าถลอก ล้างแผลสะอาดแล้ว อยากให้แผลหายไว","need":{"buabok":2},"potion":"ครีมบัวบก","pc":"#5cc04a","foe":["เชื้อร้ายแผลสกปรก","#b98a4a"],"tip":"ทำความสะอาดแผลก่อนเสมอ หากแผลบวมแดง มีหนอง หรือมีไข้ อาจติดเชื้อ ควรพบแพทย์"},{"t":"ลูกประคบวิเศษ","who":"คุณยายบุญมา","sym":"ปวดเมื่อยหลังและไหล่ กล้ามเนื้อตึงจากการทำสวนทั้งวัน","need":{"plai":2,"kamin":1,"takrai":1},"potion":"ลูกประคบสมุนไพร","pc":"#d9a92a","foe":["ปีศาจปวดเมื่อย","#e2675a"],"tip":"ลูกประคบมีไพลเป็นหลัก ร่วมกับขมิ้นชัน ตะไคร้ ผิวมะกรูด และการบูร ห้ามประคบบนแผลเปิด ไม่ควรประคบร้อนในอาการอักเสบเฉียบพลันช่วง 24 ชั่วโมงแรก และระวังในผู้ป่วยเบาหวานที่รับรู้ความร้อนได้น้อย"},{"boss":true,"bpat":"wind","heal":"takrai","hp":40,"t":"ศึกราชาลมท้องอืด","who":"ชาวสวนสมุนไพร","sym":"หลังงานเลี้ยงฉลองเก็บเกี่ยว ทุกคนกินอิ่มจนจุก ลมในท้องรวมตัวกันกลายเป็นราชาลมท้องอืดตัวมหึมา","potion":"ชัยชนะเหนือราชาลมท้องอืด","pc":"#a98cf0","foe":["ราชาลมท้องอืด","#a98cf0"],"how":"ราชาลมจะหมุนตัวพ่นลมเป็นเกลียว และพุ่งชนเมื่อหมุนตัวแรงๆ เคลื่อนที่ด้านข้างเพื่อหลบเกลียวลม เก็บตะไคร้ที่งอกขึ้นเพื่อฟื้นพลังใจ","hint":"หลบเกลียวลม ระวังการพุ่งชน","healMsg":"ตะไคร้ช่วยขับลม บรรเทาท้องอืด ฟื้นพลังใจ!","sumMsg":"ราชาลมปล่อยภูตลมท้องอืดออกมาอีก!","win":"ราชาลมท้องอืดแฟบลงจนหายไปในสายลม ชาวสวนรู้สึกโล่งท้อง และสัญญาว่าจะกินให้พอดี","tip":"ป้องกันท้องอืดได้ด้วยการกินช้าๆ เคี้ยวให้ละเอียด ไม่กินอิ่มเกินไป ลดของทอด ของมัน และน้ำอัดลม ไม่นอนทันทีหลังกิน หากปวดท้องรุนแรง อาเจียนมาก ถ่ายเป็นสีดำ หรือน้ำหนักลดโดยไม่ทราบสาเหตุ ต้องพบแพทย์"}],"beach":[{"t":"ยาวิเศษกันเมาเรือ","who":"น้องต้นกล้า","sym":"กำลังจะนั่งเรือไปเกาะข้างๆ แต่เมาเรือ คลื่นไส้ทุกครั้ง","need":{"khing":2},"potion":"น้ำขิงอุ่น","pc":"#c99a52","foe":["ภูตคลื่นเหียน","#4fc8c0"],"tip":"ดื่มน้ำขิงหรือกินขิงก่อนออกเดินทางประมาณครึ่งถึงหนึ่งชั่วโมง ช่วยลดอาการคลื่นไส้จากการเมารถเมาเรือ"},{"t":"เจลคลายแดดเผา","who":"พี่ฝ้าย ไกด์นำเที่ยว","sym":"ตากแดดทั้งวัน ผิวแขนแดง แสบร้อน ไม่มีตุ่มพอง","need":{"aloe":2},"potion":"เจลว่านหางจระเข้","pc":"#6fb08c","foe":["ภูตแดดเผา","#ff9a3c"],"tip":"ให้ล้างหรือประคบผิวด้วยน้ำเย็นสะอาดก่อน แล้วจึงทาวุ้นว่าน หลีกเลี่ยงแดดจัดช่วงสายถึงบ่าย ถ้าผิวพองมาก มีไข้ หรือเวียนศีรษะ ต้องพบแพทย์"},{"t":"ยาระบายชาวเล","who":"ลุงทองชาวประมง","sym":"ออกเรือหลายวัน กินผักน้อย ท้องผูกไม่ถ่ายมา 4 วัน","need":{"senna":2},"potion":"ชามะขามแขก","pc":"#e8c51c","foe":["ภูตลำไส้ขี้เกียจ","#9b7a4a"],"tip":"ดื่มน้ำให้พอ กินผักผลไม้ที่มีใยอาหาร และขยับร่างกาย ใช้ยาระบายเป็นครั้งคราวเท่านั้น หากท้องผูกเรื้อรัง ปวดท้องมาก หรือถ่ายเป็นเลือด ต้องพบแพทย์"},{"boss":true,"t":"ศึกจอมมารหวัดเจ็บคอ","who":"ชาวหมู่บ้านริมหาด","sym":"จอมมารหวัดเจ็บคอบุกชายหาด ปล่อยละอองไอไปทั่ว ชาวบ้านล้มป่วยกันทั้งหมู่บ้าน","potion":"ชัยชนะเหนือจอมมารหวัด","pc":"#79c84a","foe":["จอมมารหวัดเจ็บคอ","#7bbf3a"],"tip":"ป้องกันหวัดได้ด้วยการล้างมือบ่อยๆ สวมหน้ากากอนามัยเมื่อป่วยหรืออยู่ในที่แออัด พักผ่อนให้พอ ฟ้าทะลายโจรช่วยบรรเทาอาการหวัดได้ แต่ไม่ใช่ยาป้องกันและไม่ใช่วัคซีน หากไข้สูง หอบเหนื่อย หรืออาการไม่ดีขึ้น ต้องพบแพทย์","bpat":"cold","heal":"fa","hp":46,"how":"ยิงลูกยาและใช้ประคบร้อนใส่จอมมาร หลบละอองไอสีเขียวที่มันพ่นออกมา เก็บฟ้าทะลายโจรที่งอกขึ้นในสนามเพื่อฟื้นพลังใจ","hint":"ยิงลูกยา ใช้ประคบร้อน หลบละอองไอ","healMsg":"ฟ้าทะลายโจรช่วยบรรเทาอาการหวัด เจ็บคอ ฟื้นพลังใจ!","sumMsg":"จอมมารเรียกลูกสมุนเชื้อหวัดออกมา!","win":"จอมมารหวัดสลายเป็นละอองแสง ชาวหมู่บ้านริมหาดค่อยๆ หายป่วย ขอบคุณอัญชันมาก"}],"mountain":[{"t":"ไข้หนาวบนทางขึ้นเขา","who":"พี่เมฆ นักเดินป่า","sym":"ค้างคืนบนเขาท่ามกลางอากาศหนาว ตื่นมาเจ็บคอ ไอ มีไข้ต่ำๆ","riddle":true,"need":{"fa":2},"clue":{"fa":"รสขมจัด ลำต้นเป็นสี่เหลี่ยม ใบเรียวปลายแหลม ดอกเล็กสีขาวมีลายม่วง"},"potion":"ยาฟ้าทะลายโจร","pc":"#3f9a3a","foe":["ภูตไข้หนาว","#8fb8e8"],"spit":0.25,"tip":"ใส่เสื้อผ้าให้อบอุ่น ดื่มน้ำอุ่นให้เพียงพอ ฟ้าทะลายโจรใช้บรรเทาอาการเจ็บคอและหวัดได้ ถ้าใช้ 3 วันแล้วอาการไม่ดีขึ้น มีไข้สูง หรือหายใจหอบเหนื่อย ต้องพบแพทย์"},{"t":"เหง้าทองแห่งหุบเขา","who":"ลุงคำ พ่อค้าเกลือ","sym":"งานบุญบนดอยมีแต่ของมันของทอด กินจนท้องอืด แน่นจุกเสียด","riddle":true,"need":{"kamin":1,"khing":1},"clue":{"kamin":"เหง้าหักแล้วเนื้อในสีเหลืองส้มสด ใบใหญ่รูปหอก ช่อดอกขาวอมชมพู","khing":"เหง้ารสเผ็ดร้อน เนื้อในสีเหลืองอ่อน ใบเรียวเรียงสลับสองข้างลำต้น"},"potion":"ยาขับลมเหง้าทอง","pc":"#ef8a12","foe":["ภูตลมภูเขา","#c2a8f0"],"spit":0.3,"tip":"ขมิ้นชันและขิงช่วยขับลม บรรเทาท้องอืด ผู้ที่มีนิ่วในถุงน้ำดีหรือกินยาต้านการแข็งตัวของเลือด ควรปรึกษาแพทย์หรือเภสัชกรก่อนใช้"},{"t":"น้ำมันนวดคนเก็บชา","who":"ป้าหอม คนเก็บใบชา","sym":"เดินขึ้นลงไหล่เขาเก็บชาทั้งสัปดาห์ ปวดเมื่อยน่องและหลัง กล้ามเนื้อตึง","riddle":true,"need":{"plai":2},"clue":{"plai":"เหง้าเนื้อในสีเหลืองแกมเขียว กลิ่นฉุนเฉพาะตัว นิยมใช้ทำน้ำมันนวดและลูกประคบ"},"potion":"น้ำมันไพล","pc":"#c9b23a","foe":["ภูตปวดน่อง","#d98a5a"],"spit":0.35,"tip":"ไพลใช้ภายนอก ทาหรือนวดบรรเทาปวดเมื่อย ห้ามทาบนแผลเปิดหรือรอบดวงตา ควรยืดกล้ามเนื้อก่อนและหลังทำงาน ถ้าเพิ่งพลิกหรือเคล็ดใหม่ๆ ภายใน 24 ชั่วโมงแรกให้ประคบเย็นก่อน"},{"t":"แผลถลอกกลางแดดจ้า","who":"น้องดาว ลูกสาวผู้นำทาง","sym":"ลื่นล้มบนหินแขนถลอก ล้างแผลสะอาดแล้ว และผิวไหม้แดดเพราะแดดบนยอดเขาแรงมาก","riddle":true,"need":{"buabok":1,"aloe":1},"clue":{"buabok":"ใบกลมคล้ายรูปไต ขอบหยัก ทอดเลื้อยตามดินชื้น ช่วยสมานแผล","aloe":"ใบอวบน้ำ ขอบใบมีหนาม ข้างในเป็นวุ้นใสเย็นชุ่ม"},"potion":"ครีมบัวบกและเจลว่าน","pc":"#5cc04a","foe":["ภูตแดดเผายอดดอย","#ff9a3c"],"spit":0.4,"tip":"บนที่สูงรังสียูวีแรงกว่าพื้นราบ ควรทาครีมกันแดด สวมหมวกและแว่นกันแดด แผลถลอกต้องล้างให้สะอาดก่อนทายา หากแผลบวมแดง มีหนอง หรือผิวไหม้พองมาก ต้องพบแพทย์"},{"boss":true,"bpat":"rock","heal":"plai","hp":60,"t":"ศึกอสูรหินปวดเมื่อย","who":"ชาวบ้านบนยอดดอย","sym":"อสูรหินยักษ์เกิดจากความปวดเมื่อยสะสมของผู้คนที่ยกของผิดท่าและนั่งนานไม่ขยับ มันเฝ้าทางขึ้นยอดเขาไม่ให้ใครผ่าน","potion":"ชัยชนะเหนืออสูรหิน","pc":"#9b8f80","foe":["อสูรหินปวดเมื่อย","#8f8578"],"how":"เมื่ออสูรหินกระโดดขึ้นสูง มันจะทุบพื้นจนเกิดคลื่นกระแทก ให้กดกระโดดตอนคลื่นมาถึง ระวังก้อนหินที่มันขว้างใส่ เก็บไพลที่งอกขึ้นเพื่อฟื้นพลังใจ","hint":"กระโดดข้ามคลื่นกระแทก หลบก้อนหิน","healMsg":"ไพลช่วยบรรเทาปวดเมื่อย ฟื้นพลังใจ!","sumMsg":"อสูรหินปลุกภูตปวดเมื่อยขึ้นมาจากรอยแยก!","win":"อสูรหินแตกออกเป็นกรวดทราย ทางขึ้นยอดเขาเปิดออก ชาวดอยเดินได้อย่างสบายตัวอีกครั้ง","tip":"ยกของหนักให้ย่อเข่า หลังตรง ถือของชิดตัว ลุกขยับร่างกายทุก 1 ชั่วโมงเมื่อนั่งนาน หากปวดหลังร้าวลงขา ขาชาหรืออ่อนแรง หรือควบคุมการขับถ่ายไม่ได้ ต้องรีบพบแพทย์"}]},"lessons":[{"t":"รสยาไทย","teacher":"ครูหมอยาบัวคำ","skill":"shot","col":"#5b8f3a","pts":["ตำราการแพทย์แผนไทยแบ่งรสยาเป็น 9 รส คือ ฝาด หวาน เมาเบื่อ ขม เผ็ดร้อน มัน หอมเย็น เค็ม และเปรี้ยว (บางตำรานับรสจืดเพิ่ม)","รสขม เช่น ฟ้าทะลายโจร บอระเพ็ด ใช้แก้ไข้ บำรุงน้ำดี","รสเผ็ดร้อน เช่น ขิง ข่า พริกไทย ช่วยขับลม แก้ท้องอืดท้องเฟ้อ","รสฝาด ช่วยสมานแผล แก้ท้องเสีย"],"quiz":[{"q":"ฟ้าทะลายโจรจัดเป็นยารสใด","o":["รสขม","รสหวาน","รสเค็ม"],"a":0,"why":"ฟ้าทะลายโจรรสขมจัด จัดเป็นยารสขม ใช้แก้ไข้"},{"q":"ถ้าท้องอืดท้องเฟ้อ ควรเลือกยารสใด","o":["รสเปรี้ยว","รสเผ็ดร้อน","รสเค็ม"],"a":1,"why":"ยารสเผ็ดร้อน เช่น ขิง ช่วยขับลม บรรเทาท้องอืด"},{"q":"รสฝาดมีสรรพคุณเด่นเรื่องใด","o":["ขับลม","บำรุงไขมัน","สมานแผล แก้ท้องเสีย"],"a":2,"why":"รสฝาดช่วยสมานแผลและแก้ท้องเสีย เช่น เปลือกมังคุด"}]},{"t":"ลูกประคบและการนวดไทย","teacher":"ครูหมอนวดสายใจ","skill":"press","col":"#d9772a","pts":["ลูกประคบใช้ความร้อนร่วมกับตัวยาสมุนไพร ช่วยลดปวดเมื่อยและคลายกล้ามเนื้อ","ส่วนผสมหลักคือไพล ร่วมกับขมิ้นชัน ตะไคร้ ผิวมะกรูด ใบมะขาม การบูร และเกลือ","ก่อนประคบต้องทดสอบความร้อนที่ท้องแขนก่อนเสมอ","ไม่ควรประคบร้อนบริเวณที่บวม แดง ร้อน จากการอักเสบเฉียบพลันใน 24 ชั่วโมงแรก ให้ประคบเย็นก่อน"],"quiz":[{"q":"สมุนไพรหลักในลูกประคบคืออะไร","o":["มะขามแขก","ไพล","ว่านหางจระเข้"],"a":1,"why":"ไพลเป็นสมุนไพรหลักของลูกประคบ ช่วยลดปวดเมื่อยและฟกช้ำ"},{"q":"ข้อเท้าแพลงใหม่ๆ บวมแดงใน 24 ชั่วโมงแรก ควรทำอย่างไร","o":["ประคบเย็นก่อน","ประคบร้อนทันที","นวดแรงๆ"],"a":0,"why":"ช่วงอักเสบเฉียบพลันควรประคบเย็นก่อน ถ้าประคบร้อนจะบวมมากขึ้น"},{"q":"ก่อนประคบ ควรทดสอบความร้อนที่ใด","o":["หน้าผาก","ไม่ต้องทดสอบ","ท้องแขน"],"a":2,"why":"ทดสอบที่ท้องแขนก่อน เพื่อป้องกันผิวไหม้พอง"}]},{"t":"ใช้ยาสมุนไพรอย่างสมเหตุผล","teacher":"เภสัชกรแก้วตา","skill":"guard","col":"#2f8fa8","pts":["เลือกผลิตภัณฑ์สมุนไพรที่มีเลขทะเบียนหรือเลขจดแจ้งบนฉลาก และซื้อจากแหล่งที่เชื่อถือได้ เช่น ร้านยาที่มีเภสัชกร","ใช้ให้ตรงกับอาการ ตามขนาดและระยะเวลาที่ฉลากกำหนด เช่น ใช้ฟ้าทะลายโจรบรรเทาหวัดแล้ว 3 วันอาการไม่ดีขึ้น ควรพบแพทย์","สมุนไพรไม่ได้ปลอดภัยเสมอไปเพียงเพราะมาจากธรรมชาติ อาจแพ้ หรือเสริมฤทธิ์กับยาแผนปัจจุบัน เช่น ผู้ที่กินยาต้านการแข็งตัวของเลือด ควรปรึกษาแพทย์หรือเภสัชกรก่อนใช้ขิงหรือขมิ้นชัน","ระวังโฆษณาเกินจริง เช่น อ้างว่ารักษาได้ทุกโรค หายขาดร้อยเปอร์เซ็นต์ หรือให้หยุดยาที่แพทย์สั่ง","หญิงตั้งครรภ์ หญิงให้นมบุตร เด็กเล็ก ผู้สูงอายุ และผู้มีโรคประจำตัว ควรปรึกษาผู้เชี่ยวชาญก่อนใช้สมุนไพรทุกครั้ง"],"quiz":[{"q":"ผลิตภัณฑ์สมุนไพรแบบใดน่าสงสัยที่สุด","o":["มีเลขทะเบียน บอกขนาดใช้และข้อควรระวังครบถ้วน","ฉลากอ้างว่ารักษาได้ทุกโรค หายขาดใน 7 วัน ไม่มีเลขทะเบียน","ซื้อจากร้านยาที่มีเภสัชกรให้คำแนะนำ"],"a":1,"why":"การอ้างว่ารักษาได้ทุกโรคหรือหายขาด และไม่มีเลขทะเบียน เป็นสัญญาณของผลิตภัณฑ์ที่ไม่น่าเชื่อถือ"},{"q":"คุณป้ากินยาต้านการแข็งตัวของเลือดอยู่ อยากกินขมิ้นชันแคปซูลแก้ท้องอืด ควรแนะนำอย่างไร","o":["กินได้เลย เพราะเป็นสมุนไพรธรรมชาติ","กินเพิ่มเป็นสองเท่าจะได้หายเร็ว","ปรึกษาแพทย์หรือเภสัชกรก่อน เพราะอาจเสริมฤทธิ์ทำให้เลือดออกง่าย"],"a":2,"why":"ขมิ้นชันอาจเสริมฤทธิ์ยาต้านการแข็งตัวของเลือด ผู้ที่ใช้ยากลุ่มนี้จึงควรปรึกษาแพทย์หรือเภสัชกรก่อน"},{"q":"ใช้ฟ้าทะลายโจรบรรเทาหวัดมา 3 วันแล้ว อาการไม่ดีขึ้น ควรทำอย่างไร","o":["ไปพบแพทย์","เพิ่มขนาดยาเองเป็นสองเท่า","กินต่อไปอีกหนึ่งเดือน"],"a":0,"why":"ถ้าใช้ 3 วันแล้วอาการไม่ดีขึ้น ควรพบแพทย์ ไม่ควรเพิ่มขนาดหรือใช้ต่อเนื่องนานเอง"}]}],"story":{"prologue":[{"s":"narr","t":"นานมาแล้ว หมู่เกาะสมุนไพรเคยสว่างไสวด้วย “คัมภีร์ใบลานโอสถ” ตำราที่บันทึกภูมิปัญญาการรักษาของบรรพบุรุษไว้ทั้งหมด"},{"s":"narr","t":"แต่ในคืนเดือนมืดคืนหนึ่ง หมอกสีเทาพัดมาจากหอคอยทางทิศเหนือ คัมภีร์ถูกฉีกออกเป็นหกหน้า ปลิวหายไปทั่วหมู่เกาะ"},{"s":"narr","t":"นับแต่นั้น ความเจ็บป่วยก็ก่อตัวเป็นอสูรร้าย หมอยาผู้กล้าหลายคนออกตามหาคัมภีร์และไม่ได้กลับมา หนึ่งในนั้นคือ “หมอยาดาวเรือง” แม่ของอัญชัน"},{"s":"bua","t":"อัญชัน ตื่นเถิด หม้อยาในศาลาเรืองแสงอีกครั้งแล้ว แปลว่าคัมภีร์หน้าแรกอยู่ไม่ไกลจากที่นี่"},{"s":"anchan","t":"ครูบัวคำคะ ถ้าหนูรวบรวมคัมภีร์ได้ครบ หนูจะรู้ไหมคะว่าแม่หายไปไหน"},{"s":"bua","t":"ครูเองก็ไม่รู้คำตอบ แต่ครูรู้ว่าแม่ของเธอเชื่อเสมอว่า ยาที่ดีต้องมาคู่กับความรู้ที่ถูกต้อง จำไว้ให้ดีนะ"},{"s":"villain","t":"หมอยาตัวน้อย… ทุกครั้งที่มนุษย์ใช้ยาผิดวิธี กินยาไม่ตรงโรค หรือหลงเชื่อคำโฆษณา หมอกของข้าก็ยิ่งหนาขึ้น เจ้าจะหยุดข้าได้อย่างไร"},{"s":"anchan","t":"ด้วยความรู้ค่ะ! หนูจะเรียนให้มาก ปรุงยาให้ถูกโรค แล้วหนูจะพาแม่กลับบ้านให้ได้"},{"s":"narr","t":"การเดินทางของนักปรุงยาฝึกหัดได้เริ่มต้นขึ้นแล้ว"}],"garden_in":[{"s":"bua","t":"เริ่มจากสวนของเราเองก่อน ชาวบ้านป่วยกันหลายคน ฟังอาการให้ดี แล้วเลือกสมุนไพรให้ตรงโรค"},{"s":"anchan","t":"ฟังอาการ เลือกให้ตรง ปรุงให้ถูก รับทราบค่ะครู!"},{"s":"bua","t":"ระวังภูตร้ายที่เกิดจากความเจ็บป่วยด้วย ถ้ามันเข้ามาใกล้ กระโดดเหยียบมันได้เลย"}],"garden_boss":[{"s":"narr","t":"ลมกรรโชกพัดทั่วสวน ใบไม้ปลิวว่อน เงาร่างมหึมาค่อยๆ พองตัวขึ้นกลางลานศาลา"},{"s":"boss","n":"ราชาลมท้องอืด","c":"#a98cf0","t":"เอิ๊ก! งานเลี้ยงเมื่อคืนวิเศษนัก ทุกคนกินจนจุก กินแล้วนอนทันที ข้าจึงพองโตได้ขนาดนี้!"},{"s":"anchan","t":"ขิง ขมิ้นชัน ตะไคร้ ช่วยขับลมได้ก็จริง แต่สิ่งสำคัญกว่าคือกินให้พอดี เตรียมตัวแฟบได้เลย!"}],"garden_out":[{"s":"narr","t":"ราชาลมท้องอืดแฟบลงจนหายไปในสายลม เหลือเพียงแผ่นใบลานเรืองแสงค่อยๆ ร่อนลงสู่มือของอัญชัน"},{"s":"page","n":"คัมภีร์ใบลานโอสถ หน้าที่ 1","t":"รู้จักโรค ก่อนรู้จักยา ฟังอาการให้ถี่ถ้วน แล้วจึงเลือกยาให้ตรงกับโรค"},{"s":"bua","t":"หน้าแรกสอนหัวใจของหมอยา ต้องรู้ก่อนว่าป่วยเป็นอะไร จึงจะเลือกยาได้ถูก"},{"s":"anchan","t":"ด้านหลังใบลานมีลายมือ… นี่ลายมือแม่!"},{"s":"page","n":"ลายมือของหมอยาดาวเรือง","t":"ลูกรัก หากลูกได้อ่านข้อความนี้ แม่ยังอยู่ทางทิศเหนือ ตามแสงหม้อยาไปเรื่อยๆ แล้วเราจะได้พบกัน"},{"s":"anchan","t":"แม่ยังอยู่! ครูคะ หนูจะไปต่อทันทีเลย"}],"beach_in":[{"s":"villager","n":"ลุงทอง ชาวประมง","t":"หนูอัญชัน! ทุกเช้ามีหมอกสีเขียวลอยมาจากทะเล คนในหมู่บ้านไอจามกันทั้งบ้าน เรือก็ออกหาปลาไม่ได้"},{"s":"anchan","t":"หมอกสีเขียว… ต้องเป็นฝีมือราชันโรคาแน่ๆ หนูจะช่วยทุกคนเองค่ะ"},{"s":"villager","n":"ลุงทอง ชาวประมง","t":"ระวังตัวด้วยนะ ภูตร้ายแถวนี้ตัวใหญ่กว่าในสวนเยอะ"}],"beach_boss":[{"s":"narr","t":"ฟ้าครึ้มลงทันใด คลื่นซัดแรง ละอองสีเขียวหมุนวนเป็นพายุกลางหาด"},{"s":"boss","n":"จอมมารหวัดเจ็บคอ","c":"#7bbf3a","t":"แค่กๆ! คนที่ป่วยแล้วไม่ล้างมือ ไอจามไม่ปิดปาก คือกองทัพของข้าทั้งนั้น!"},{"s":"anchan","t":"งั้นหนูจะสอนทุกคนให้ล้างมือ สวมหน้ากากเวลาป่วย แล้วจะปราบเจ้าให้สิ้นซาก!"}],"beach_out":[{"s":"narr","t":"ละอองสีเขียวสลายกลายเป็นแสงระยิบระยับ ทะเลกลับมาใสอีกครั้ง ใบลานหน้าใหม่ลอยขึ้นมากับเกลียวคลื่น"},{"s":"page","n":"คัมภีร์ใบลานโอสถ หน้าที่ 2","t":"ป้องกันดีกว่ารักษา รักษาความสะอาด กินดี นอนพอ แล้วโรคจะเข้าใกล้ได้ยาก"},{"s":"villain","t":"เก่งนี่… แต่อย่าเพิ่งดีใจไป บนภูเขาเมฆหมอก มีใครบางคนที่เจ้าอยากพบรออยู่"},{"s":"anchan","t":"…แม่?"},{"s":"bua","t":"อัญชัน ก่อนขึ้นเขา แวะไปเรียนกับเภสัชกรแก้วตาก่อน ความรู้เรื่องการใช้ยาอย่างปลอดภัยจะเป็นเกราะคุ้มกันเธอ"}],"mountain_in":[{"s":"narr","t":"ยิ่งขึ้นสูง หมอกยิ่งหนา จนแทบมองไม่เห็นปลายมือตัวเอง"},{"s":"elder","n":"ตาหมอผาหมอก","t":"ที่นี่หมอกบังชื่อของสมุนไพรทุกต้น หนูต้องจำลักษณะจริงของมันให้ได้ ทั้งใบ ดอก เหง้า กลิ่น และรส"},{"s":"anchan","t":"เหมือนที่แม่เคยพาหนูเดินดูสมุนไพรตอนเด็กๆ… หนูจะจำให้ได้ทุกต้นค่ะ"},{"s":"elder","n":"ตาหมอผาหมอก","t":"แม่ของหนูเคยผ่านมาที่นี่ นางช่วยรักษาคนทั้งดอยก่อนเดินขึ้นยอดเขาไป แล้วหมอกก็กลืนทุกอย่าง"},{"s":"elder","n":"ตาหมอผาหมอก","t":"จำไว้ เก็บผิดต้นที่นี่จะเสียเวลามาก และภูตบางตัวจะพ่นพิษมาจากระยะไกล อย่ายืนนิ่งนะ"}],"mountain_boss":[{"s":"narr","t":"พื้นดินสั่นสะเทือน ก้อนหินมหึมาลุกขึ้นยืน ดวงตาสีส้มลุกโชนจ้องมาที่อัญชัน"},{"s":"boss","n":"อสูรหินปวดเมื่อย","c":"#8f8578","t":"ยกของหนักผิดท่า นั่งก้มหน้าจอทั้งวันไม่ขยับ… ความปวดเมื่อยของมนุษย์ทำให้ข้าแข็งแกร่งดั่งหินผา!"},{"s":"anchan","t":"ถ้าเจ้าทุบพื้น หนูก็จะกระโดดหลบ และไพลก็อยู่ข้างหนูแล้ว!"}],"mountain_out":[{"s":"narr","t":"อสูรหินแตกร่วงเป็นกรวดทราย ทางขึ้นยอดเขาเปิดออก บนแท่นหินมีใบลานหน้าที่สามวางอยู่"},{"s":"page","n":"คัมภีร์ใบลานโอสถ หน้าที่ 3","t":"ใช้ยาให้ถูกโรค ถูกขนาด ถูกเวลา ถูกคน ยาที่ดีที่สุดก็เป็นพิษได้หากใช้ผิด"},{"s":"narr","t":"ข้างแท่นหิน มีผ้าคลุมสีม่วงผืนหนึ่งพาดอยู่ ยังอุ่นราวกับเพิ่งถูกวางไว้"},{"s":"anchan","t":"ผ้าคลุมของแม่…"},{"s":"villain","t":"แม่ของเจ้าเป็นแขกคนสำคัญในหอคอยของข้า มาให้ถึงหากเจ้ากล้า หมอยาตัวน้อย"},{"s":"anchan","t":"รอหนูก่อนนะแม่ หนูจะไปให้ถึงหอคอยให้ได้"},{"s":"narr","t":"บทต่อไป: เมืองสมุนไพร และโรงเรียนนวด (เร็วๆ นี้)"}]}};
+/* ภาพประกอบสมุนไพรแบบการ์ตูนสำหรับสมุดภาพ (Herbarium)
+   ลักษณะใบ ดอก และสีอ้างอิงลักษณะพฤกษศาสตร์ของต้นจริง เพื่อให้ผู้เล่นจำต้นจริงได้ */
+const HERB_ART=(()=>{
+const ST='#24402a';
+/* ใบรูปหอก/รูปไข่ วาดจากโคนใบ (0,0) ขึ้นไปตามความยาว len แล้วหมุนด้วยมุม a */
+const L=(x,y,len,w,a,f,vein=1,s=ST)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0C${w} ${-len*.22} ${w*.85} ${-len*.72} 0 ${-len}C${-w*.85} ${-len*.72} ${-w} ${-len*.22} 0 0z" fill="${f}" stroke="${s}" stroke-width="1.5" stroke-linejoin="round"/>${vein?`<path d="M0 -2L0 ${-len*.9}" stroke="${s}" stroke-width="1" opacity=".5"/>`:''}</g>`;
+const bg=(a,b)=>`<circle cx="100" cy="100" r="97" fill="${a}"/><ellipse cx="100" cy="178" rx="74" ry="11" fill="${b}" opacity=".55"/>`;
+const sv=b=>`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
+/* ฟ้าทะลายโจร: ลำต้นตั้งตรงเป็นสี่เหลี่ยม ใบเดี่ยวเรียงตรงข้าม รูปหอกปลายแหลม สีเขียวเข้ม ดอกเล็กสีขาวมีลายสีม่วงแดง ออกเป็นช่อโปร่งที่ปลายกิ่ง */
+const fa=()=>{let s=bg('#eaf6e2','#8bbf6a');
+ [[78,58],[100,40],[122,62]].forEach(([x,top])=>{s+=`<rect x="${x-2.2}" y="${top}" width="4.4" height="${176-top}" fill="#4f8a3a" stroke="${ST}" stroke-width="1"/>`;
+  for(let k=0;k<5;k++){const y=168-k*(176-top)/5.4,len=34-k*3.5;s+=L(x,y,len,7,-62,'#2f7a2c')+L(x,y,len,7,62,'#2f7a2c')}
+  for(let b=-1;b<=1;b+=2){const ex=x+b*14,ey=top-14;s+=`<path d="M${x} ${top+4}Q${x+b*4} ${top-6} ${ex} ${ey}" stroke="#4f8a3a" stroke-width="1.8" fill="none"/>`;
+   s+=`<g transform="translate(${ex} ${ey})"><path d="M0 0c-3-1-4-5-1-6 1 2 2 2 2 0 3 1 2 5-1 6z" fill="#fff" stroke="#9a7ab0" stroke-width=".7"/><path d="M-.4 -1.5v-2.5M.8 -1.5v-2" stroke="#9a2f8a" stroke-width=".7"/><path d="M0 0c-2 1-3 4-1 5 1-1 2-1 2 0 2-1 1-4-1-5z" fill="#fff" stroke="#9a7ab0" stroke-width=".7"/></g>`}
+  s+=`<g transform="translate(${x} ${top-3}) scale(1.1)"><path d="M0 0c-3-1-4-5-1-6 1 2 2 2 2 0 3 1 2 5-1 6z" fill="#fff" stroke="#9a7ab0" stroke-width=".7"/><path d="M-.4 -1.5v-2.5M.8 -1.5v-2" stroke="#9a2f8a" stroke-width=".7"/></g>`});
+ return sv(s)};
+/* ขมิ้นชัน: ใบใหญ่รูปใบหอกกว้าง ออกจากโคน ก้านใบยาว ช่อดอกทรงกระบอก ใบประดับสีเขียวอ่อนปลายสีชมพู เหง้ามีแขนง เนื้อในสีเหลืองส้มสด */
+const kamin=()=>{let s=bg('#fff3df','#e0b070');
+ [[-38,104],[-14,118],[14,116],[40,100]].forEach(([a,len])=>{s+=`<g transform="translate(100 168) rotate(${a})"><path d="M0 0V-40" stroke="#3f7a30" stroke-width="5"/></g>`+L(100+Math.sin(a*Math.PI/180)*40,168-Math.cos(a*Math.PI/180)*40,len-30,24,a,'#4f9e3c')});
+ for(let i=0;i<6;i++){const y=150-i*10,w=12-i*.8;s+=`<path d="M${100-w} ${y}Q100 ${y-14} ${100+w} ${y}Q100 ${y-4} ${100-w} ${y}z" fill="${i>3?'#f2a8c8':'#e8f2d0'}" stroke="#7a9a5a" stroke-width="1"/>`}
+ s+=`<path d="M60 172c4-10 22-12 34-6 8-6 22-6 30 0 10-4 22 0 24 8-6 6-80 8-88-2z" fill="#c08a4a" stroke="#6a4a20" stroke-width="1.5"/><path d="M70 170c-8-6-14-4-18 0M132 170c8-6 16-6 20-2" stroke="#c08a4a" stroke-width="6" stroke-linecap="round"/>`;
+ s+=`<g transform="translate(152 150)"><circle r="15" fill="#c08a4a" stroke="#6a4a20" stroke-width="1.5"/><circle r="12" fill="#f58a10"/><circle r="7" fill="#ffa52a" opacity=".8"/></g>`;
+ return sv(s)};
+/* ขิง: ลำต้นเทียมตั้งตรง ใบแคบรูปใบหอก เรียงสลับเป็นสองแถว เหง้าแตกแขนงเป็นข้อ ผิวสีน้ำตาลอ่อน เนื้อในสีเหลืองอ่อน */
+const khing=()=>{let s=bg('#f6efe0','#c9a878');
+ [[82,56],[102,38],[122,60]].forEach(([x,top])=>{s+=`<path d="M${x} 168V${top}" stroke="#4a8a3a" stroke-width="4"/>`;
+  for(let k=0;k<7;k++){const y=160-k*(168-top)/7.2,side=k%2?1:-1;s+=L(x,y,40-k*2,5.5,side*68,'#3e8f3c')}});
+ s+=`<path d="M54 172c6-10 20-8 26-2 6-10 20-10 28-2 8-8 22-6 28 2 8-2 16 2 14 8-20 6-80 6-96-6z" fill="#dcbc8a" stroke="#8a6a3a" stroke-width="1.5"/><path d="M76 166c-2-8 2-12 6-12M118 164c0-8 4-10 8-10" stroke="#dcbc8a" stroke-width="7" stroke-linecap="round"/>`;
+ s+=`<g transform="translate(156 152)"><circle r="14" fill="#dcbc8a" stroke="#8a6a3a" stroke-width="1.5"/><circle r="11" fill="#f3e3a0"/></g>`;
+ return sv(s)};
+/* ว่านหางจระเข้: ใบอวบน้ำหนา เรียงเป็นกอ รูปใบหอกปลายแหลม สีเขียวอมเทา ขอบใบมีหนามเล็ก มีจุดขาวประปราย ดอกสีเหลืองรูปหลอดบนก้านช่อสูง วุ้นในใบใส */
+const aloe=()=>{let s=bg('#e6f4ee','#a8c8a0');
+ s+=`<path d="M138 168V40" stroke="#8aa070" stroke-width="3"/>`;for(let i=0;i<7;i++){const y=44+i*7;s+=`<path d="M138 ${y}l${i%2?9:-9} 6" stroke="#f2c21c" stroke-width="4.5" stroke-linecap="round"/>`}
+ [[-62,70],[-40,96],[-18,112],[4,118],[24,108],[46,92],[66,70]].forEach(([a,len])=>{const w=14;let t='';for(let k=1;k<9;k++){const f=k/9,px=w*(1-f),py=-len*f;t+=`<path d="M${px} ${py}l3.2 -1.2l-2 3z" fill="#e8f0d0"/><path d="M${-px} ${py}l-3.2 -1.2l2 3z" fill="#e8f0d0"/>`}
+  let dots='';for(let k=0;k<4;k++)dots+=`<ellipse cx="${(k%2?3:-3)}" cy="${-len*(.2+k*.15)}" rx="1.8" ry="1" fill="#e6f2e8" opacity=".8"/>`;
+  s+=`<g transform="translate(100 172) rotate(${a})"><path d="M${-w} 0L0 ${-len}L${w} 0z" fill="#7fae94" stroke="#3a6a50" stroke-width="1.6" stroke-linejoin="round"/>${t}${dots}<path d="M0 -4V${-len*.8}" stroke="#5a8a70" stroke-width="1.2" opacity=".6"/></g>`});
+ s+=`<g transform="translate(44 160) rotate(-20)"><rect x="-16" y="-9" width="32" height="18" rx="8" fill="#7fae94" stroke="#3a6a50" stroke-width="1.5"/><rect x="-12" y="-5.5" width="24" height="11" rx="5" fill="#eafff4"/><ellipse cx="-4" cy="-2" rx="4" ry="1.4" fill="#fff"/></g>`;
+ return sv(s)};
+/* บัวบก: ลำต้นเลื้อยไปตามดิน (ไหล) ออกรากตามข้อ ใบรูปไตหรือเกือบกลม ขอบใบหยักมน ก้านใบยาว */
+const buabok=()=>{let s=bg('#e8f6e4','#7fb060');
+ s+=`<path d="M22 172C50 164 70 176 100 170S150 164 180 172" stroke="#8a7a4a" stroke-width="3.5" fill="none"/>`;
+ const kid=(cx,cy,r,rot)=>{let d='';const n=72,px=cx,py=cy+r*.55;for(let i=0;i<=n;i++){const t=Math.PI*.5+Math.PI*.1+i/n*Math.PI*1.8,rr=r*(1+.035*Math.cos((i/n)*Math.PI*1.8*9));d+=(i?'L':'M')+(cx+Math.cos(t)*rr).toFixed(1)+' '+(cy+Math.sin(t)*rr*.92).toFixed(1)}d+=`L${px} ${py-r*.15}z`;
+  let v='';for(let k=0;k<7;k++){const t=-Math.PI*.5-1.6+k*.53;v+=`<path d="M${px} ${py-r*.15}L${(cx+Math.cos(t+Math.PI)*-r*.0+Math.cos(-t)*0+Math.cos(t)*r*.8).toFixed(1)} ${(cy+Math.sin(t)*r*.75).toFixed(1)}" stroke="#2f7a2c" stroke-width=".9" opacity=".55"/>`}
+  return `<g transform="rotate(${rot} ${px} ${py})"><path d="${d}" fill="#5cb848" stroke="${ST}" stroke-width="1.5" stroke-linejoin="round"/>${v}</g>`};
+ [[46,170,116,20,-14],[78,172,92,24,6],[100,170,128,22,-4],[126,168,96,25,10],[156,170,120,19,16],[64,172,138,15,-20],[140,168,140,16,8]].forEach(([bx,by,ty,r,rot])=>{s+=`<path d="M${bx} ${by}Q${bx+rot*.6} ${(by+ty)/2} ${bx+rot*.8} ${ty+r*.2}" stroke="#6aa848" stroke-width="2.4" fill="none"/>`+kid(bx+rot*.8,ty-r*.35,r,rot)});
+ [46,100,156].forEach(x=>s+=`<path d="M${x} 172l-4 8M${x} 172l3 9M${x} 172l0 9" stroke="#b8a070" stroke-width="1.3"/>`);
+ return sv(s)};
+/* ตะไคร้: ขึ้นเป็นกอ ใบยาวแคบคล้ายใบหญ้า ปลายโค้งลง โคนกาบใบหุ้มลำต้นอวบ สีขาวนวล อมม่วงอ่อน มีกลิ่นหอม */
+const takrai=()=>{let s=bg('#f1f7e2','#b8c878');
+ for(let i=0;i<13;i++){const x=86+i*2.3,a=(i-6)*9,ex=100+Math.sin(a*Math.PI/180)*120,ey=110-Math.cos(a*Math.PI/180)*80;const cx=x+(ex-x)*.3,cy=30+Math.abs(i-6)*6;
+  s+=`<path d="M${x} 128Q${cx} ${cy} ${ex} ${ey+30}" stroke="${i%3?'#9cc85a':'#86b84a'}" stroke-width="5" fill="none" stroke-linecap="round"/>`}
+ for(let i=0;i<5;i++){const x=84+i*8;s+=`<path d="M${x} 172C${x-3} 150 ${x-2} 136 ${x+1} 124L${x+6} 124C${x+8} 136 ${x+8} 150 ${x+6} 172z" fill="#f1ead2" stroke="#9a8a6a" stroke-width="1.2"/><path d="M${x+1} 160h5M${x+1} 148h5" stroke="#c8a8c8" stroke-width="2.4"/>`}
+ s+=`<path d="M86 174l-8 6M100 174v8M116 174l8 6" stroke="#b8a070" stroke-width="1.5"/>`;
+ return sv(s)};
+/* มะขามแขก: ไม้พุ่ม ใบประกอบแบบขนนก ใบย่อยรูปใบหอกแคบ เรียงตรงข้าม ดอกสีเหลืองห้ากลีบ ฝักแบนรูปขอบขนาน โค้งเล็กน้อย */
+const senna=()=>{let s=bg('#fff8de','#d8c070');
+ s+=`<path d="M100 176V70M100 130L66 96M100 112L136 82" stroke="#7a5a3a" stroke-width="5" stroke-linecap="round"/>`;
+ const pin=(x,y,a,n)=>{let g=`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0V${-n*12-6}" stroke="#4f7a30" stroke-width="1.8"/>`;for(let k=0;k<n;k++){const yy=-8-k*12;g+=L(0,yy,20,5,-58,'#4f8f36',1)+L(0,yy,20,5,58,'#4f8f36',1)}return g+L(0,-n*12-6,18,5,0,'#4f8f36',1)+'</g>'};
+ s+=pin(100,150,-48,4)+pin(100,146,50,4)+pin(66,96,-20,4)+pin(136,82,24,4)+pin(100,74,-4,4);
+ const fl=(x,y)=>{let g=`<g transform="translate(${x} ${y})">`;for(let k=0;k<5;k++)g+=`<ellipse cx="0" cy="-6" rx="4.4" ry="6.4" fill="#f5cd1c" stroke="#c99a10" stroke-width=".8" transform="rotate(${k*72})"/>`;return g+'<circle r="2.6" fill="#8a5a1a"/></g>'};
+ s+=fl(56,70)+fl(150,62)+fl(118,40);
+ s+=`<g transform="translate(150 124) rotate(30)"><path d="M-6 -24C4 -20 6 16 -2 26C-10 16 -12 -16 -6 -24z" fill="#c8c070" stroke="#7a7030" stroke-width="1.4"/><path d="M-4 -14v30" stroke="#9a9040" stroke-width="1" stroke-dasharray="3 4"/></g>`;
+ s+=`<g transform="translate(46 140) rotate(-24)"><path d="M-5 -22C4 -18 6 14 -2 22C-9 14 -11 -14 -5 -22z" fill="#b8a85a" stroke="#7a7030" stroke-width="1.4"/></g>`;
+ return sv(s)};
+/* ไพล: ลำต้นเทียมสูง ใบรูปใบหอกเรียงสลับสองแถว ช่อดอกโผล่จากดินแยกจากลำต้น ใบประดับสีน้ำตาลแดง ดอกสีขาวนวล เหง้าเนื้อในสีเหลืองแกมเขียว กลิ่นฉุน */
+const plai=()=>{let s=bg('#f7f0dc','#c9b06a');
+ [[86,40],[108,30]].forEach(([x,top])=>{s+=`<path d="M${x} 168V${top}" stroke="#3f8a42" stroke-width="5"/>`;
+  for(let k=0;k<7;k++){const y=158-k*(168-top)/7.4,side=k%2?1:-1;s+=L(x,y,48-k*2.5,8.5,side*66,'#3a8a42')}});
+ s+=`<g transform="translate(146 170)"><path d="M0 0V-14" stroke="#8a5a3a" stroke-width="3"/>`;for(let i=0;i<6;i++){const y=-14-i*7,w=10-i*1.2;s+=`<path d="M${-w} ${y}Q0 ${y-12} ${w} ${y}Q0 ${y-3} ${-w} ${y}z" fill="#a8503a" stroke="#6a2a1a" stroke-width=".9"/>`}s+=`<ellipse cx="7" cy="-36" rx="3.6" ry="5" fill="#fff6dc" stroke="#c9b06a" stroke-width=".8"/><ellipse cx="-6" cy="-24" rx="3.6" ry="5" fill="#fff6dc" stroke="#c9b06a" stroke-width=".8"/></g>`;
+ s+=`<path d="M56 172c6-10 22-10 28-2 8-8 22-8 30 0 6-4 12 0 12 6-22 6-62 6-70-4z" fill="#d8c070" stroke="#8a7a30" stroke-width="1.5"/>`;
+ s+=`<g transform="translate(46 152)"><circle r="14" fill="#d8c070" stroke="#8a7a30" stroke-width="1.5"/><circle r="11" fill="#d2d84a"/><circle r="6" fill="#e2e67a" opacity=".8"/></g>`;
+ return sv(s)};
+return {fa:fa(),kamin:kamin(),khing:khing(),aloe:aloe(),buabok:buabok(),takrai:takrai(),senna:senna(),plai:plai()}})();
 {
 const $=s=>document.querySelector(s);
 const gaEvent=(n,p)=>{try{if(window.gtag)window.gtag('event',n,p||{})}catch(e){}};
@@ -352,10 +453,10 @@ const NODES=[{type:'lesson',i:0},{type:'ch',i:0},{type:'lesson',i:1},{type:'ch',
 const DIFF={easy:{name:'ง่าย',foeN:.7,spd:.85,time:1.3,boss:.7,hp:1,wrong:5,spit:0},normal:{name:'ปกติ',foeN:1,spd:1,time:1,boss:1,hp:0,wrong:8,spit:0},hard:{name:'ยาก',foeN:1.4,spd:1.18,time:.82,boss:1.35,hp:0,wrong:12,spit:.35,wrongHeart:true}};
 let diff=(()=>{try{return localStorage.getItem('anchan-diff')}catch(e){}})();if(!DIFF[diff])diff='normal';
 const DF=()=>DIFF[diff];
-let SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[]};
+let SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[],hc:{},tro:[],troNew:[]};
 try{const s=JSON.parse(localStorage.getItem('anchan-save-v2')||'null');if(s)SAVE=Object.assign(SAVE,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('anchan-save-v2',JSON.stringify(SAVE))}catch(e){}};
-SAVE.st=SAVE.st||[];SAVE.pages=SAVE.pages||[];NODES.forEach((n,i)=>{if(n.type==='ch'&&i<SAVE.prog&&!SAVE.pages.includes(CH[n.i].id))SAVE.pages.push(CH[n.i].id)});
+SAVE.st=SAVE.st||[];SAVE.pages=SAVE.pages||[];SAVE.hc=SAVE.hc||{};SAVE.tro=SAVE.tro||[];SAVE.troNew=SAVE.troNew||[];(SAVE.seen||[]).forEach(k=>{if(!SAVE.hc[k])SAVE.hc[k]=1});NODES.forEach((n,i)=>{if(n.type==='ch'&&i<SAVE.prog&&!SAVE.pages.includes(CH[n.i].id))SAVE.pages.push(CH[n.i].id)});
 const seen=new Set(SAVE.seen);
 const R=46,TIME=120;
 const isTouch=matchMedia('(pointer:coarse)').matches;
@@ -749,7 +850,7 @@ $('#skElem').addEventListener('pointerdown',e=>{e.preventDefault();elemReq=true}
 $('#elemPill').addEventListener('pointerdown',e=>{e.preventDefault();elemReq=true});
 
 /* ---------- ui helpers ---------- */
-const OVS=['#title','#credits','#mapov','#lesson','#intro','#card','#potion','#book','#end','#story','#weapon'];
+const OVS=['#title','#credits','#mapov','#lesson','#intro','#card','#potion','#book','#end','#story','#weapon','#trophy'];
 const showOv=id=>{OVS.forEach(s=>$(s).classList.toggle('hide',s!==id))};
 const hideAll=()=>OVS.forEach(s=>$(s).classList.add('hide'));
 let toastT;function toast(t,bad){const e=$('#toast');e.textContent=t;e.classList.toggle('bad',!!bad);e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,bad?3200:2400)}
@@ -823,13 +924,13 @@ function openMap(){state='map';document.body.classList.remove('playing');hudShow
   const st=n.type==='soon'?'เร็วๆ นี้':done?'สำเร็จแล้ว':now?'ไปต่อเลย':'ล็อกอยู่';
   return `<button class="node ${done?'done':''} ${now&&n.type!=='soon'?'now':''} ${lock?'lock':''}" data-n="${i}" ${lock?'disabled':''}>${nodeIcon(n.type,c)}<span><b>${t}</b><small>${d}</small></span><span class="st">${st}</span></button>`}).join('');
  $('#mapKick').textContent=`บันทึกการเดินทาง · คัมภีร์ใบลาน ${SAVE.pages.length}/6 หน้า · ความยาก${DF().name}`;
- showOv('#mapov')}
+ showOv('#mapov');checkTrophy();if(SAVE.troNew.length)setTimeout(()=>showTrophy(openMap),300)}
 $('#nodes').onclick=e=>{const b=e.target.closest('[data-n]');if(!b||b.disabled)return;sfx.ui();const n=NODES[+b.dataset.n];curNode=+b.dataset.n;if(n.type==='lesson')startLesson(n.i);else if(n.type==='ch')startChapter(n.i)};
 $('#mapStory').onclick=()=>{sfx.ui();const ks=['prologue',...CH.flatMap(c=>[c.id+'_in',c.id+'_boss',c.id+'_out'])].filter(stSeen);const k=ks[ks.length-1]||'prologue';playStory(k,openMap,true)};
 $('#mapTitle').onclick=()=>{state='title';titleReady=true;showOv('#title');setMusic('title')};
 $('#mapBook').onclick=()=>openBook();
 $('#mapWeapon').onclick=()=>{sfx.ui();showWeapon(null)};
-$('#mapReset').onclick=()=>{const b=$('#mapReset');if(b.dataset.c){SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[]};seen.clear();save();b.dataset.c='';b.textContent='ล้างความคืบหน้าแล้วเริ่มใหม่';openMap()}else{b.dataset.c='1';b.textContent='แตะอีกครั้งเพื่อยืนยันการล้างข้อมูล'}};
+$('#mapReset').onclick=()=>{const b=$('#mapReset');if(b.dataset.c){SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[],hc:{},tro:[],troNew:[]};seen.clear();save();b.dataset.c='';b.textContent='ล้างความคืบหน้าแล้วเริ่มใหม่';openMap()}else{b.dataset.c='1';b.textContent='แตะอีกครั้งเพื่อยืนยันการล้างข้อมูล'}};
 let curNode=0;
 function completeNode(){SAVE.prog=Math.max(SAVE.prog,curNode+1);save()}
 
@@ -890,12 +991,29 @@ function updQuest(){const q=Q();$('#qT').textContent=q.t;
  $('#qList').innerHTML=Object.entries(q.need).map(([k,n])=>q.riddle&&have[k]===0?`<div class="chip riddle"><i style="background:#9aa3b8"></i><span>? 0/${n} · ${q.clue[k]}</span></div>`:`<div class="chip ${have[k]>=n?'ok':''}"><i style="background:${HERBS[k].col}"></i><span>${HERBS[k].name} ${Math.min(have[k],n)}/${n}</span></div>`).join('');
  $('#qGo').textContent=ready?'ครบแล้ว! กลับไปปรุงยาที่ศาลา':''}
 function updBoss(){if(boss)$('#bossHp').style.width=Math.max(0,boss.hp/boss.max*100)+'%'}
-function showCard(k){const h=HERBS[k];$('#cIcon').innerHTML=leafIcon(h.col);$('#cName').textContent=h.name;$('#cSci').textContent=h.sci;$('#cPart').textContent=h.part;$('#cUse').textContent=h.use;$('#cWarn').textContent=h.warn;$('#cFact').textContent='รู้ไหม? '+h.fact;showOv('#card')}
+/* ---------- สมุดภาพสมุนไพร (Herbarium) + ถ้วยรางวัล ---------- */
+const MASTER=5;
+const hcount=k=>SAVE.hc[k]||0;
+const starsOf=k=>!seen.has(k)?0:hcount(k)>=MASTER?3:hcount(k)>=3?2:1;
+const whereFound=k=>CH.filter(c=>c.levels.some(q=>(q.need&&q.need[k])||q.heal===k)).map(c=>c.name);
+const cupSvg=(c1,c2)=>`<svg viewBox="0 0 80 80"><path d="M22 12h36v14c0 12-8 22-18 22S22 38 22 26z" fill="${c1}" stroke="${c2}" stroke-width="2.5"/><path d="M22 18H12c0 10 6 16 12 16M58 18h10c0 10-6 16-12 16" fill="none" stroke="${c2}" stroke-width="3.5"/><path d="M36 48h8v10h-8z" fill="${c2}"/><rect x="24" y="58" width="32" height="10" rx="3" fill="${c1}" stroke="${c2}" stroke-width="2.5"/><path d="M40 18l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#fff8d8"/></svg>`;
+const TROPHY={all:{name:'นักสำรวจแห่งหมู่เกาะ',desc:`ค้นพบสมุนไพรครบทั้ง ${HK.length} ชนิด สมุดภาพของอัญชันสมบูรณ์แล้ว!`,c:['#f0c27a','#9a5a1a'],ok:()=>HK.every(k=>seen.has(k))},
+ master:{name:'ปรมาจารย์สมุนไพร',desc:`เก็บสมุนไพรทุกชนิดอย่างน้อยชนิดละ ${MASTER} ครั้ง ได้สามดาวครบทุกหน้า`,c:['#ffe27a','#b8730f'],ok:()=>HK.every(k=>hcount(k)>=MASTER)}};
+function collectHerb(k){SAVE.hc[k]=hcount(k)+1;save();if(hcount(k)===MASTER)toast(`${HERBS[k].name} ได้สามดาวในสมุดภาพแล้ว!`);checkTrophy()}
+function checkTrophy(){Object.entries(TROPHY).forEach(([id,t])=>{if(!SAVE.tro.includes(id)&&t.ok()){SAVE.tro.push(id);SAVE.troNew.push(id);save();gaEvent('trophy',{trophy:id});sfx.win();toast(`🏆 ได้รับถ้วยรางวัล ${t.name}!`);if(state==='play')burst(P.position.clone().setY(2),'#ffe27a',80,8)}})}
+function showTrophy(next){const id=SAVE.troNew.shift();save();if(!id){next&&next();return}const t=TROPHY[id];$('#troIcon').innerHTML=cupSvg(...t.c);$('#troName').textContent=t.name;$('#troDesc').textContent=t.desc;sfx.win();showOv('#trophy');$('#troGo').onclick=()=>{sfx.ui();showTrophy(next)}}
+function showCard(k){const h=HERBS[k],st=starsOf(k);$('#cIcon').innerHTML=HERB_ART[k];$('#cName').textContent=h.name;$('#cSci').textContent=h.sci;
+ $('#cCnt').textContent=`${'★'.repeat(st)}${'☆'.repeat(3-st)} · เก็บแล้ว ${hcount(k)} ครั้ง${st<3?` (อีก ${Math.max(0,(st<2?3:MASTER)-hcount(k))} ครั้งได้ดาวเพิ่ม)`:''}`;
+ $('#cPart').textContent=h.part;$('#cUse').textContent=h.use;$('#cWarn').textContent=h.warn;$('#cFact').textContent='รู้ไหม? '+h.fact;gaEvent('herb_card',{herb:k});showOv('#card')}
 $('#cGo').onclick=()=>openBook(bookFrom);
 let bookFrom='map';
-function openBook(from){if(typeof from!=='string')from=state==='play'?'play':state==='end'?'end':'map';bookFrom=from;if(state==='play')state='book';
- $('#grid').innerHTML=HK.map(k=>seen.has(k)?`<button class="slot" data-k="${k}"><svg viewBox="0 0 80 80">${leafIcon(HERBS[k].col)}</svg>${HERBS[k].name}</button>`:`<div class="slot no"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#cfc2e0"/><text x="40" y="52" text-anchor="middle" font-size="34" fill="#fffaf0" font-family="Mitr">?</text></svg>ยังไม่พบ</div>`).join('');
- $('#bookSub').textContent=`พบแล้ว ${seen.size} จาก ${HK.length} ชนิด แตะเพื่ออ่านการ์ดความรู้`;$('#bookClose').textContent=from==='play'?'กลับไปเล่น':'ปิด';showOv('#book')}
+function openBook(from){if(typeof from!=='string')from=state==='play'?'play':state==='end'?'end':'map';bookFrom=from;if(state==='play')state='book';gaEvent('herbarium_open',{found:seen.size});
+ $('#grid').innerHTML=HK.map(k=>{const h=HERBS[k],st=starsOf(k);if(!seen.has(k)){const w=whereFound(k);return `<div class="slot no">${HERB_ART[k]}<span>ยังไม่พบ</span><small>${w.length?'เบาะแส: '+w[0]:'ปริศนา'}</small></div>`}
+  return `<button class="slot" data-k="${k}">${HERB_ART[k]}<span>${h.name}</span><span class="stars3">${'★'.repeat(st)}<span class="o">${'★'.repeat(3-st)}</span></span><small>เก็บ ${hcount(k)} ครั้ง</small></button>`}).join('');
+ const tot=HK.reduce((a,k)=>a+starsOf(k),0);
+ $('#bookSub').textContent=`พบแล้ว ${seen.size}/${HK.length} ชนิด · ดาวสะสม ${tot}/${HK.length*3} · แตะภาพเพื่ออ่านการ์ดความรู้`;$('#bookBar').style.width=tot/(HK.length*3)*100+'%';
+ $('#trophies').innerHTML=Object.entries(TROPHY).map(([id,t])=>`<div class="tro ${SAVE.tro.includes(id)?'on':'off'}" title="${t.desc}">${cupSvg(...t.c)}${t.name}</div>`).join('');
+ $('#bookClose').textContent=from==='play'?'กลับไปเล่น':'ปิด';showOv('#book')}
 $('#grid').onclick=e=>{const b=e.target.closest('[data-k]');if(b)showCard(b.dataset.k)};
 $('#bookBtn').onclick=()=>{if(state==='play')openBook('play')};
 $('#bookClose').onclick=()=>{if(bookFrom==='play'){hideAll();state='play'}else if(bookFrom==='end')showOv('#end');else openMap()};
@@ -1060,6 +1178,7 @@ function tick(){requestAnimationFrame(tick);let dt=Math.min(clock.getDelta(),.05
   const q=Q();let near=null,nd=1e9;
   for(let i=picks.length-1;i>=0;i--){const p=picks[i],d=Math.hypot(p.gp.position.x-P.position.x,p.gp.position.z-P.position.z);if(d<nd){nd=d;near=p}
    if(d<2){const h=HERBS[p.k],first=markSeen(p.k),pos=p.gp.position.clone().setY(1.5);removePick(p);picks.splice(i,1);if(near===p){near=null;nd=1e9}
+    if(q.boss||q.need[p.k])collectHerb(p.k);
     if(q.boss){addMana(12);if(hearts<maxHearts){hearts++;pop(pos,'+1 พลังใจ','#ffb3d0')}else{score+=50;pop(pos,'+50','#fff')}sfx.herb();burst(pos,h.col,30);toast(q.healMsg||'ฟื้นพลังใจ!');healT=diff==='hard'?13:9}
     else if(q.need[p.k]){const n=q.need[p.k];if(have[p.k]<n){have[p.k]++;score+=100;addMana(15);sfx.herb();burst(pos,h.col,36);pop(pos,`+100 ${h.name}`,'#fff2b0');toast(`${h.name}: ${h.short}`+(first?' (เพิ่มในสมุดแล้ว)':''))}
      else{score+=20;sfx.dew(2);pop(pos,'+20 สำรองไว้','#fff')}
