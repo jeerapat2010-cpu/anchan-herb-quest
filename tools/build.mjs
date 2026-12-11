@@ -11,6 +11,7 @@ const THREE_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.mi
 const herbs = JSON.parse(read('src/data/herbs.json'));
 const quests = JSON.parse(read('src/data/quests.json'));
 const lessons = JSON.parse(read('src/data/lessons.json'));
+const story = JSON.parse(read('src/data/story.json'));
 const config = JSON.parse(read('src/config.json'));
 const ga4 = /^G-[A-Z0-9]{4,}$/.test(config.ga4 || '') ? config.ga4 : '';
 // GA4 ใส่เฉพาะไฟล์เว็บ (ไฟล์ออฟไลน์ไม่ส่งข้อมูลออก)
@@ -18,7 +19,7 @@ const analytics = (offline) => !ga4 || offline ? '' :
   `<script async src="https://www.googletagmanager.com/gtag/js?id=${ga4}"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga4}');</script>\n`;
 // ข้อมูลส่วนตรวจทาน (review) ใช้สำหรับผู้เชี่ยวชาญเท่านั้น ไม่ต้องใส่ในเกม
 const gameHerbs = Object.fromEntries(Object.entries(herbs).map(([k, { review, ...h }]) => [k, h]));
-const gameData = `const GAME_DATA=${JSON.stringify({ herbs: gameHerbs, quests, lessons })};`;
+const gameData = `const GAME_DATA=${JSON.stringify({ herbs: gameHerbs, quests, lessons, story })};`;
 
 function build(offline) {
   const three = offline

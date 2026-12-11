@@ -32,6 +32,7 @@
 <div id="joy"><div id="knob"></div></div>
 <div id="pad">
   <button class="sk" id="skPress" aria-label="ประคบร้อน"><span class="cd"></span>ประคบ<small>K</small></button>
+  <button class="sk" id="skGuard" aria-label="ม่านใบบัว"><span class="cd"></span>ม่านบัว<small>L</small></button>
   <button class="sk" id="skShot" aria-label="ลูกยาสมุนไพร"><span class="cd"></span>ลูกยา<small>J</small></button>
   <button class="sk" id="jump" aria-label="กระโดด">กระโดด<small>Space</small></button>
 </div>
@@ -56,6 +57,7 @@
     <div class="press" id="press">แตะหรือกดปุ่มใดก็ได้เพื่อเริ่ม</div>
     <div class="menu" id="menu">
       <button class="mbtn" id="mStart">เริ่มการผจญภัย</button>
+      <button class="mbtn" id="mDiff">ความยาก: ปกติ</button>
       <button class="mbtn" id="mCred">เครดิต</button>
       <button class="mbtn sndBtn" id="mSnd">เสียง: เปิด</button>
       <button class="mbtn" id="mQual">ภาพ: สูง</button>
@@ -72,7 +74,7 @@
     <p class="me">ภก.จีรภัทร</p><p>สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</p>
     <h3>งานด้านเนื้อหา</h3><p>เภสัชกรรม · แพทย์แผนไทย · สมุนไพรไทย</p>
     <h3>ออกแบบเกม ภาพ 3 มิติ และเพลงประกอบ</h3><p>น้องมายด์ ผู้ช่วย AI</p>
-    <h3>ตัวละคร</h3><p>อัญชัน นักปรุงยาฝึกหัด</p><p>ครูหมอยาบัวคำ · ครูหมอนวดสายใจ</p><p>และชาวหมู่เกาะสมุนไพรทุกคน</p>
+    <h3>ตัวละคร</h3><p>อัญชัน นักปรุงยาฝึกหัด</p><p>ครูหมอยาบัวคำ · ครูหมอนวดสายใจ · เภสัชกรแก้วตา</p><p>ตาหมอผาหมอก · หมอยาดาวเรือง</p><p>ราชันโรคา และเหล่าอสูรโรคร้าย</p><p>และชาวหมู่เกาะสมุนไพรทุกคน</p>
     <h3>เทคโนโลยี</h3><p>Three.js · Web Audio</p>
     <h3>ข้อควรทราบ</h3><p style="max-width:30em;margin:0 auto">ความรู้ในเกมเป็นข้อมูลเบื้องต้นเพื่อการเรียนรู้<br>ก่อนใช้สมุนไพรควรปรึกษาแพทย์ เภสัชกร หรือแพทย์แผนไทย</p>
     <h3 style="margin-top:60px">ขอบคุณที่ร่วมผจญภัย</h3>
@@ -80,9 +82,9 @@
 </div>
 
 <div class="ov hide" id="mapov"><div class="sheet mapsheet">
-  <p class="kick">บันทึกการเดินทาง</p><h2>แผนที่หมู่เกาะสมุนไพร</h2>
+  <p class="kick" id="mapKick">บันทึกการเดินทาง</p><h2>แผนที่หมู่เกาะสมุนไพร</h2>
   <div class="nodes" id="nodes"></div>
-  <div class="row"><button class="btn ghost" id="mapBook">สมุดสมุนไพร</button><button class="btn ghost" id="mapTitle">หน้าปก</button></div>
+  <div class="row"><button class="btn ghost" id="mapBook">สมุดสมุนไพร</button><button class="btn ghost" id="mapStory">ชมเรื่องราวล่าสุด</button><button class="btn ghost" id="mapTitle">หน้าปก</button></div>
   <div style="text-align:center"><button class="lnk" id="mapReset">ล้างความคืบหน้าแล้วเริ่มใหม่</button></div>
 </div></div>
 
@@ -121,6 +123,12 @@
   <div class="grid" id="grid"></div>
   <div class="row"><button class="btn alt" id="bookClose">ปิด</button></div>
 </div></div>
+
+<div class="ov hide" id="story">
+  <div class="lb top"></div><div class="lb bot"></div>
+  <button class="lnk" id="stSkip">ข้าม ›</button>
+  <div class="stbox"><div class="stport" id="stPort"></div><div class="stmain"><b id="stName"></b><p id="stText"></p><small class="stnext"><span id="stCount"></span> · แตะเพื่อไปต่อ</small></div></div>
+</div>
 
 <div class="ov hide" id="end"><div class="sheet">
   <h2 id="eTitle" style="text-align:center"></h2>

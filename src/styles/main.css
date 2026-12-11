@@ -130,3 +130,32 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
 @media(max-width:600px){.qp{padding:8px 11px}.qp b{font-size:14px}.chip{font-size:13px}.pill{padding:5px 10px;font-size:14px}.sk{width:58px;height:58px}#jump{width:74px;height:74px}#boss{top:calc(max(10px,env(safe-area-inset-top)) + 170px);width:70vw}}
 @media(max-height:760px){.crest{width:min(120px,30vw)}.menu{margin-top:14px}.mbtn{padding:8px 22px}.logo h1{font-size:clamp(48px,12vw,96px)}}
 @media (prefers-reduced-motion:reduce){.sheet,.pop,#time.low,.crest,.press,.spark,.skillnew .orb{animation:none}.roll{animation-duration:0s}}
+
+/* story (ฉากเล่าเรื่องแบบภาพยนตร์) */
+#story{background:linear-gradient(180deg,rgba(10,5,25,.15),rgba(10,5,25,.55));place-items:end center;padding:0 0 calc(64px + env(safe-area-inset-bottom));cursor:pointer;overflow:hidden}
+#story .lb{position:fixed;left:0;right:0;height:9vh;background:#05030a;z-index:0;animation:lb .6s ease-out}
+#story .lb.top{top:0}#story .lb.bot{bottom:0;transform-origin:bottom}
+@keyframes lb{from{transform:scaleY(0)}}
+#stSkip{position:fixed;right:16px;top:calc(9vh + 8px);color:#e9dcff;font:500 15px Mitr,sans-serif;text-decoration:none;background:rgba(40,26,72,.6);padding:6px 14px;border-radius:999px;z-index:2;margin:0}
+.stbox{position:relative;z-index:1;display:flex;gap:16px;align-items:flex-end;width:min(860px,calc(100vw - 24px));background:linear-gradient(180deg,rgba(255,250,240,.97),rgba(246,238,255,.97));border:2px solid #e8c56a;border-radius:20px;padding:16px 20px;box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 0 6px rgba(91,63,168,.25);animation:rise .35s ease-out}
+.stport{width:clamp(84px,18vw,132px);flex:none;margin-top:-56px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.stport svg{width:100%;height:auto;display:block}
+.stport:empty{display:none}
+.stmain{flex:1;min-height:96px;display:flex;flex-direction:column}
+.stmain b{font:500 17px Mitr,sans-serif;color:var(--pur)}
+.stmain p{margin:4px 0 0;font:clamp(17px,2.6vw,21px)/1.6 Sarabun,sans-serif;color:var(--ink);flex:1;text-wrap:pretty}
+.stnext{align-self:flex-end;color:#8a7a9a;font:13px Mitr,sans-serif;animation:blink 1.6s ease-in-out infinite}
+#story[data-kind=narr] .stbox{background:rgba(16,10,34,.86);border-color:rgba(232,197,106,.5);color:#f4ecff}
+#story[data-kind=narr] .stmain p{color:#f4ecff;font-style:italic;text-align:center}
+#story[data-kind=narr] .stmain b{display:none}
+#story[data-kind=villain] .stbox{background:linear-gradient(180deg,rgba(28,16,40,.96),rgba(14,8,22,.96));border-color:#7dd85a;box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 30px rgba(120,255,90,.35)}
+#story[data-kind=villain] .stmain b{color:#9dff6a}#story[data-kind=villain] .stmain p{color:#e8ffe0}
+#story[data-kind=boss] .stbox{border-color:#ff7a5a;box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 26px rgba(255,110,80,.45)}
+#story[data-kind=boss] .stmain b{color:#b0303f}
+#story[data-kind=page] .stbox{background:linear-gradient(180deg,#f3dfa8,#e2c27a);border-color:#8a5a1a;box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 40px rgba(255,210,120,.7)}
+#story[data-kind=page] .stmain b{color:#6a3a0a;font-size:15px}
+#story[data-kind=page] .stmain p{font-family:Mitr,sans-serif;color:#3a220a;text-align:center;font-size:clamp(18px,2.8vw,23px)}
+.chip.riddle{align-items:flex-start;color:#4a4a6a}.chip.riddle i{margin-top:5px}.chip.riddle b{font-family:Mitr;font-weight:500;color:var(--pur)}
+#skGuard{background:radial-gradient(circle at 35% 30%,#9fe8f0,#2f8fa8);grid-column:1;grid-row:1}
+@media(max-width:600px){.stbox{padding:12px 14px;gap:10px}.stport{margin-top:-40px}.stmain{min-height:80px}}
+@media (prefers-reduced-motion:reduce){#story .lb,.stbox,.stnext{animation:none}}
