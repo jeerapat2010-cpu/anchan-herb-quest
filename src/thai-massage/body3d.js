@@ -52,14 +52,14 @@ const BODY = (() => {
         sh.vertexShader = 'attribute float hair;\nvarying float vHair;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvHair = hair;');
         sh.fragmentShader = 'uniform float uTint;\nuniform vec3 uHair;\nvarying float vHair;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
   { float l = dot(diffuseColor.rgb, vec3(.2126, .7152, .0722)); float k = uTint * vHair * smoothstep(.1, .025, l);
-    diffuseColor.rgb = mix(diffuseColor.rgb, uHair * (.55 + 6. * l), k); }`);
+    diffuseColor.rgb = mix(diffuseColor.rgb, uHair * (.3 + 5. * l), k); }`);
       };
     };
     const skin = { roughness: .62, metalness: 0, normalScale: new T.Vector2(.7, .7) };
     const mats = [
       new T.MeshStandardMaterial({ ...skin, map: tx.body, normalMap: tx.bodyN }),
       new T.MeshStandardMaterial({ ...skin, map: tx.head, normalMap: tx.headN, roughness: .55 }),
-      new T.MeshStandardMaterial({ map: tx.hairC, alphaMap: tx.hairA, alphaTest: .42, side: T.DoubleSide, roughness: .7, metalness: 0 }),
+      new T.MeshLambertMaterial({ map: tx.hairC, alphaMap: tx.hairA, alphaTest: .42, side: T.DoubleSide }),
     ];
     hairShader(mats[1]); hairShader(mats[2]);
     const mesh = new T.Mesh(g, mats); mesh.visible = false; mesh.frustumCulled = false;
@@ -121,7 +121,7 @@ const BODY = (() => {
     if (cur !== av[sex]) { if (cur) cur.visible = false; cur = av[sex]; cur.visible = true; }
     shadow.visible = true;
     const gray = c.hair && lum(c.hair) > .3;
-    tint.value = gray ? Math.min(1, .45 + lum(c.hair) * .6) : 0;
+    tint.value = gray ? Math.min(.9, .35 + lum(c.hair) * .55) : 0;
     hairCol.value = new T.Color(c.hair || '#222222').convertSRGBToLinear();
     applyCoords(sex); dirty = true;
     return true;
