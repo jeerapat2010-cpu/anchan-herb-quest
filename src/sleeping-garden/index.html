@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>อัญชันกับสวนที่หลับใหล</title>
+<meta name="claude:search" content="เกมปลูกสวนสมุนไพรไทยแบบโมเดลจิ๋วมุมเฉียงบนเกาะลอยฟ้า เกาะเริ่มต้นสีเทาเพราะหมอก ผู้เล่นพาสาวผมม่วงปลูก รดน้ำ เก็บเกี่ยวสมุนไพร ตำยาในครกช่วยชาวบ้าน แล้วฟื้นเรือนไทยและกังหันน้ำให้เกาะกลับมามีสีสันแสงทอง แนวเกมฟาร์มผ่อนคลาย">
+<meta name="description" content="เกมปลูกสวนสมุนไพรไทยบนเกาะลอยฟ้า ปลุกสวนที่หลับใหลจากหมอกเทา ปรุงยาช่วยชาวบ้าน และฟื้นเรือนไทย กังหันน้ำ บึงบัว">
+<!-- @analytics -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+<!-- @inline-css src/sleeping-garden/style.css -->
+</style>
+</head>
+<body>
+<div id="world">
+  <div id="sky"></div>
+  <canvas id="c"></canvas>
+  <div id="rays"></div>
+  <div id="haze"></div>
+</div>
+<div class="tilt" id="tt"></div><div class="tilt" id="tb"></div>
+<div id="vig"></div>
+<div id="marks"></div>
+<div id="fx"></div>
+
+<!-- HUD -->
+<div id="hud" class="hide">
+  <div id="tl">
+    <button id="chap" class="glass"><small id="chapNo">บทที่ 1</small><b id="chapName">ดอกแรกแห่งอรุณ</b></button>
+    <ol id="tasks" class="glass"></ol>
+  </div>
+  <div id="tr">
+    <div id="light" class="glass" title="แสงชีวิต"><i>✦</i><b id="lightN">0</b></div>
+    <button class="btn" id="sndBtn" aria-label="เปิดปิดเสียง"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sndW" d="M16 8a5 5 0 010 8M18.5 5.5a8.5 8.5 0 010 13" opacity=".25"/></svg></button>
+    <button class="btn" id="menuBtn" aria-label="เมนู"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div id="bar">
+    <button id="bookBtn" class="btn" aria-label="สมุดยา"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg></button>
+    <div id="inv"></div>
+  </div>
+</div>
+<div id="bubble"></div>
+<div id="toast"></div>
+
+<!-- บทสนทนา -->
+<div id="dlg" class="hide"><div class="who" id="dlgWho"></div><div id="dlgText"></div><div class="next">แตะเพื่อไปต่อ ▸</div></div>
+
+<!-- กล่องเลือก / ข้อมูล -->
+<div id="modal"><div class="card" id="mcard"></div></div>
+
+<!-- ปรุงยา -->
+<div id="brew" class="hide"><div class="card brewcard">
+  <h2 id="brewTitle">ปรุงยา</h2>
+  <div id="mortarBox"><svg id="mortarSvg" viewBox="0 0 200 170"><ellipse cx="100" cy="150" rx="70" ry="10" fill="rgba(80,40,10,.25)"/><g id="pestle"><rect x="118" y="6" width="22" height="92" rx="11" fill="#a68b6a" transform="rotate(18 129 52)"/></g><path d="M30 78h140l-14 54q-4 16-24 16H68q-20 0-24-16z" fill="#8d8478"/><ellipse cx="100" cy="78" rx="70" ry="16" fill="#a39a8e"/><ellipse cx="100" cy="80" rx="56" ry="10" fill="#5e564c"/><g id="brewHerb"></g></svg>
+    <svg id="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(201,138,60,.25)" stroke-width="8"/><circle id="ringP" cx="60" cy="60" r="52" fill="none" stroke="#8f6ae0" stroke-width="8" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" transform="rotate(-90 60 60)"/></svg></div>
+  <p id="brewStep">แตะครกเพื่อเริ่ม</p>
+  <p class="sub">แตะครก (หรือกด Space) ทีละขั้นตอน</p>
+</div></div>
+
+<!-- ป้ายประกาศบท -->
+<div id="banner"><div class="ribbon"><small id="banSmall"></small><b id="banBig"></b></div></div>
+
+<!-- หน้าปก -->
+<div id="title">
+  <div class="tcard">
+    <div class="sub">อัญชันนักปรุงยา · ภาคพิเศษ</div>
+    <h1>อัญชัน<span>กับ</span>สวนที่หลับใหล</h1>
+    <p class="tag">ปลุกสวนสมุนไพรลอยฟ้าให้ตื่นจาก “หมอกเทา”</p>
+    <div class="tbtns">
+      <button id="playBtn" class="pri">เริ่มการผจญภัย</button>
+      <button id="newBtn" class="hide">เริ่มใหม่ตั้งแต่ต้น</button>
+    </div>
+    <a class="old" href="../">เล่นภาคแรก “อัญชันนักปรุงยา”</a>
+  </div>
+  <div class="credit tcredit">ริเริ่มโดย ภก.จีรภัทร พลายงาม · สสจ.สมุทรปราการ<span class="ver"><!-- @version --></span></div>
+</div>
+<div id="load">กำลังโปรยเมล็ดอัญชัน…</div>
+
+<script>const HERBS=<!-- @herbs -->;const VERSION_TEXT='<!-- @version -->';</script>
+<!-- @three -->
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s);
+const ga=(n,p)=>{try{window.gtag&&gtag('event',n,p||{})}catch(e){}};
+if(!window.THREE){$('#load').textContent='โหลดเกมไม่สำเร็จ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่';return}
+const isTouch=matchMedia('(pointer:coarse)').matches;
+// three r128 อ่าน hsl() ได้เฉพาะเลขจำนวนเต็ม จึงปัดเศษให้ก่อน
+{const ss0=THREE.Color.prototype.setStyle;THREE.Color.prototype.setStyle=function(st){if(/^hsl/.test(st))st=st.replace(/\d+\.\d+/g,m=>Math.round(+m));return ss0.call(this,st)}}
+<!-- @inline-js src/sleeping-garden/world.js -->
+<!-- @inline-js src/sleeping-garden/data.js -->
+<!-- @inline-js src/sleeping-garden/game.js -->
+})();
+</script>
+</body>
+</html>
