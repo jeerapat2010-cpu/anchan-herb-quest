@@ -84,12 +84,12 @@ fogCluster('forest',-15.5,13.5,4.5,12);fogCluster('forest2',16.5,-14,4.5,12);fog
 {const arr=[];for(let i=0;i<26;i++){const a=i/26*6.28;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex,color:'#b3b2c0',transparent:true,opacity:0,depthWrite:false}));const r=R(19,24);s.position.set(Math.cos(a)*r,R(-2,3),Math.sin(a)*r);const sc=R(9,14);s.scale.set(sc,sc*.5,1);scene.add(s);arr.push({s,base:R(.35,.55),ph:R(0,6),x0:s.position.x,y0:s.position.y})}fogs.edge={arr,cur:1,target:1}}
 function fogTargets(){PLOTS.forEach(p=>{const st=plotState(p.id),s=S.plots[p.id];fogs[p.id].target=st==='locked'?1:!s?.55:s.ever?0:.25});
  fogs.house.target=S.restored.house?0:1;fogs.wheel.target=S.restored.wheel?0:1;fogs.pond.target=S.restored.pond?0:1;fogs.fall.target=S.restored.wheel?.15:.8;
- fogs.forest.target=fogs.forest2.target=1;fogs.edge.target=1-bloom()*.75}
+ fogs.forest.target=fogs.forest2.target=S.restored.grove?0:1;fogs.edge.target=S.restored.grove?0:1-bloom()*.75}
 
 /* ---------------- ความสดใสของเกาะ ---------------- */
 function bloom(){let sc=0,mx=0;const cm=Math.max(2,playCh());PLOTS.filter(p=>p.ch<=cm).forEach(p=>{mx+=1;const s=S.plots[p.id];if(s)sc+=s.ever?1:.35});
- const pts=Object.keys(PATIENTS).filter(k=>PATIENTS[k].ch<=cm);mx+=pts.length*.5;sc+=pts.filter(k=>S.healed[k]).length*.5;
- mx+=5+(cm>=3?3:0);sc+=(S.restored.house?2:0)+(S.restored.wheel?3:0)+(S.restored.pond?3:0);return Math.min(1,sc/mx)}
+ const pts=Object.keys(PATIENTS).filter(k=>PATIENTS[k].ch<=Math.min(cm,4));mx+=pts.length*.5;sc+=pts.filter(k=>S.healed[k]).length*.5;
+ mx+=5+(cm>=3?3:0)+(cm>=4?4:0);sc+=(S.restored.house?2:0)+(S.restored.wheel?3:0)+(S.restored.pond?3:0)+(S.restored.grove?4:0);return Math.min(1,sc/mx)}
 let bloomShown=-1;
 function applyBloom(){const b=bloom();if(Math.abs(b-bloomShown)<.001)return;bloomShown=b;
  $('#world').style.filter=`saturate(${(.34+.66*b).toFixed(3)}) brightness(${(.94+.06*b).toFixed(3)})`;
@@ -232,7 +232,7 @@ PLOTS.forEach(p=>{const pos=new THREE.Vector3(p.x,H(p.x,p.z)+(p.fixed?2.9:1.7),p
 Object.values(NPC).forEach(n=>mkMark(()=>{if(cine)return null;const pos=headPos(n);if(n===grandpa&&!S.restored.house)return {key:'z',pos,html:'<span class="ic zzz">z z z</span>'};
   const pt=activePatient(n.id);if(pt)return {key:'req'+pt,pos,html:`<span class="nm">${n.name}</span><span class="ic req">!</span>`};return null}));
 Object.keys(LANDMARKS).forEach(k=>mkMark(()=>{if(cine)return null;const L=LANDMARKS[k];if(S.restored[k]||L.ch>playCh())return null;const ok=S.light>=L.cost;
-  return {key:k+ok,pos:LM_POS[k],cls:ok?'':'dim',html:`<span class="nm">${L.name}</span><span class="ic cost">✦${L.cost} ฟื้นฟู</span>`}}));
+  return {key:k+ok,pos:LM_POS[k],cls:ok?'':'dim',html:`<span class="nm">${L.name}</span><span class="ic cost">✦${L.cost} ${L.act||'ฟื้นฟู'}</span>`}}));
 let showMarksInCine=false;
 // แถบสมุนไพร
 function renderInv(bump){const el=$('#inv');el.innerHTML=HERB_ORDER.filter(k=>S.inv[k]>0).map(k=>`<div class="chip${bump===k?' bump':''}" data-k="${k}"><span class="dot" style="background:${herbCol(k)}"></span>${herbName(k)} <b>${S.inv[k]}</b></div>`).join('')}
@@ -244,7 +244,7 @@ function addLight(n,from){S.light+=n;save();if(from)flyTo(`✦+${n}`,from,$('#li
 function addHerb(k,n,from){S.inv[k]=(S.inv[k]||0)+n;save();if(from){for(let i=0;i<Math.min(n,3);i++)setTimeout(()=>flyTo(`<span class="dot" style="background:${herbCol(k)}"></span>`,from,$('#inv'),()=>renderInv(k)),i*120)}else renderInv(k)}
 // รายการภารกิจ
 function updTasks(){const C=CHAPTERS[S.ch];$('#chapNo').textContent=C.soon?`บทที่ ${S.ch} · เร็ว ๆ นี้`:`บทที่ ${S.ch}`;$('#chapName').textContent=C.name;let first=true;
- $('#tasks').innerHTML=C.tasks.map(([t,f])=>{const d=f(S);let cls=d?'done':first?'now':'';if(!d&&first)first=false;return `<li class="${cls}"><i>${d?'✓':''}</i><span>${t}</span></li>`}).join('')}
+ $('#tasks').innerHTML=C.tasks.map(([t,f])=>{const d=f(S);let cls=d?'done':first?'now':'';if(!d&&first)first=false;return `<li class="${cls}"><i>${d?'✓':''}</i><span>${typeof t==='function'?t(S):t}</span></li>`}).join('')}
 $('#chap').onclick=()=>$('#tasks').classList.toggle('min');
 if(innerWidth<600)$('#tasks').classList.add('min');
 
@@ -333,19 +333,19 @@ function pound(){if(!brew||brew.n>=brew.tot)return;brew.n++;const box=$('#mortar
 $('#mortarBox').onclick=pound;
 
 /* ฟื้นสถานที่ */
-function onLandmark(k){const L=LANDMARKS[k];if(S.restored[k]){bubble('',{house:'เรือนไทยหมอยา อบอุ่นและหอมกลิ่นสมุนไพร',wheel:'กังหันน้ำหมุนส่งน้ำเข้าแปลงทุกแปลง',pond:'บึงบัวบานสะพรั่ง หิ่งห้อยระยิบระยับยามค่ำ'}[k],LM_POS[k]);return}
+function onLandmark(k){const L=LANDMARKS[k];if(S.restored[k]){bubble('',{house:'เรือนไทยหมอยา อบอุ่นและหอมกลิ่นสมุนไพร',wheel:'กังหันน้ำหมุนส่งน้ำเข้าแปลงทุกแปลง',pond:'บึงบัวบานสะพรั่ง หิ่งห้อยระยิบระยับยามค่ำ',grove:'ป่าไผ่เขียวขจี หมอกเทาหายไปแล้ว',fair:'ลานเทศกาลคึกคักทุกค่ำคืน'}[k],LM_POS[k]);return}
  if(L.ch>playCh()){toast(k==='pond'?'บึงบัวยังหลับใหล… จะฟื้นได้ในบทที่ 3':'หมอกเทายังหนาเกินไป');return}
  if(S.light<L.cost){toast(`ต้องใช้แสงชีวิต ✦${L.cost} (ตอนนี้มี ✦${S.light}) เก็บเกี่ยวและช่วยชาวบ้านเพื่อสะสมเพิ่ม`,3.2);return}
- openModal(`<h2>ฟื้นฟู${L.name}</h2><p>ใช้แสงชีวิต <b>✦${L.cost}</b> ขับไล่หมอกเทาและปลุก${L.name}ให้ตื่น</p><div class="row"><button id="mx">ยังก่อน</button><button class="pri" id="my">ฟื้นฟูเลย!</button></div>`);
- $('#mx').onclick=closeModal;$('#my').onclick=()=>{closeModal();const c=k==='house'?[houseFront()]:ring(LM_POS[k].x,LM_POS[k].z,k==='pond'?POND.r+1.3:2.4,14);walkThen(c,[LM_POS[k].x,LM_POS[k].z],()=>restore(k))}}
+ openModal(L.desc?`<h2>${L.title}</h2><p>${L.desc}</p><p>ใช้แสงชีวิต <b>✦${L.cost}</b></p><div class="row"><button id="mx">ยังก่อน</button><button class="pri" id="my">${L.act}เลย!</button></div>`:`<h2>ฟื้นฟู${L.name}</h2><p>ใช้แสงชีวิต <b>✦${L.cost}</b> ขับไล่หมอกเทาและปลุก${L.name}ให้ตื่น</p><div class="row"><button id="mx">ยังก่อน</button><button class="pri" id="my">ฟื้นฟูเลย!</button></div>`);
+ $('#mx').onclick=closeModal;$('#my').onclick=()=>{closeModal();const c=k==='house'?[houseFront()]:ring(LM_POS[k].x,LM_POS[k].z,k==='pond'?POND.r+1.3:(L.r||2.4),14);walkThen(c,[LM_POS[k].x,LM_POS[k].z],()=>restore(k))}}
 function houseFront(){const ry=-Math.PI/4+.12,c=Math.cos(ry),s=Math.sin(ry);const lx=.4,lz=7.4;return [10.5+lx*c+lz*s,-7.5-lx*s+lz*c]}
-function restore(k){const L=LANDMARKS[k];S.light-=L.cost;renderLight(true);cine=true;$('#bubble').classList.remove('on');const P=LM_POS[k];ga('sg_restore',{place:k});
+function restore(k){const L=LANDMARKS[k];S.light-=L.cost;renderLight(true);cine=true;if(LM_HOOK[k]){LM_HOOK[k]();return}$('#bubble').classList.remove('on');const P=LM_POS[k];ga('sg_restore',{place:k});
  camTo({tx:P.x,ty:P.y-2,tz:P.z,zoom:1.55,el:.55},1.6);SFX.swell();
  let t=0;const spin=setInterval(()=>{t+=.05;for(let i=0;i<4;i++){const a=t*6+i*1.57,r=3.2-t*.9;spark(P.x+Math.cos(a)*r,P.y-4+t*2.2,P.z+Math.sin(a)*r,{c:['#ffe08a','#fff6c8','#c9ff9a'][i%3],life:.9,size:.45,vy:.6})}if(t>=2.4)clearInterval(spin)},50);
  setTimeout(()=>{S.restored[k]=1;save();updTasks();anim.sat={k,t:0};burst(P.x,P.y-1.5,P.z,110,['#ffe08a','#ffffff','#ffb6d8','#c9ff9a','#9ad8ff'],5,5);SFX.fanfare();flash();
    if(k==='wheel'){rainbowA=0}releaseLanterns(k==='house'?14:20)},2600);
  setTimeout(()=>{if(k==='house'){grandpaWake();talk(STORY.houseRestored,()=>chapterDone(1))}else if(k==='wheel'){talk(STORY.wheelRestored,()=>chapterDone(2))}else if(k==='pond'){camTo({tx:POND.x,ty:.5,tz:POND.z,zoom:1.35,el:.62},2.4);setTimeout(()=>talk(STORY.pondRestored,festival),1800)}else{cine=false;camHome()}},5200)}
-const anim={sat:null};
+const anim={sat:null};const LM_HOOK={},extraTicks=[],DANCE={on:false};
 function flash(){const f=document.createElement('div');f.style.cssText='position:fixed;inset:0;background:#fff8e0;z-index:9;pointer-events:none;opacity:.85;transition:opacity 1.2s';document.body.appendChild(f);requestAnimationFrame(()=>requestAnimationFrame(()=>f.style.opacity=0));setTimeout(()=>f.remove(),1300)}
 function grandpaWake(){grandpa.sleep=false;goTo(grandpa,YARD.x-.6+.62,YARD.z-.2+.1,()=>{grandpa.face=-Math.PI/2-.3;grandpa.pestle.visible=true;grandpa.pounding=true})}
 function banner(small,big,cb){$('#banSmall').textContent=small;$('#banBig').textContent=big;const b=$('#banner');b.classList.remove('on');void b.offsetWidth;b.classList.add('on');setTimeout(()=>{b.classList.remove('on');cb&&cb()},4300)}
@@ -353,10 +353,13 @@ function chapterDone(n){SFX.fanfare();ga('sg_chapter_done',{ch:n});releaseLanter
   if(C.soon){const ph=S.ch-2,cb=chapterEndCb;chapterEndCb=null;banner(`จบเฟส ${ph}`,ph===1?'ขอบคุณที่ช่วยปลุกสวน':'ขอบคุณที่ช่วยปลุกบึงบัว',()=>{cine=false;camHome();cb&&cb();updDaily()});return}
   banner(`บทที่ ${S.ch}`,C.name,()=>chapterIntro(S.ch))})}
 let chapterEndCb=null;
-function chapterIntro(n){cine=true;S.flags['ch'+n+'intro']=1;save();// แพนกล้องให้เห็นแปลงที่ตื่นใหม่
- const np=PLOTS.filter(p=>p.ch===n);showMarksInCine=true;camTo({tx:np[0].x,ty:1,tz:np[0].z,zoom:1.4},1.8);
+const INTRO_FOCUS={};
+function chapterIntro(n){cine=true;S.flags['ch'+n+'intro']=1;save();// แพนกล้องให้เห็นแปลงหรือสถานที่ใหม่
+ const np=PLOTS.filter(p=>p.ch===n),done=()=>talk(STORY['ch'+n+'start']||[],()=>{cine=false;camHome();checkProgress();updDaily()});
+ if(!np.length){const f=INTRO_FOCUS[n];fogTargets();if(f){camTo({tx:f.x,ty:f.y||1,tz:f.z,zoom:f.zoom||1.4,el:.6},2.2);SFX.swell();setTimeout(()=>{f.fx&&f.fx();setTimeout(done,1800)},2300)}else done();return}
+ showMarksInCine=true;camTo({tx:np[0].x,ty:1,tz:np[0].z,zoom:1.4},1.8);
  setTimeout(()=>{np.forEach(p=>burst(p.x,H(p.x,p.z)+1,p.z,40,['#c9ff9a','#ffe08a'],2.5,3));SFX.swell();fogTargets();
-   setTimeout(()=>{camTo({tx:np[np.length-1].x,ty:1,tz:np[np.length-1].z,zoom:1.4},1.8);setTimeout(()=>{showMarksInCine=false;talk(STORY['ch'+n+'start']||[],()=>{cine=false;camHome();checkProgress();updDaily()})},2000)},1600)},1900)}
+   setTimeout(()=>{camTo({tx:np[np.length-1].x,ty:1,tz:np[np.length-1].z,zoom:1.4},1.8);setTimeout(()=>{showMarksInCine=false;done()},2000)},1600)},1900)}
 
 /* ---------------- เทศกาลลอยกระทง (ฉากใหญ่ปิดเฟส 2) ---------------- */
 const krathongs=[];
@@ -427,7 +430,7 @@ function stepPerson(p,dt,t){let moving=false;
      p.x=nx;p.z=nz;p.face=Math.atan2(dx,dz);moving=true;
      // ติดอยู่นาน: ไปจุดถัดไป หรือถ้าใกล้พอแล้วก็ทำงานเลย
      p.stuck+=dt;if(p.stuck>1){if(p.lastD-d<.25){if(p.wps.length>1)p.wps.shift();else{const last=p.wps[0];p.wps=null;if(p===anchan)marker.material.opacity=0;const cb=p.cb;p.cb=null;if(cb&&Math.hypot(last[0]-p.x,last[1]-p.z)<3.5)cb();else if(cb&&p===anchan)say('ไปไม่ถึงค่ะ ลองทางอื่นนะ')}}p.stuck=0;p.lastD=d}}}
- else if(p.route&&!p.sick){const tgt=p.route[p.ri];if(p.wait>0)p.wait-=dt;else{const dx=tgt[0]-p.x,dz=tgt[1]-p.z,d=Math.hypot(dx,dz);if(d<.12){p.ri=(p.ri+1)%p.route.length;p.wait=rnd()<.4?R(1.2,3):0}else{const sp=Math.min(d,p.speed*dt);p.x+=dx/d*sp;p.z+=dz/d*sp;p.face=Math.atan2(dx,dz);moving=true}}}
+ else if(p.route&&!p.sick){const tgt=p.route[p.ri];if(p.wait>0)p.wait-=dt;else{const dx=tgt[0]-p.x,dz=tgt[1]-p.z,d=Math.hypot(dx,dz);if(d<.12){p.ri=(p.ri+1)%p.route.length;p.wait=(!p.noWait&&rnd()<.4)?R(1.2,3):0}else{const sp=Math.min(d,p.speed*dt);p.x+=dx/d*sp;p.z+=dz/d*sp;p.face=Math.atan2(dx,dz);moving=true}}}
  else if(p.wait>0)p.wait-=dt;
  p.walk=lerp(p.walk,moving?1:0,Math.min(1,dt*8));
  let y=groundY(p);if(p.hop>0){p.hop-=dt;y+=Math.sin(Math.max(0,.5-p.hop)/.5*Math.PI)*.35}
@@ -438,6 +441,7 @@ function stepPerson(p,dt,t){let moving=false;
  if(p.tails)p.tails.forEach((tl,i)=>tl.rotation.z=(i?-1:1)*(.08+Math.sin(t*3+i)*.06+p.walk*.1));
  p.head.rotation.z=Math.sin(t*1.3+p.ph)*.05}
 function npcPoses(t){
+ if(DANCE.on){Object.values(NPC).forEach(n=>{if(n===grandpa)grandpa.pestle.visible=false;n.head.rotation.x=0;n.body.rotation.x=0;n.body.rotation.z=Math.sin(t*5+n.ph)*.07});return}
  if(grandpa.sleep){grandpa.body.rotation.x=.18;grandpa.head.rotation.x=.45+Math.sin(t*1.2)*.04;grandpa.arms.forEach(a=>a.rotation.x=-.3)}
  else{grandpa.head.rotation.x=0;if(grandpa.pounding&&!grandpa.wps){const k=Math.max(0,Math.sin(t*4.2));grandpa.pestle.position.y=.55+k*.28;grandpa.arms.forEach(a=>a.rotation.x=-1.2+k*.4)}}
  Object.values(NPC).forEach(n=>{if(n===grandpa)return;const sick=!!activePatient(n.id)&&!PATIENTS[activePatient(n.id)].food;n.sick=sick;
@@ -526,7 +530,7 @@ function frame(){const dt=Math.min(.05,clock.getDelta());T0+=dt;const t=T0;
  lotusK=lerp(lotusK,S.restored.pond?1:0,dt*(anim.sat&&anim.sat.k==='pond'?.35:3));{const vis=lotusK>.01;for(const m of[WORLD.lotusPads,WORLD.lotusFl]){m.visible=vis;if(vis){m.scale.setScalar(lotusK);m.position.copy(POND_C).multiplyScalar(1-lotusK)}}}
  satU.pond.value=lotusK;pondU.deep.value.copy(pondCol.d0).lerp(waterUniforms.deep.value,lotusK);pondU.shallow.value.copy(pondCol.s0).lerp(waterUniforms.shallow.value,lotusK);
  fliesA=lerp(fliesA,S.restored.pond?(timeI===2?1:timeI===0?.55:.2):0,dt*.6);flies.forEach(f=>{f.s.visible=fliesA>.01;if(!f.s.visible)return;const x=f.x+Math.sin(t*f.sp+f.ph)*.9,z=f.z+Math.cos(t*f.sp*.8+f.ph)*.9;f.s.position.set(x,Math.max(WL+.3,H(x,z))+f.y+Math.sin(t*1.3+f.ph)*.25,z);f.s.material.opacity=fliesA*(.35+.65*Math.max(0,Math.sin(t*2.2+f.ph*3)))});
- stepKrathongs(dt,t);
+ stepKrathongs(dt,t);extraTicks.forEach(f=>f(dt,t));
  // ไก่ ผีเสื้อ ละออง ไอน้ำ เมฆ
  chickens.forEach(c=>{c.t-=dt;if(c.t<0){c.t=R(1.5,4);c.tx=lerp(11,15,rnd());c.tz=lerp(-3.5,-.5,rnd())}const dx=c.tx-c.x,dz=c.tz-c.z,d=Math.hypot(dx,dz);if(d>.05){c.x+=dx/d*Math.min(d,dt*.8);c.z+=dz/d*Math.min(d,dt*.8);c.g.rotation.y=Math.atan2(-dz,dx)}
    c.g.position.set(c.x,H(c.x,c.z)+(d>.05?Math.abs(Math.sin(t*14))*.04:0),c.z);c.g.children[1].position.y=d>.05?.38:.3+Math.abs(Math.sin(t*6+c.x))*.08});
@@ -548,6 +552,6 @@ addEventListener('resize',resize);resize();applyTime(S.time||0);applyBloom();fog
 // หน้าปก: กล้องมุมกว้างหมุนช้า ๆ
 CAM.zoom=.85;CAM.el=.75;placeCam();
 window.SG={get S(){return S},save,scene,camera,CAM,placeCam,renderer,frameOnce:()=>renderer.render(scene,camera),
-  give:(k,n)=>{addHerb(k,n||3)},light:n=>{addLight(n||10)},grow:()=>{Object.values(S.plots).forEach(s=>{if(s&&s.growEnd)s.growEnd=now()})},startGame,talk,restore,plotState,anchan,goTo,onPlot,onNPC,onLandmark,tap,NPCS:NPC,festival,dailyHit,openDaily,chapterIntro,get krathongs(){return krathongs}};
+  give:(k,n)=>{addHerb(k,n||3)},light:n=>{addLight(n||10)},grow:()=>{Object.values(S.plots).forEach(s=>{if(s&&s.growEnd)s.growEnd=now()})},startGame,talk,restore,plotState,anchan,goTo,onPlot,onNPC,onLandmark,tap,NPCS:NPC,BOSS,herbName,H,blocked,nearWater,festival,dailyHit,openDaily,chapterIntro,get krathongs(){return krathongs}};
 requestAnimationFrame(()=>{frame();const l=$('#load');l.style.opacity=0;setTimeout(()=>l.remove(),900)});
 ga('sg_open');
