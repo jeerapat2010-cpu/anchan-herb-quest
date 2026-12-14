@@ -160,3 +160,9 @@ button{font:inherit}
 .tcredit .ver{color:#ffe7c0}
 #load{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#b9a99a;color:#5b2d8c;font-family:Chonburi,serif;font-size:20px;transition:opacity .8s}
 @media (max-width:600px){#tl{top:calc(max(12px,env(safe-area-inset-top)) + 56px);max-width:94vw}#tasks{font-size:12.5px}.chip{font-size:12.5px;padding:4px 8px 4px 5px}#dlgText{font-size:15.5px}}
+
+#bossBar{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;width:min(360px,60vw);text-align:center;color:#fff;font-size:15px;text-shadow:0 2px 6px rgba(20,10,40,.8)}
+#bossBar .hp{height:14px;margin-top:4px;border-radius:8px;background:rgba(30,20,50,.7);border:2px solid #e8d4ff;overflow:hidden}
+#bossBar .hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#9a7ad8,#e8a8ff);transition:width .8s}
+.opts.bossopts{grid-template-columns:1fr}
+.opt.txt{flex-direction:row;text-align:left;justify-content:flex-start;padding:12px 14px;font-size:15px;line-height:1.45}
