@@ -125,6 +125,8 @@ const BODY = (() => {
     const gray = c.hair && lum(c.hair) > .3;
     tint.value = gray ? Math.min(.9, .35 + lum(c.hair) * .55) : 0;
     hairCol.value = new T.Color(c.hair || '#222222').convertSRGBToLinear();
+    const cards = cur.material[2], at = gray ? .8 : .42;
+    if (cards.alphaTest !== at) { cards.alphaTest = at; cards.needsUpdate = true; }
     applyCoords(sex); dirty = true;
     return true;
   };
