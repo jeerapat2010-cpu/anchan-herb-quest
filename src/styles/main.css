@@ -102,6 +102,11 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
 .slot{border:0;border-radius:14px;padding:12px 8px;background:#efe6f8;font:500 14px Mitr,sans-serif;color:var(--pur);cursor:pointer;display:grid;justify-items:center;gap:4px;min-height:110px}
 .slot svg{width:46px;height:46px}
 .slot.no{opacity:.55;cursor:default}
+.slot small{font:400 12px Sarabun,sans-serif;color:#7a6a8a;text-align:center}
+.bar{height:10px;border-radius:99px;background:#e6dcf3;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7bc25a,#e8a317);border-radius:99px;transition:width .6s ease}
+.stat{margin-top:12px;padding:10px 12px;border-radius:12px;background:#f0e9fa;font-size:14px;line-height:1.5;color:var(--ink)}
+.stat .tier{font:500 14px Mitr,sans-serif;color:var(--pur)}
 .patient{display:flex;gap:14px;align-items:center;background:#f4eefc;border-radius:16px;padding:12px 14px;margin:14px 0 4px}
 .patient svg{width:56px;height:56px;flex:none}
 .foe{display:flex;gap:10px;align-items:center;background:#ffe9ec;border-radius:14px;padding:8px 12px;margin-top:10px;color:#8a2a3a;font-size:15px}

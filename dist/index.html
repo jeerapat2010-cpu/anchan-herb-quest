@@ -114,6 +114,11 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
 .slot{border:0;border-radius:14px;padding:12px 8px;background:#efe6f8;font:500 14px Mitr,sans-serif;color:var(--pur);cursor:pointer;display:grid;justify-items:center;gap:4px;min-height:110px}
 .slot svg{width:46px;height:46px}
 .slot.no{opacity:.55;cursor:default}
+.slot small{font:400 12px Sarabun,sans-serif;color:#7a6a8a;text-align:center}
+.bar{height:10px;border-radius:99px;background:#e6dcf3;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7bc25a,#e8a317);border-radius:99px;transition:width .6s ease}
+.stat{margin-top:12px;padding:10px 12px;border-radius:12px;background:#f0e9fa;font-size:14px;line-height:1.5;color:var(--ink)}
+.stat .tier{font:500 14px Mitr,sans-serif;color:var(--pur)}
 .patient{display:flex;gap:14px;align-items:center;background:#f4eefc;border-radius:16px;padding:12px 14px;margin:14px 0 4px}
 .patient svg{width:56px;height:56px;flex:none}
 .foe{display:flex;gap:10px;align-items:center;background:#ffe9ec;border-radius:14px;padding:8px 12px;margin-top:10px;color:#8a2a3a;font-size:15px}
@@ -288,6 +293,7 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
   <h3>สรรพคุณ</h3><p id="cUse"></p>
   <h3 class="w">ข้อควรระวัง</h3><p id="cWarn"></p>
   <p class="fact" id="cFact"></p>
+  <p class="stat" id="cStat"></p>
   <p class="note">ความรู้เบื้องต้นเพื่อการเรียนรู้ ก่อนใช้สมุนไพรควรปรึกษาแพทย์ เภสัชกร หรือแพทย์แผนไทย</p>
   <div class="row"><button class="btn alt" id="cGo">กลับไปที่สมุด</button></div>
 </div></div>
@@ -302,7 +308,7 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
 </div></div>
 
 <div class="ov hide" id="book"><div class="sheet">
-  <h2>สมุดสมุนไพร</h2><p class="kick" id="bookSub"></p>
+  <h2>สมุดสมุนไพร (Herbarium)</h2><p class="kick" id="bookSub"></p><div class="bar"><i id="bookBar"></i></div>
   <div class="grid" id="grid"></div>
   <div class="row"><button class="btn alt" id="bookClose">ปิด</button></div>
 </div></div>
@@ -352,10 +358,10 @@ const NODES=[{type:'lesson',i:0},{type:'ch',i:0},{type:'lesson',i:1},{type:'ch',
 const DIFF={easy:{name:'ง่าย',foeN:.7,spd:.85,time:1.3,boss:.7,hp:1,wrong:5,spit:0},normal:{name:'ปกติ',foeN:1,spd:1,time:1,boss:1,hp:0,wrong:8,spit:0},hard:{name:'ยาก',foeN:1.4,spd:1.18,time:.82,boss:1.35,hp:0,wrong:12,spit:.35,wrongHeart:true}};
 let diff=(()=>{try{return localStorage.getItem('anchan-diff')}catch(e){}})();if(!DIFF[diff])diff='normal';
 const DF=()=>DIFF[diff];
-let SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[]};
+let SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[],hc:{}};
 try{const s=JSON.parse(localStorage.getItem('anchan-save-v2')||'null');if(s)SAVE=Object.assign(SAVE,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('anchan-save-v2',JSON.stringify(SAVE))}catch(e){}};
-SAVE.st=SAVE.st||[];SAVE.pages=SAVE.pages||[];NODES.forEach((n,i)=>{if(n.type==='ch'&&i<SAVE.prog&&!SAVE.pages.includes(CH[n.i].id))SAVE.pages.push(CH[n.i].id)});
+SAVE.st=SAVE.st||[];SAVE.pages=SAVE.pages||[];SAVE.hc=SAVE.hc||{};NODES.forEach((n,i)=>{if(n.type==='ch'&&i<SAVE.prog&&!SAVE.pages.includes(CH[n.i].id))SAVE.pages.push(CH[n.i].id)});
 const seen=new Set(SAVE.seen);
 const R=46,TIME=120;
 const isTouch=matchMedia('(pointer:coarse)').matches;
@@ -829,7 +835,7 @@ $('#mapStory').onclick=()=>{sfx.ui();const ks=['prologue',...CH.flatMap(c=>[c.id
 $('#mapTitle').onclick=()=>{state='title';titleReady=true;showOv('#title');setMusic('title')};
 $('#mapBook').onclick=()=>openBook();
 $('#mapWeapon').onclick=()=>{sfx.ui();showWeapon(null)};
-$('#mapReset').onclick=()=>{const b=$('#mapReset');if(b.dataset.c){SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[]};seen.clear();save();b.dataset.c='';b.textContent='ล้างความคืบหน้าแล้วเริ่มใหม่';openMap()}else{b.dataset.c='1';b.textContent='แตะอีกครั้งเพื่อยืนยันการล้างข้อมูล'}};
+$('#mapReset').onclick=()=>{const b=$('#mapReset');if(b.dataset.c){SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[],hc:{}};seen.clear();save();b.dataset.c='';b.textContent='ล้างความคืบหน้าแล้วเริ่มใหม่';openMap()}else{b.dataset.c='1';b.textContent='แตะอีกครั้งเพื่อยืนยันการล้างข้อมูล'}};
 let curNode=0;
 function completeNode(){SAVE.prog=Math.max(SAVE.prog,curNode+1);save()}
 
@@ -890,12 +896,24 @@ function updQuest(){const q=Q();$('#qT').textContent=q.t;
  $('#qList').innerHTML=Object.entries(q.need).map(([k,n])=>q.riddle&&have[k]===0?`<div class="chip riddle"><i style="background:#9aa3b8"></i><span>? 0/${n} · ${q.clue[k]}</span></div>`:`<div class="chip ${have[k]>=n?'ok':''}"><i style="background:${HERBS[k].col}"></i><span>${HERBS[k].name} ${Math.min(have[k],n)}/${n}</span></div>`).join('');
  $('#qGo').textContent=ready?'ครบแล้ว! กลับไปปรุงยาที่ศาลา':''}
 function updBoss(){if(boss)$('#bossHp').style.width=Math.max(0,boss.hp/boss.max*100)+'%'}
-function showCard(k){const h=HERBS[k];$('#cIcon').innerHTML=leafIcon(h.col);$('#cName').textContent=h.name;$('#cSci').textContent=h.sci;$('#cPart').textContent=h.part;$('#cUse').textContent=h.use;$('#cWarn').textContent=h.warn;$('#cFact').textContent='รู้ไหม? '+h.fact;showOv('#card')}
+const TIERS=[{n:1,name:'ผู้พบเห็น',ic:'🌱'},{n:5,name:'ผู้ชำนาญ',ic:'🌿'},{n:15,name:'ปรมาจารย์',ic:'🌟'}];
+const tierOf=k=>{const c=SAVE.hc[k]||0;let t=null;for(const x of TIERS)if(c>=x.n)t=x;return t};
+function countHerb(k){const before=tierOf(k);SAVE.hc[k]=(SAVE.hc[k]||0)+1;save();const after=tierOf(k);return after&&after!==before&&after.n>1?after:null}
+const herbChapters=k=>CH.filter(c=>c.levels.some(q=>q.need&&q.need[k]||q.heal===k)).map(c=>c.name);
+function showCard(k){const h=HERBS[k],c=SAVE.hc[k]||0,t=tierOf(k),nx=TIERS.find(x=>x.n>c);
+ $('#cIcon').innerHTML=leafIcon(h.col);$('#cName').textContent=h.name;$('#cSci').textContent=h.sci;$('#cPart').textContent=h.part;$('#cUse').textContent=h.use;$('#cWarn').textContent=h.warn;$('#cFact').textContent='รู้ไหม? '+h.fact;
+ const chs=herbChapters(k);
+ $('#cStat').innerHTML=`<span class="tier">${t?t.ic+' '+t.name:'ยังไม่มีตรา'}</span> เก็บแล้ว ${c} ต้น`+(nx?` · อีก ${nx.n-c} ต้นได้ตรา${nx.name}`:' · ได้ตราสูงสุดแล้ว')+(chs.length?`<br>พบได้ใน: ${chs.join(', ')}`:'');
+ showOv('#card')}
 $('#cGo').onclick=()=>openBook(bookFrom);
 let bookFrom='map';
 function openBook(from){if(typeof from!=='string')from=state==='play'?'play':state==='end'?'end':'map';bookFrom=from;if(state==='play')state='book';
- $('#grid').innerHTML=HK.map(k=>seen.has(k)?`<button class="slot" data-k="${k}"><svg viewBox="0 0 80 80">${leafIcon(HERBS[k].col)}</svg>${HERBS[k].name}</button>`:`<div class="slot no"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#cfc2e0"/><text x="40" y="52" text-anchor="middle" font-size="34" fill="#fffaf0" font-family="Mitr">?</text></svg>ยังไม่พบ</div>`).join('');
- $('#bookSub').textContent=`พบแล้ว ${seen.size} จาก ${HK.length} ชนิด แตะเพื่ออ่านการ์ดความรู้`;$('#bookClose').textContent=from==='play'?'กลับไปเล่น':'ปิด';showOv('#book')}
+ $('#grid').innerHTML=HK.map(k=>{if(!seen.has(k)){const chs=herbChapters(k);return `<div class="slot no"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#cfc2e0"/><text x="40" y="52" text-anchor="middle" font-size="34" fill="#fffaf0" font-family="Mitr">?</text></svg>ยังไม่พบ${chs[0]?`<small>ลองหาใน${chs[0]}</small>`:''}</div>`}
+  const t=tierOf(k);return `<button class="slot" data-k="${k}"><svg viewBox="0 0 80 80">${leafIcon(HERBS[k].col)}</svg>${HERBS[k].name}<small>${t?t.ic+' '+t.name:''} · ${SAVE.hc[k]||0} ต้น</small></button>`}).join('');
+ const pc=Math.round(seen.size/HK.length*100),all=seen.size>=HK.length;
+ $('#bookBar').style.width=pc+'%';
+ $('#bookSub').textContent=all?`ครบทุกชนิดแล้ว! คุณคือนักสมุนไพรตัวจริง (${HK.length}/${HK.length})`:`พบแล้ว ${seen.size} จาก ${HK.length} ชนิด (${pc}%) แตะเพื่ออ่านการ์ดความรู้`;
+ $('#bookClose').textContent=from==='play'?'กลับไปเล่น':'ปิด';showOv('#book');gaEvent('herbarium_open',{found:seen.size})}
 $('#grid').onclick=e=>{const b=e.target.closest('[data-k]');if(b)showCard(b.dataset.k)};
 $('#bookBtn').onclick=()=>{if(state==='play')openBook('play')};
 $('#bookClose').onclick=()=>{if(bookFrom==='play'){hideAll();state='play'}else if(bookFrom==='end')showOv('#end');else openMap()};
@@ -1059,9 +1077,9 @@ function tick(){requestAnimationFrame(tick);let dt=Math.min(clock.getDelta(),.05
 
   const q=Q();let near=null,nd=1e9;
   for(let i=picks.length-1;i>=0;i--){const p=picks[i],d=Math.hypot(p.gp.position.x-P.position.x,p.gp.position.z-P.position.z);if(d<nd){nd=d;near=p}
-   if(d<2){const h=HERBS[p.k],first=markSeen(p.k),pos=p.gp.position.clone().setY(1.5);removePick(p);picks.splice(i,1);if(near===p){near=null;nd=1e9}
+   if(d<2){const h=HERBS[p.k],first=markSeen(p.k),tierUp=countHerb(p.k),pos=p.gp.position.clone().setY(1.5);removePick(p);picks.splice(i,1);if(near===p){near=null;nd=1e9}
     if(q.boss){addMana(12);if(hearts<maxHearts){hearts++;pop(pos,'+1 พลังใจ','#ffb3d0')}else{score+=50;pop(pos,'+50','#fff')}sfx.herb();burst(pos,h.col,30);toast(q.healMsg||'ฟื้นพลังใจ!');healT=diff==='hard'?13:9}
-    else if(q.need[p.k]){const n=q.need[p.k];if(have[p.k]<n){have[p.k]++;score+=100;addMana(15);sfx.herb();burst(pos,h.col,36);pop(pos,`+100 ${h.name}`,'#fff2b0');toast(`${h.name}: ${h.short}`+(first?' (เพิ่มในสมุดแล้ว)':''))}
+    else if(q.need[p.k]){const n=q.need[p.k];if(have[p.k]<n){have[p.k]++;score+=100;addMana(15);sfx.herb();burst(pos,h.col,36);pop(pos,`+100 ${h.name}`,'#fff2b0');toast(tierUp?`${h.name}: ได้ตรา${tierUp.name}แล้ว!`:`${h.name}: ${h.short}`+(first?' (เพิ่มในสมุดแล้ว)':''))}
      else{score+=20;sfx.dew(2);pop(pos,'+20 สำรองไว้','#fff')}
      if(q.riddle&&have[p.k]===1)toast(`ไขปริศนาสำเร็จ! คือ${h.name} ${h.short}`);
      if(Object.entries(q.need).every(([kk,nn])=>have[kk]>=nn)&&!ready){ready=true;potBeam.visible=true;sfx.ready();setTimeout(()=>toast('ครบตำรับแล้ว! รีบกลับไปปรุงยาที่หม้อยาในศาลา'),600)}updQuest()}
