@@ -139,7 +139,7 @@ fig.innerHTML = `<defs><radialGradient id="painG"><stop offset="0" stop-color="#
 const gFront = $('#gFront'), gBack = $('#gBack'), gPts = $('#gPts'), gPain = $('#gPain'), gFx = $('#gFx');
 let curView = 'front', vb = [0, 0, 400, 900], vbAnim = 0;
 function setView(v) {
-  if (v === curView) return; curView = v;
+  if (v === curView) return; curView = v; BODY.view(v);
   const show = v === 'front' ? gFront : gBack, hide = v === 'front' ? gBack : gFront;
   hide.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
   show.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: 150, fill: 'forwards' });
@@ -149,7 +149,7 @@ function setView(v) {
 function zoomTo(box, ms = 800) {
   const from = vb.slice(), t0 = performance.now(); cancelAnimationFrame(vbAnim);
   const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  (function f(now) { const k = Math.min(1, (now - t0) / ms), e = ease(k); vb = from.map((a, i) => a + (box[i] - a) * e); fig.setAttribute('viewBox', vb.join(' ')); if (k < 1) vbAnim = requestAnimationFrame(f); })(t0);
+  (function f(now) { const k = Math.min(1, (now - t0) / ms), e = ease(k); vb = from.map((a, i) => a + (box[i] - a) * e); fig.setAttribute('viewBox', vb.join(' ')); BODY.vb(vb); if (k < 1) vbAnim = requestAnimationFrame(f); })(t0);
 }
 const FULL = [0, 0, 400, 900];
 
@@ -168,7 +168,7 @@ function faceSVG(c, mood = 'calm') {
   if (mood === 'happy') s += `<ellipse cx="34" cy="64" rx="5" ry="3" fill="#f59a8a" opacity=".6"/><ellipse cx="66" cy="64" rx="5" ry="3" fill="#f59a8a" opacity=".6"/>`;
   return s;
 }
-function setMood(m) { if (G.case) $('#face').innerHTML = faceSVG(G.case, m); }
+function setMood(m) { BODY.mood(m); if (G.case) $('#face').innerHTML = faceSVG(G.case, m); }
 let bubT = 0;
 function bubble(t) { const b = $('#bubble'); b.textContent = t; b.classList.add('on'); clearTimeout(bubT); bubT = setTimeout(() => b.classList.remove('on'), 1100); }
 let toastT = 0;
@@ -185,7 +185,8 @@ const INFO = {
     <li><b>หาจุด</b> ครูหมอจะบอกตำแหน่งทีละจุด ให้แตะจุดเรืองแสงที่ตรงกับคำบอก ระวังจุดหลอกที่ไม่ควรกด</li>
     <li><b>ลงน้ำหนัก</b> แตะค้างที่จุด แรงกดจะค่อย ๆ เพิ่ม ปล่อยนิ้วเมื่อเข็มอยู่ใน <b style="color:#1f7a45">แถบเขียว</b> ผู้ป่วยกลุ่มต้องระวัง แถบเขียวจะอยู่ที่แรงเบา</li>
     <li>คะแนนต่อเนื่องได้คอมโบ ตัดสินใจไม่ปลอดภัยเสียหัวใจ ❤ หมด 3 ดวงต้องเริ่มวันใหม่</li></ol>
-    <p>💡 แผนภาพด้านหน้า ข้างขวาของผู้ป่วยจะอยู่ทางซ้ายมือเรา ส่วนด้านหลังข้างขวาจะอยู่ทางขวามือเรา</p>`,
+    <p>💡 แผนภาพด้านหน้า ข้างขวาของผู้ป่วยจะอยู่ทางซ้ายมือเรา ส่วนด้านหลังข้างขวาจะอยู่ทางขวามือเรา</p>
+    <p class="src">หุ่นคน 3 มิติจาก Microsoft Rocketbox Avatar Library (Copyright (c) 2020 Microsoft, ไลเซนส์ MIT) ปรับท่าและจัดตำแหน่งจุดสำหรับเกมนี้ · ถ้าเครื่องไม่รองรับ 3 มิติ เกมจะแสดงแผนภาพแบบภาพวาดแทน</p>`,
   sen: () => `<h2>ตำราเส้นประธานสิบ</h2><p style="margin-top:0;font-size:14px">เส้นประธานสิบเป็นแนวคิดหลักของการนวดไทย เชื่อว่าเป็นทางเดินของลมในร่างกาย ส่วนใหญ่เริ่มรอบสะดือแล้วแยกไปยังอวัยวะต่าง ๆ</p>
     <div class="senlist">${SEN.map((s, i) => `<div class="sen"><b>${i + 1}. ${s.n}</b><em>${s.s}</em><p>${s.d}</p></div>`).join('')}</div>
     <p class="src">สรุปอย่างย่อเพื่อการเรียนรู้ รายละเอียดแนวเส้นแตกต่างกันบ้างตามตำราและสำนัก</p>`,
@@ -242,6 +243,7 @@ $('#quitBtn').onclick = () => {
 const GLOW = { fever: null, bp: ['front', 200, 82, 52], warfarin: null, sprainNew: ['front', 170, 838, 34], fracture: ['front', 92, 468, 28], dvt: ['back', 168, 730, 42], shingles: ['back', 238, 300, 44] };
 function painGlow(k) {
   const c = CASES[k]; let g = GLOW[k];
+  if (g && BODY.on) g = BODY.glow(k) || g;
   if (g === undefined && c.area) { const v = VIEWS[c.area], b = v.box, pts = c.seq.map((p) => PTS[p]); const cx = pts.reduce((a, p) => a + p.x, 0) / pts.length, cy = pts.reduce((a, p) => a + p.y, 0) / pts.length; g = [v.view, cx, cy, Math.max(30, b[2] * .32)]; }
   gPain.innerHTML = g ? `<circle class="pain" cx="${g[1]}" cy="${g[2]}" r="${g[3]}" fill="url(#painG)"/>` : (k === 'fever' || k === 'warfarin' ? `<rect class="pain" x="0" y="0" width="400" height="900" fill="${k === 'fever' ? 'rgba(255,90,60,.12)' : 'rgba(120,60,160,.1)'}"/>` : '');
   if (g) setView(g[0]);
@@ -250,6 +252,7 @@ function painGlow(k) {
 function nextPatient() {
   if (G.i >= G.list.length || G.hearts <= 0) return endDay();
   const k = G.list[G.i], c = CASES[k]; G.key = k; G.case = c; G.pscore = 0; G.praw = 0; hud();
+  if (BODY.use(c)) { BODY.view(curView, true); BODY.vb(vb); }
   gPts.innerHTML = ''; zoomTo(FULL); setView('front'); painGlow(k);
   $('#pcard').classList.remove('hide'); $('#pName').textContent = `${c.name} · ${c.age} ปี`; $('#pInfo').textContent = c.job; setMood(c.ans === 'no' ? 'worried' : 'pain');
   const hot = c.vit.t >= 38, [sb, db] = c.vit.bp.split('/').map(Number), hbp = sb >= 160 || db >= 100;

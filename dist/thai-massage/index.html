@@ -78,7 +78,9 @@ h1 span{display:block;font-size:.8em}
 #chart{position:relative;height:100%;max-height:100%;aspect-ratio:400/900;max-width:100%;border-radius:26px;background:radial-gradient(90% 60% at 50% 40%,#fff7e2,#f3dfb2 60%,#e2c185);box-shadow:0 0 0 3px #b98a3c,0 0 0 7px #f1d79a,0 0 0 9px #8a5a22,0 20px 50px rgba(0,0,0,.55);overflow:hidden;animation:breathe 6s ease-in-out infinite}
 @keyframes breathe{50%{transform:translateY(-3px)}}
 #chart::before{content:'';position:absolute;inset:10px;border-radius:18px;border:1.5px dashed rgba(150,100,40,.35);pointer-events:none}
-#fig{width:100%;height:100%;display:block}
+#fig{width:100%;height:100%;display:block;position:relative}
+#body3d{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#chart.real #gFront,#chart.real #gBack{display:none}
 #viewTag{position:absolute;bottom:12px;white-space:nowrap;left:50%;transform:translateX(-50%);padding:3px 12px;border-radius:20px;background:rgba(90,40,20,.8);color:#ffe9b8;font-size:12px}
 #combo{position:absolute;right:12px;top:40px;font-family:Chonburi;color:#c4561e;font-size:22px;opacity:0;transition:.3s;text-shadow:0 2px 0 #fff}
 #combo.on{opacity:1}
@@ -481,6 +483,154 @@ const SAFETY = [
   ['ระวัง', 'หญิงตั้งครรภ์ ผู้สูงอายุกระดูกพรุน ผู้ใส่ข้อเทียม เบาหวาน ความดันสูง'],
   ['ระวัง', 'เพิ่งกินอาหารอิ่มใหม่ ๆ ควรรอประมาณ 30 นาที'],
 ];
+// พิกัดจุดบนหุ่น 3 มิติ (สร้างจาก tools/thai-massage-3d/points.py) m = หุ่นชาย, f = หุ่นหญิง
+const BODY3D = {"m":{"pts":{"skullBase":[217.5,141.5],"neckSide":[212.9,158.1],"spineNeck":[200.0,165.4],"trapMid":[250.6,193.5],"scapTop":[243.7,234.9],"scapMid":[248.3,271.7],"shoulderBack":[282.8,237.2],"scapSide":[266.7,306.2],"lumbar1":[216.6,347.6],"lumbar2":[216.6,375.2],"lumbar3":[216.6,402.8],"spineLow":[200.0,375.2],"flank":[243.7,333.8],"glute":[252.9,481.0],"popliteal":[250.6,648.9],"calf1":[252.0,688.0],"calf2":[252.9,724.8],"calf3":[254.3,780.0],"temple":[167.8,84.5],"browIn":[192.6,88.6],"foreMid":[200.0,71.6],"eyeOut":[175.2,97.4],"eyeball":[185.3,96.4],"throat":[200.0,172.8],"kneeUp":[149.4,609.8],"patella":[149.4,639.7],"kneeIn":[174.2,642.0],"kneeOut":[125.5,642.0],"kneeDown":[149.4,667.3],"shin":[136.5,734.0],"ankleFront":[145.7,828.3],"malleolus":[128.2,844.4],"forearm":[64.8,391.3],"wrist":[51.9,453.4],"palm":[48.2,485.6],"fingerBase":[44.5,508.6],"fingerTip":[39.9,539.0]},"box":{"neck":[149.5,91.0,151.5,231.1],"shoulder":[146.6,112.0,189.6,247.6],"lowback":[144.8,278.6,163.3,257.6],"calf":[199.9,598.2,105.1,232.5],"head":[125.5,29.3,116.9,185.9],"knee":[76.7,561.0,146.3,221.8],"ankle":[64.6,603.7,148.4,304.3],"hand":[-15.5,335.9,135.6,258.4]},"glow":{"bp":["front",200.0,85.4,52],"sprainNew":["front",144.8,835.2,34],"fracture":["front",52.8,453.4,28],"dvt":["back",147.1,715.6,42],"shingles":["back",241.4,283.2,44]}},"f":{"pts":{"skullBase":[217.5,171.0],"neckSide":[212.9,188.4],"spineNeck":[200.0,194.9],"trapMid":[240.5,227.1],"scapTop":[240.5,255.6],"scapMid":[248.3,292.4],"shoulderBack":[267.2,264.8],"scapSide":[258.0,315.4],"lumbar1":[216.6,343.0],"lumbar2":[216.6,370.6],"lumbar3":[216.6,398.2],"spineLow":[200.0,370.6],"flank":[243.7,331.5],"glute":[252.9,476.4],"popliteal":[247.8,648.9],"calf1":[249.7,688.0],"calf2":[250.6,724.8],"calf3":[252.4,780.0],"temple":[168.7,124.0],"browIn":[192.6,124.0],"foreMid":[200.0,113.0],"eyeOut":[175.2,131.4],"eyeball":[185.3,130.5],"throat":[200.0,200.4],"kneeUp":[152.2,609.8],"patella":[152.2,639.7],"kneeIn":[176.1,642.0],"kneeOut":[128.2,642.0],"kneeDown":[152.2,667.3],"shin":[139.3,734.0],"ankleFront":[145.7,828.3],"malleolus":[128.2,844.4],"forearm":[86.8,393.6],"wrist":[75.8,448.8],"palm":[70.3,478.7],"fingerBase":[65.2,500.3],"fingerTip":[59.2,537.1]},"box":{"neck":[152.0,123.0,144.3,217.4],"shoulder":[152.3,147.2,162.7,216.0],"lowback":[145.4,276.9,162.0,254.0],"calf":[197.1,598.2,106.0,232.5],"head":[130.2,74.5,108.2,164.3],"knee":[79.4,561.0,145.5,221.8],"ankle":[64.6,603.7,151.2,304.3],"hand":[5.0,339.4,136.0,251.9]},"glow":{"bp":["front",200.0,117.6,52],"sprainNew":["front",144.8,835.2,34],"fracture":["front",75.8,448.8,28],"dvt":["back",149.4,715.6,42],"shingles":["back",241.4,301.6,44]}}};
+// ---------- หุ่นคน 3 มิติ ----------
+// โมเดล Microsoft Rocketbox (ไลเซนส์ MIT) วาดด้วย three.js ไว้หลังชั้น SVG ที่ใช้วาดจุดกด
+// กล้องแบบ orthographic ตาม viewBox ของ SVG ทำให้จุดกดซ้อนตรงร่างกายพอดี
+// ถ้าเครื่องไม่รองรับ WebGL หรือโหลดโมเดลไม่ได้ เกมจะใช้ภาพวาด 2 มิติแบบเดิมต่อไป
+const BODY_DEFAULT = false; // เปิดหุ่น 3 มิติเป็นค่าเริ่มต้น
+const BODY = (() => {
+  const S = 4.6, Y0 = 872; // 1 ซม. = 4.6 หน่วย SVG, พื้น = y 872
+  const B = { on: false, ok: false };
+  const ORIG = { pts: {}, box: {} };
+  for (const k in PTS) ORIG.pts[k] = [PTS[k].x, PTS[k].y];
+  for (const k in VIEWS) ORIG.box[k] = VIEWS[k].box.slice();
+  let T, renderer, scene, cam, cvs, shadow, av = {}, cur = null, dirty = true, vb = [0, 0, 400, 900];
+  let rotY = 0, rotFrom = 0, rotTo = 0, rotT0 = 0, flinchT = 0, lastMood = '', raf = 0, W = 0, H = 0;
+  const tint = { value: 0 }, hairCol = { value: null };
+
+  function webgl() { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); } catch (e) { return false; } }
+  function getThree() {
+    if (window.THREE) return Promise.resolve(window.THREE);
+    return new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; s.onload = () => window.THREE ? ok(window.THREE) : no(); s.onerror = no; document.head.appendChild(s); });
+  }
+  function getPack(sex) {
+    const emb = window.TM_MODELS && window.TM_MODELS[sex];
+    const url = emb ? 'data:application/octet-stream;base64,' + emb : `models/${sex}.bin`;
+    return fetch(url).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
+  }
+  function img(bytes) {
+    return new Promise((ok, no) => { const u = URL.createObjectURL(new Blob([bytes], { type: 'image/jpeg' })), im = new Image(); im.onload = () => { ok(im); setTimeout(() => URL.revokeObjectURL(u), 1000); }; im.onerror = no; im.src = u; });
+  }
+  async function build(sex, buf) {
+    const dv = new DataView(buf), hl = dv.getUint32(4, true);
+    if (String.fromCharCode(...new Uint8Array(buf, 0, 4)) !== 'TMB1') throw new Error('bad model');
+    const h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, hl))), base = 8 + hl;
+    const blob = (k) => { const [o, n] = h.blobs[k]; return buf.slice(base + o, base + o + n); };
+    const qp = new Int16Array(blob('pos')), qn = new Int8Array(blob('nor')), qu = new Uint16Array(blob('uv'));
+    const pos = new Float32Array(qp.length), nor = new Float32Array(qn.length), uv = new Float32Array(qu.length);
+    for (let i = 0; i < qp.length; i++) { pos[i] = qp[i] / 100; nor[i] = qn[i] / 127; }
+    for (let i = 0; i < qu.length; i++) uv[i] = qu[i] / 65535 * 1.1 - .05;
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.BufferAttribute(pos, 3));
+    g.setAttribute('normal', new T.BufferAttribute(nor, 3));
+    g.setAttribute('uv', new T.BufferAttribute(uv, 2));
+    g.setAttribute('hair', new T.BufferAttribute(new Float32Array(new Uint8Array(blob('hair'))), 1));
+    g.setIndex(new T.BufferAttribute(new Uint16Array(blob('idx')), 1));
+    h.groups.forEach(([s, c, m]) => g.addGroup(s, c, m));
+    const names = ['body', 'bodyN', 'head', 'headN', 'hairC', 'hairA'];
+    const ims = await Promise.all(names.map((k) => img(blob(k))));
+    const tx = {}; const aniso = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    names.forEach((k, i) => { const t = new T.Texture(ims[i]); t.anisotropy = aniso; if (k === 'body' || k === 'head' || k === 'hairC') t.encoding = T.sRGBEncoding; t.needsUpdate = true; tx[k] = t; });
+    const hairShader = (m) => {
+      m.onBeforeCompile = (sh) => {
+        sh.uniforms.uTint = tint; sh.uniforms.uHair = hairCol;
+        sh.vertexShader = 'attribute float hair;\nvarying float vHair;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvHair = hair;');
+        sh.fragmentShader = 'uniform float uTint;\nuniform vec3 uHair;\nvarying float vHair;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+  { float l = dot(diffuseColor.rgb, vec3(.2126, .7152, .0722)); float k = uTint * vHair * smoothstep(.1, .025, l);
+    diffuseColor.rgb = mix(diffuseColor.rgb, uHair * (.55 + 6. * l), k); }`);
+      };
+    };
+    const skin = { roughness: .62, metalness: 0, normalScale: new T.Vector2(.7, .7) };
+    const mats = [
+      new T.MeshStandardMaterial({ ...skin, map: tx.body, normalMap: tx.bodyN }),
+      new T.MeshStandardMaterial({ ...skin, map: tx.head, normalMap: tx.headN, roughness: .55 }),
+      new T.MeshStandardMaterial({ map: tx.hairC, alphaMap: tx.hairA, alphaTest: .42, side: T.DoubleSide, roughness: .7, metalness: 0 }),
+    ];
+    hairShader(mats[1]); hairShader(mats[2]);
+    const mesh = new T.Mesh(g, mats); mesh.visible = false; mesh.frustumCulled = false;
+    scene.add(mesh); av[sex] = mesh;
+  }
+  function setup() {
+    const chart = document.querySelector('#chart'), fig = document.querySelector('#fig');
+    cvs = document.createElement('canvas'); cvs.id = 'body3d'; cvs.setAttribute('aria-hidden', 'true');
+    chart.insertBefore(cvs, fig);
+    renderer = new T.WebGLRenderer({ canvas: cvs, antialias: true, alpha: true, powerPreference: 'low-power' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputEncoding = T.sRGBEncoding; renderer.setClearColor(0, 0);
+    scene = new T.Scene();
+    cam = new T.OrthographicCamera(-1, 1, 1, -1, -300, 300); cam.position.set(0, 0, 150);
+    scene.add(new T.HemisphereLight(0xfff1dc, 0x5a4034, .85));
+    const key = new T.DirectionalLight(0xffe4c4, .95); key.position.set(-60, 140, 110); scene.add(key);
+    const fill = new T.DirectionalLight(0xd6e2ff, .3); fill.position.set(90, 50, 70); scene.add(fill);
+    const rim = new T.DirectionalLight(0xffd29a, .55); rim.position.set(30, 90, -120); scene.add(rim);
+    // เงาใต้เท้า
+    const sc = document.createElement('canvas'); sc.width = 128; sc.height = 32; const x = sc.getContext('2d');
+    const gr = x.createRadialGradient(64, 16, 2, 64, 16, 64); gr.addColorStop(0, 'rgba(60,30,10,.55)'); gr.addColorStop(1, 'rgba(60,30,10,0)');
+    x.setTransform(1, 0, 0, .25, 0, 12); x.fillStyle = gr; x.fillRect(0, -64, 128, 128);
+    shadow = new T.Mesh(new T.PlaneGeometry(76, 14), new T.MeshBasicMaterial({ map: new T.CanvasTexture(sc), transparent: true, depthWrite: false }));
+    shadow.position.set(0, 0, -40); shadow.visible = false; scene.add(shadow);
+    addEventListener('resize', () => { dirty = true; });
+  }
+  function camFit() {
+    const w = cvs.clientWidth, h = cvs.clientHeight; if (!w || !h) return false;
+    if (w !== W || h !== H) { W = w; H = h; renderer.setSize(w, h, false); }
+    const [x, y, bw, bh] = vb, s = Math.max(bw / w, bh / h), cx = x + bw / 2, cy = y + bh / 2, hw = w * s / 2, hh = h * s / 2;
+    cam.left = (cx - hw - 200) / S; cam.right = (cx + hw - 200) / S; cam.top = (Y0 - (cy - hh)) / S; cam.bottom = (Y0 - (cy + hh)) / S;
+    cam.updateProjectionMatrix(); return true;
+  }
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    if (!B.on || !cur || !cvs.offsetParent) return;
+    if (cvs.clientWidth !== W || cvs.clientHeight !== H) dirty = true;
+    let anim = false;
+    if (rotT0) { const k = Math.min(1, (now - rotT0) / 750), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; rotY = rotFrom + (rotTo - rotFrom) * e; if (k >= 1) rotT0 = 0; anim = true; }
+    let fx = 0;
+    if (flinchT) { const k = (now - flinchT) / 420; if (k >= 1) flinchT = 0; else { fx = Math.sin(k * 26) * (1 - k) * .5; anim = true; } }
+    if (!dirty && !anim) return;
+    dirty = false;
+    cur.rotation.y = rotY; cur.position.x = fx;
+    if (camFit()) renderer.render(scene, cam);
+  }
+  function applyCoords(sex) {
+    const D = BODY3D[sex];
+    for (const k in PTS) { const p = D ? D.pts[k] : ORIG.pts[k]; if (p) { PTS[k].x = p[0]; PTS[k].y = p[1]; } }
+    for (const k in VIEWS) { const b = D ? D.box[k] : ORIG.box[k]; if (b) VIEWS[k].box = b.slice(); }
+  }
+  function lum(hex) { const c = parseInt(hex.slice(1), 16); return (.299 * (c >> 16 & 255) + .587 * (c >> 8 & 255) + .114 * (c & 255)) / 255; }
+
+  // เรียกตอนเปลี่ยนผู้ป่วย: คืน true ถ้าใช้หุ่น 3 มิติ
+  B.use = (c) => {
+    if (!B.ok || !c) return B.on;
+    const sex = c.sex === 'f' ? 'f' : 'm';
+    if (!B.on) { B.on = true; document.querySelector('#chart').classList.add('real'); }
+    if (cur !== av[sex]) { if (cur) cur.visible = false; cur = av[sex]; cur.visible = true; }
+    shadow.visible = true;
+    const gray = c.hair && lum(c.hair) > .3;
+    tint.value = gray ? Math.min(1, .45 + lum(c.hair) * .6) : 0;
+    hairCol.value = new T.Color(c.hair || '#222222').convertSRGBToLinear();
+    applyCoords(sex); dirty = true;
+    return true;
+  };
+  B.glow = (k) => { const s = cur === av.f ? 'f' : 'm', g = BODY3D[s].glow[k]; return g === undefined ? undefined : g; };
+  B.view = (v, instant) => {
+    if (!B.on) return; const to = v === 'back' ? Math.PI : 0;
+    if (instant) { rotY = rotTo = to; rotT0 = 0; dirty = true; return; }
+    if (to === rotTo) return; rotFrom = rotY; rotTo = to; rotT0 = performance.now();
+  };
+  B.vb = (box) => { vb = box; dirty = true; };
+  B.mood = (m) => { if (m === lastMood) return; if (B.on && m === 'pain' && lastMood !== 'pain') flinchT = performance.now(); lastMood = m; };
+
+  // ?2d=1 = ใช้แผนภาพแบบภาพวาดเดิม, ?3d=1 = บังคับลองหุ่น 3 มิติ
+  const q = location.search, want = /[?&]2d=1/.test(q) ? false : /[?&]3d=1/.test(q) ? true : BODY_DEFAULT;
+  if (want && webgl()) {
+    getThree().then((three) => { T = three; setup(); return Promise.all(['m', 'f'].map((s) => getPack(s).then((b) => build(s, b)))); })
+      .then(() => { B.ok = true; raf = requestAnimationFrame(loop); })
+      .catch((e) => { B.ok = false; B.err = String(e); if (cvs) cvs.remove(); });
+  }
+  return B;
+})();
 </script>
 <script>
 const VERSION_TEXT = 'เวอร์ชัน 1.0 · อัปเดต 14 ธ.ค. 2569 10:30 น.';
@@ -625,7 +775,7 @@ fig.innerHTML = `<defs><radialGradient id="painG"><stop offset="0" stop-color="#
 const gFront = $('#gFront'), gBack = $('#gBack'), gPts = $('#gPts'), gPain = $('#gPain'), gFx = $('#gFx');
 let curView = 'front', vb = [0, 0, 400, 900], vbAnim = 0;
 function setView(v) {
-  if (v === curView) return; curView = v;
+  if (v === curView) return; curView = v; BODY.view(v);
   const show = v === 'front' ? gFront : gBack, hide = v === 'front' ? gBack : gFront;
   hide.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
   show.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: 150, fill: 'forwards' });
@@ -635,7 +785,7 @@ function setView(v) {
 function zoomTo(box, ms = 800) {
   const from = vb.slice(), t0 = performance.now(); cancelAnimationFrame(vbAnim);
   const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  (function f(now) { const k = Math.min(1, (now - t0) / ms), e = ease(k); vb = from.map((a, i) => a + (box[i] - a) * e); fig.setAttribute('viewBox', vb.join(' ')); if (k < 1) vbAnim = requestAnimationFrame(f); })(t0);
+  (function f(now) { const k = Math.min(1, (now - t0) / ms), e = ease(k); vb = from.map((a, i) => a + (box[i] - a) * e); fig.setAttribute('viewBox', vb.join(' ')); BODY.vb(vb); if (k < 1) vbAnim = requestAnimationFrame(f); })(t0);
 }
 const FULL = [0, 0, 400, 900];
 
@@ -654,7 +804,7 @@ function faceSVG(c, mood = 'calm') {
   if (mood === 'happy') s += `<ellipse cx="34" cy="64" rx="5" ry="3" fill="#f59a8a" opacity=".6"/><ellipse cx="66" cy="64" rx="5" ry="3" fill="#f59a8a" opacity=".6"/>`;
   return s;
 }
-function setMood(m) { if (G.case) $('#face').innerHTML = faceSVG(G.case, m); }
+function setMood(m) { BODY.mood(m); if (G.case) $('#face').innerHTML = faceSVG(G.case, m); }
 let bubT = 0;
 function bubble(t) { const b = $('#bubble'); b.textContent = t; b.classList.add('on'); clearTimeout(bubT); bubT = setTimeout(() => b.classList.remove('on'), 1100); }
 let toastT = 0;
@@ -671,7 +821,8 @@ const INFO = {
     <li><b>หาจุด</b> ครูหมอจะบอกตำแหน่งทีละจุด ให้แตะจุดเรืองแสงที่ตรงกับคำบอก ระวังจุดหลอกที่ไม่ควรกด</li>
     <li><b>ลงน้ำหนัก</b> แตะค้างที่จุด แรงกดจะค่อย ๆ เพิ่ม ปล่อยนิ้วเมื่อเข็มอยู่ใน <b style="color:#1f7a45">แถบเขียว</b> ผู้ป่วยกลุ่มต้องระวัง แถบเขียวจะอยู่ที่แรงเบา</li>
     <li>คะแนนต่อเนื่องได้คอมโบ ตัดสินใจไม่ปลอดภัยเสียหัวใจ ❤ หมด 3 ดวงต้องเริ่มวันใหม่</li></ol>
-    <p>💡 แผนภาพด้านหน้า ข้างขวาของผู้ป่วยจะอยู่ทางซ้ายมือเรา ส่วนด้านหลังข้างขวาจะอยู่ทางขวามือเรา</p>`,
+    <p>💡 แผนภาพด้านหน้า ข้างขวาของผู้ป่วยจะอยู่ทางซ้ายมือเรา ส่วนด้านหลังข้างขวาจะอยู่ทางขวามือเรา</p>
+    <p class="src">หุ่นคน 3 มิติจาก Microsoft Rocketbox Avatar Library (Copyright (c) 2020 Microsoft, ไลเซนส์ MIT) ปรับท่าและจัดตำแหน่งจุดสำหรับเกมนี้ · ถ้าเครื่องไม่รองรับ 3 มิติ เกมจะแสดงแผนภาพแบบภาพวาดแทน</p>`,
   sen: () => `<h2>ตำราเส้นประธานสิบ</h2><p style="margin-top:0;font-size:14px">เส้นประธานสิบเป็นแนวคิดหลักของการนวดไทย เชื่อว่าเป็นทางเดินของลมในร่างกาย ส่วนใหญ่เริ่มรอบสะดือแล้วแยกไปยังอวัยวะต่าง ๆ</p>
     <div class="senlist">${SEN.map((s, i) => `<div class="sen"><b>${i + 1}. ${s.n}</b><em>${s.s}</em><p>${s.d}</p></div>`).join('')}</div>
     <p class="src">สรุปอย่างย่อเพื่อการเรียนรู้ รายละเอียดแนวเส้นแตกต่างกันบ้างตามตำราและสำนัก</p>`,
@@ -728,6 +879,7 @@ $('#quitBtn').onclick = () => {
 const GLOW = { fever: null, bp: ['front', 200, 82, 52], warfarin: null, sprainNew: ['front', 170, 838, 34], fracture: ['front', 92, 468, 28], dvt: ['back', 168, 730, 42], shingles: ['back', 238, 300, 44] };
 function painGlow(k) {
   const c = CASES[k]; let g = GLOW[k];
+  if (g && BODY.on) g = BODY.glow(k) || g;
   if (g === undefined && c.area) { const v = VIEWS[c.area], b = v.box, pts = c.seq.map((p) => PTS[p]); const cx = pts.reduce((a, p) => a + p.x, 0) / pts.length, cy = pts.reduce((a, p) => a + p.y, 0) / pts.length; g = [v.view, cx, cy, Math.max(30, b[2] * .32)]; }
   gPain.innerHTML = g ? `<circle class="pain" cx="${g[1]}" cy="${g[2]}" r="${g[3]}" fill="url(#painG)"/>` : (k === 'fever' || k === 'warfarin' ? `<rect class="pain" x="0" y="0" width="400" height="900" fill="${k === 'fever' ? 'rgba(255,90,60,.12)' : 'rgba(120,60,160,.1)'}"/>` : '');
   if (g) setView(g[0]);
@@ -736,6 +888,7 @@ function painGlow(k) {
 function nextPatient() {
   if (G.i >= G.list.length || G.hearts <= 0) return endDay();
   const k = G.list[G.i], c = CASES[k]; G.key = k; G.case = c; G.pscore = 0; G.praw = 0; hud();
+  if (BODY.use(c)) { BODY.view(curView, true); BODY.vb(vb); }
   gPts.innerHTML = ''; zoomTo(FULL); setView('front'); painGlow(k);
   $('#pcard').classList.remove('hide'); $('#pName').textContent = `${c.name} · ${c.age} ปี`; $('#pInfo').textContent = c.job; setMood(c.ans === 'no' ? 'worried' : 'pain');
   const hot = c.vit.t >= 38, [sb, db] = c.vit.bp.split('/').map(Number), hbp = sb >= 160 || db >= 100;
