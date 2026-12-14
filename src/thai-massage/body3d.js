@@ -2,7 +2,7 @@
 // โมเดล Microsoft Rocketbox (ไลเซนส์ MIT) วาดด้วย three.js ไว้หลังชั้น SVG ที่ใช้วาดจุดกด
 // กล้องแบบ orthographic ตาม viewBox ของ SVG ทำให้จุดกดซ้อนตรงร่างกายพอดี
 // ถ้าเครื่องไม่รองรับ WebGL หรือโหลดโมเดลไม่ได้ เกมจะใช้ภาพวาด 2 มิติแบบเดิมต่อไป
-const BODY_DEFAULT = false; // เปิดหุ่น 3 มิติเป็นค่าเริ่มต้น
+const BODY_DEFAULT = true; // เปิดหุ่น 3 มิติเป็นค่าเริ่มต้น
 const BODY = (() => {
   const S = 4.6, Y0 = 872; // 1 ซม. = 4.6 หน่วย SVG, พื้น = y 872
   const B = { on: false, ok: false };
