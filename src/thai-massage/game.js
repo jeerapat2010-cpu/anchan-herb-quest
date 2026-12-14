@@ -233,8 +233,11 @@ function startDay(d) {
   $('#pcard').classList.add('hide'); setView('front'); zoomTo(FULL, 10); gPts.innerHTML = ''; gPain.innerHTML = ''; hud();
   $('#goBtn').onclick = () => nextPatient();
 }
-$('#quitBtn').onclick = () => { if (confirmQuit()) { pressHum(false); renderDays(); show('days'); } };
-function confirmQuit() { return G.i >= G.list.length || window.confirm('ออกจากวันนี้? ความคืบหน้าของวันนี้จะหายไป'); }
+function quitDay() { pressHum(false); $('#modal').classList.remove('on'); renderDays(); show('days'); }
+$('#quitBtn').onclick = () => {
+  openModal(`<h2>ออกจากวันนี้?</h2><p>ความคืบหน้าของวันนี้จะหายไป</p><div class="ebtns"><button class="btn" id="qNo" style="background:#fff">เล่นต่อ</button><button class="btn pri" id="qYes">ออก</button></div>`);
+  $('#qNo').onclick = () => $('#modal').classList.remove('on'); $('#qYes').onclick = quitDay;
+};
 
 const GLOW = { fever: null, bp: ['front', 200, 82, 52], warfarin: null, sprainNew: ['front', 170, 838, 34], fracture: ['front', 92, 468, 28], dvt: ['back', 168, 730, 42], shingles: ['back', 238, 300, 44] };
 function painGlow(k) {
