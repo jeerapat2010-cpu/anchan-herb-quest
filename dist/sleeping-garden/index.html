@@ -108,6 +108,19 @@ button{font:inherit}
 .opt .dot{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
 .opt small{font-size:11.5px;color:#8a6a4a;line-height:1.3}
 .opt.no{opacity:.45}
+.opt.sel{border-color:#6a49c4;background:#f1eaff;box-shadow:0 0 0 3px rgba(143,106,224,.35);opacity:1}
+.opt.sel b::after{content:' ✓';color:#6a49c4}
+.card .muted{font-weight:400;color:#9b7a55;font-size:12.5px}
+.card .row button:disabled{opacity:.45;cursor:default;filter:grayscale(.5)}
+#dailyBtn{position:relative}
+#dailyBtn .bd{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:#e8743a;color:#fff;font-size:11px;line-height:18px;text-align:center;padding:0 4px;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+#dailyBtn .bd:empty{display:none}
+.daily li{list-style:none;display:flex;align-items:center;gap:10px;padding:9px 4px;border-top:1px dashed #e0b980;font-size:14.5px}
+.daily li i{width:24px;height:24px;border-radius:50%;border:2px solid #c98a3c;display:grid;place-items:center;font-style:normal;color:#fff;flex:0 0 auto}
+.daily li.done i{background:#5aa040;border-color:#5aa040}
+.daily li span{flex:1}
+.daily li em{font-style:normal;color:#8a6a4a;font-size:13px}
+.daily .bonus{margin-top:6px;padding:8px 10px;border-radius:10px;background:#fff6dc;border:2px solid #f0c860;font-size:14px;text-align:center}
 .opt.doc{border-color:#3d8fd0;background:#eef7ff}
 .opt.doc .dot{background:#3d8fd0;display:grid;place-items:center;color:#fff;font-size:20px}
 .sym{background:#fff;border:2px dashed #e0b980;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:15px;line-height:1.55}
@@ -187,6 +200,7 @@ button{font:inherit}
   </div>
   <div id="bar">
     <button id="bookBtn" class="btn" aria-label="สมุดยา"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg></button>
+    <button id="dailyBtn" class="btn hide" aria-label="ภารกิจวันนี้"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 12l2.5 2.5L16 9"/></svg><span class="bd"></span></button>
     <div id="inv"></div>
   </div>
 </div>
@@ -223,11 +237,11 @@ button{font:inherit}
     </div>
     <a class="old" href="../">เล่นภาคแรก “อัญชันนักปรุงยา”</a>
   </div>
-  <div class="credit tcredit">ริเริ่มโดย ภก.จีรภัทร พลายงาม · สสจ.สมุทรปราการ<span class="ver">เวอร์ชัน 0.1 · อัปเดต 14 ธ.ค. 2569 08:38 น.</span></div>
+  <div class="credit tcredit">ริเริ่มโดย ภก.จีรภัทร พลายงาม · สสจ.สมุทรปราการ<span class="ver">เวอร์ชัน 0.2 · อัปเดต 14 ธ.ค. 2569 09:36 น.</span></div>
 </div>
 <div id="load">กำลังโปรยเมล็ดอัญชัน…</div>
 
-<script>const HERBS={"fa":{"name":"ฟ้าทะลายโจร","sci":"Andrographis paniculata (Burm.f.) Nees","part":"ส่วนที่ใช้: ใบ และส่วนเหนือดิน","col":"#3f9a3a","short":"ใช้บรรเทาเจ็บคอและอาการหวัด","use":"บรรเทาอาการเจ็บคอ และอาการของโรคหวัด เช่น ไข้ ปวดเมื่อย รวมถึงบรรเทาอาการท้องเสียแบบไม่ติดเชื้อ","warn":"ห้ามใช้ในหญิงตั้งครรภ์และหญิงให้นมบุตร อาจเกิดผื่นแพ้หรือลมพิษ ระวังในผู้ที่ใช้ยาลดความดันหรือยาต้านการแข็งตัวของเลือด หากใช้ 3 วันแล้วอาการไม่ดีขึ้นควรพบแพทย์","fact":"รสขมจัดมาก ตำราแพทย์แผนไทยจัดเป็นยารสขมเย็น สารสำคัญคือกลุ่มแลคโตน เช่น แอนโดรกราโฟไลด์"},"kamin":{"name":"ขมิ้นชัน","sci":"Curcuma longa L.","part":"ส่วนที่ใช้: เหง้า","col":"#ef8a12","short":"ใช้บรรเทาท้องอืด ท้องเฟ้อ อาหารไม่ย่อย","use":"บรรเทาอาการท้องอืด ท้องเฟ้อ แน่นจุกเสียด และอาการอาหารไม่ย่อย","warn":"ห้ามใช้ในผู้ที่มีท่อน้ำดีอุดตัน ระวังในผู้ที่มีนิ่วในถุงน้ำดี และผู้ที่ใช้ยาต้านการแข็งตัวของเลือดหรือยาต้านเกล็ดเลือด","fact":"สีเหลืองส้มของขมิ้นชันมาจากสารเคอร์คูมิน (curcumin)"},"khing":{"name":"ขิง","sci":"Zingiber officinale Roscoe","part":"ส่วนที่ใช้: เหง้า","col":"#c99a52","short":"ใช้บรรเทาคลื่นไส้อาเจียน เมารถเมาเรือ และท้องอืด","use":"บรรเทาอาการคลื่นไส้อาเจียน เช่น เมารถ เมาเรือ และช่วยขับลม บรรเทาอาการท้องอืดท้องเฟ้อ","warn":"อาจทำให้แสบร้อนกลางอก ระวังในผู้ที่ใช้ยาต้านการแข็งตัวของเลือด และผู้ที่มีนิ่วในถุงน้ำดี","fact":"ความเผ็ดร้อนของขิงมาจากสารกลุ่มจินเจอรอล (gingerols) ซึ่งเปลี่ยนเป็นโชกาออลเมื่อขิงถูกทำให้แห้ง"},"aloe":{"name":"ว่านหางจระเข้","sci":"Aloe vera (L.) Burm.f.","part":"ส่วนที่ใช้: วุ้นในใบ","col":"#6fb08c","short":"วุ้นใช้ทาแผลไฟไหม้ น้ำร้อนลวกเล็กน้อย","use":"ใช้ทาภายนอก บรรเทาแผลไฟไหม้ น้ำร้อนลวกที่ไม่รุนแรง และผิวไหม้แดด","warn":"ล้างยางสีเหลืองบริเวณเปลือกออกให้หมดก่อนใช้ เพราะระคายเคืองผิว ควรทดสอบการแพ้ที่ท้องแขนก่อน และไม่ใช้กับแผลลึกหรือแผลติดเชื้อ","fact":"ควรเลือกใบล่างสุดของต้น เพราะเป็นใบแก่ที่มีวุ้นมาก"},"buabok":{"name":"บัวบก","sci":"Centella asiatica (L.) Urb.","part":"ส่วนที่ใช้: ใบ และทั้งต้น","col":"#5cc04a","short":"ใช้ช่วยสมานแผล ตำรายาไทยใช้แก้ช้ำใน","use":"ช่วยสมานแผลเมื่อใช้ภายนอกในรูปครีมหรือเจลสารสกัด ตำรายาไทยใช้แก้อาการช้ำใน","warn":"บางคนแพ้ เกิดผื่นคันเมื่อทา ไม่ควรดื่มน้ำบัวบกปริมาณมากติดต่อกันเป็นเวลานาน ผู้ที่มีโรคตับควรปรึกษาแพทย์ก่อนใช้","fact":"สารสำคัญที่ช่วยเรื่องแผลคือกลุ่มไตรเทอร์พีน เช่น เอเชียติโคไซด์ (asiaticoside)"},"takrai":{"name":"ตะไคร้","sci":"Cymbopogon citratus (DC.) Stapf","part":"ส่วนที่ใช้: ลำต้นและเหง้า","col":"#a8d050","short":"ใช้ขับลม บรรเทาท้องอืดท้องเฟ้อ","use":"ขับลม บรรเทาอาการท้องอืด ท้องเฟ้อ แน่นจุกเสียด ตำรายาไทยใช้ขับปัสสาวะ และเป็นส่วนผสมในลูกประคบ","warn":"ใช้ในปริมาณพอเหมาะ หญิงตั้งครรภ์ควรหลีกเลี่ยงการดื่มน้ำตะไคร้เข้มข้นในปริมาณมาก","fact":"ตะไคร้หอม (Cymbopogon nardus) เป็นคนละชนิดกับตะไคร้แกง น้ำมันของตะไคร้หอมนิยมใช้ไล่ยุง"},"senna":{"name":"มะขามแขก","sci":"Senna alexandrina Mill.","part":"ส่วนที่ใช้: ใบ และฝัก","col":"#e8c51c","short":"เป็นยาระบาย ใช้แก้ท้องผูก","use":"เป็นยาระบาย บรรเทาอาการท้องผูก","warn":"ห้ามใช้ในหญิงตั้งครรภ์ ผู้ที่มีภาวะลำไส้อุดตัน หรือปวดท้องโดยไม่ทราบสาเหตุ อาจทำให้ปวดมวนท้อง ไม่ควรใช้ติดต่อกันนานเพราะลำไส้อาจชินยา","fact":"ฤทธิ์ระบายมาจากสารกลุ่มแอนทราควิโนน คือ เซนโนไซด์ (sennosides)"},"plai":{"name":"ไพล","sci":"Zingiber montanum (J.Koenig) Link ex A.Dietr.","part":"ส่วนที่ใช้: เหง้า","col":"#d9a92a","short":"ใช้ภายนอก บรรเทาปวดเมื่อย เคล็ดขัดยอก","use":"ใช้ภายนอกในรูปครีม น้ำมันไพล หรือลูกประคบ บรรเทาอาการปวดเมื่อยกล้ามเนื้อ เคล็ดขัดยอก และฟกช้ำ","warn":"ห้ามทาบริเวณแผลเปิด เยื่อบุ หรือรอบดวงตา หากมีผื่นหรือระคายเคืองให้หยุดใช้","fact":"ไพลเป็นสมุนไพรหลักในลูกประคบสมุนไพรของการนวดไทย"}};const VERSION_TEXT='เวอร์ชัน 0.1 · อัปเดต 14 ธ.ค. 2569 08:38 น.';</script>
+<script>const HERBS={"fa":{"name":"ฟ้าทะลายโจร","sci":"Andrographis paniculata (Burm.f.) Nees","part":"ส่วนที่ใช้: ใบ และส่วนเหนือดิน","col":"#3f9a3a","short":"ใช้บรรเทาเจ็บคอและอาการหวัด","use":"บรรเทาอาการเจ็บคอ และอาการของโรคหวัด เช่น ไข้ ปวดเมื่อย รวมถึงบรรเทาอาการท้องเสียแบบไม่ติดเชื้อ","warn":"ห้ามใช้ในหญิงตั้งครรภ์และหญิงให้นมบุตร อาจเกิดผื่นแพ้หรือลมพิษ ระวังในผู้ที่ใช้ยาลดความดันหรือยาต้านการแข็งตัวของเลือด หากใช้ 3 วันแล้วอาการไม่ดีขึ้นควรพบแพทย์","fact":"รสขมจัดมาก ตำราแพทย์แผนไทยจัดเป็นยารสขมเย็น สารสำคัญคือกลุ่มแลคโตน เช่น แอนโดรกราโฟไลด์"},"kamin":{"name":"ขมิ้นชัน","sci":"Curcuma longa L.","part":"ส่วนที่ใช้: เหง้า","col":"#ef8a12","short":"ใช้บรรเทาท้องอืด ท้องเฟ้อ อาหารไม่ย่อย","use":"บรรเทาอาการท้องอืด ท้องเฟ้อ แน่นจุกเสียด และอาการอาหารไม่ย่อย","warn":"ห้ามใช้ในผู้ที่มีท่อน้ำดีอุดตัน ระวังในผู้ที่มีนิ่วในถุงน้ำดี และผู้ที่ใช้ยาต้านการแข็งตัวของเลือดหรือยาต้านเกล็ดเลือด","fact":"สีเหลืองส้มของขมิ้นชันมาจากสารเคอร์คูมิน (curcumin)"},"khing":{"name":"ขิง","sci":"Zingiber officinale Roscoe","part":"ส่วนที่ใช้: เหง้า","col":"#c99a52","short":"ใช้บรรเทาคลื่นไส้อาเจียน เมารถเมาเรือ และท้องอืด","use":"บรรเทาอาการคลื่นไส้อาเจียน เช่น เมารถ เมาเรือ และช่วยขับลม บรรเทาอาการท้องอืดท้องเฟ้อ","warn":"อาจทำให้แสบร้อนกลางอก ระวังในผู้ที่ใช้ยาต้านการแข็งตัวของเลือด และผู้ที่มีนิ่วในถุงน้ำดี","fact":"ความเผ็ดร้อนของขิงมาจากสารกลุ่มจินเจอรอล (gingerols) ซึ่งเปลี่ยนเป็นโชกาออลเมื่อขิงถูกทำให้แห้ง"},"aloe":{"name":"ว่านหางจระเข้","sci":"Aloe vera (L.) Burm.f.","part":"ส่วนที่ใช้: วุ้นในใบ","col":"#6fb08c","short":"วุ้นใช้ทาแผลไฟไหม้ น้ำร้อนลวกเล็กน้อย","use":"ใช้ทาภายนอก บรรเทาแผลไฟไหม้ น้ำร้อนลวกที่ไม่รุนแรง และผิวไหม้แดด","warn":"ล้างยางสีเหลืองบริเวณเปลือกออกให้หมดก่อนใช้ เพราะระคายเคืองผิว ควรทดสอบการแพ้ที่ท้องแขนก่อน และไม่ใช้กับแผลลึกหรือแผลติดเชื้อ","fact":"ควรเลือกใบล่างสุดของต้น เพราะเป็นใบแก่ที่มีวุ้นมาก"},"buabok":{"name":"บัวบก","sci":"Centella asiatica (L.) Urb.","part":"ส่วนที่ใช้: ใบ และทั้งต้น","col":"#5cc04a","short":"ใช้ช่วยสมานแผล ตำรายาไทยใช้แก้ช้ำใน","use":"ช่วยสมานแผลเมื่อใช้ภายนอกในรูปครีมหรือเจลสารสกัด ตำรายาไทยใช้แก้อาการช้ำใน","warn":"บางคนแพ้ เกิดผื่นคันเมื่อทา ไม่ควรดื่มน้ำบัวบกปริมาณมากติดต่อกันเป็นเวลานาน ผู้ที่มีโรคตับควรปรึกษาแพทย์ก่อนใช้","fact":"สารสำคัญที่ช่วยเรื่องแผลคือกลุ่มไตรเทอร์พีน เช่น เอเชียติโคไซด์ (asiaticoside)"},"takrai":{"name":"ตะไคร้","sci":"Cymbopogon citratus (DC.) Stapf","part":"ส่วนที่ใช้: ลำต้นและเหง้า","col":"#a8d050","short":"ใช้ขับลม บรรเทาท้องอืดท้องเฟ้อ","use":"ขับลม บรรเทาอาการท้องอืด ท้องเฟ้อ แน่นจุกเสียด ตำรายาไทยใช้ขับปัสสาวะ และเป็นส่วนผสมในลูกประคบ","warn":"ใช้ในปริมาณพอเหมาะ หญิงตั้งครรภ์ควรหลีกเลี่ยงการดื่มน้ำตะไคร้เข้มข้นในปริมาณมาก","fact":"ตะไคร้หอม (Cymbopogon nardus) เป็นคนละชนิดกับตะไคร้แกง น้ำมันของตะไคร้หอมนิยมใช้ไล่ยุง"},"senna":{"name":"มะขามแขก","sci":"Senna alexandrina Mill.","part":"ส่วนที่ใช้: ใบ และฝัก","col":"#e8c51c","short":"เป็นยาระบาย ใช้แก้ท้องผูก","use":"เป็นยาระบาย บรรเทาอาการท้องผูก","warn":"ห้ามใช้ในหญิงตั้งครรภ์ ผู้ที่มีภาวะลำไส้อุดตัน หรือปวดท้องโดยไม่ทราบสาเหตุ อาจทำให้ปวดมวนท้อง ไม่ควรใช้ติดต่อกันนานเพราะลำไส้อาจชินยา","fact":"ฤทธิ์ระบายมาจากสารกลุ่มแอนทราควิโนน คือ เซนโนไซด์ (sennosides)"},"plai":{"name":"ไพล","sci":"Zingiber montanum (J.Koenig) Link ex A.Dietr.","part":"ส่วนที่ใช้: เหง้า","col":"#d9a92a","short":"ใช้ภายนอก บรรเทาปวดเมื่อย เคล็ดขัดยอก","use":"ใช้ภายนอกในรูปครีม น้ำมันไพล หรือลูกประคบ บรรเทาอาการปวดเมื่อยกล้ามเนื้อ เคล็ดขัดยอก และฟกช้ำ","warn":"ห้ามทาบริเวณแผลเปิด เยื่อบุ หรือรอบดวงตา หากมีผื่นหรือระคายเคืองให้หยุดใช้","fact":"ไพลเป็นสมุนไพรหลักในลูกประคบสมุนไพรของการนวดไทย"}};const VERSION_TEXT='เวอร์ชัน 0.2 · อัปเดต 14 ธ.ค. 2569 09:36 น.';</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -484,7 +498,8 @@ const PLOTS=[
  {id:'D',x:-6.6,z:9.8,w:4.4,d:1.8,ry:Q,ch:2},
  {id:'E',x:1.6,z:-5.4,w:3.4,d:1.7,ry:Q,ch:2},
  {id:'F',x:4.9,z:-9.6,w:3.2,d:1.7,ry:Q,ch:3},
- {id:'G',x:1.2,z:-9.2,w:3.0,d:1.7,ry:Q,ch:3}];
+ {id:'G',x:1.2,z:-9.2,w:3.0,d:1.7,ry:Q,ch:3},
+ {id:'H',x:-3.4,z:4.8,w:3.2,d:1.7,ry:Q,ch:3}];
 const solidRects=[];
 PLOTS.forEach(p=>{occupied.push([p.x,p.z,Math.max(p.w,p.d)*.6+.4]);solidRects.push({x:p.x,z:p.z,ry:p.ry,hw:p.w/2+.15,hd:p.d/2+.15})});
 /* ---------------- ลานตากสมุนไพร + ครกตำยา ---------------- */
@@ -673,8 +688,30 @@ const PATIENTS={
     intro:[['พี่ดาว','อัญชันจ๋า พี่ท้องได้หกเดือนแล้ว ช่วงนี้เจ็บคอ ได้ยินว่าฟ้าทะลายโจรดี พี่กินได้ไหมจ๊ะ'],['อัญชัน','เรื่องนี้ต้องคิดให้ดีเลยค่ะ…']],
     symptom:'หญิงตั้งครรภ์ 6 เดือน เจ็บคอ อยากกินฟ้าทะลายโจร',
     thanks:'ขอบใจมากนะ พี่จะไปปรึกษาหมอที่ฝากครรภ์ไว้ ปลอดภัยทั้งแม่ทั้งลูกเลย',
-    stop:'หยุดก่อน! ฟ้าทะลายโจรห้ามใช้ในหญิงตั้งครรภ์และให้นมบุตร',
-    doctorText:'แนะนำให้จิบน้ำอุ่น พักผ่อนมาก ๆ และไปปรึกษาแพทย์หรือ รพ.สต. ที่ฝากครรภ์ ก่อนใช้ยาหรือสมุนไพรใด ๆ'}};
+    stop:'หยุดก่อน! ฟ้าทะลายโจรห้ามใช้ในหญิงตั้งครรภ์และให้นมบุตร',stopHerbs:['fa'],
+    doctorText:'แนะนำให้จิบน้ำอุ่น พักผ่อนมาก ๆ และไปปรึกษาแพทย์หรือ รพ.สต. ที่ฝากครรภ์ ก่อนใช้ยาหรือสมุนไพรใด ๆ',
+    say:'พี่ดาวคะ ฟ้าทะลายโจรห้ามใช้ในคนท้องค่ะ '},
+  rice3:{npc:'ricefarmer',ch:3,title:'ป้านาปวดหลัง',recipe:'prakob',reward:5,
+    intro:[['ป้านา','โอย… ก้มดำนาทั้งวัน ปวดเมื่อยหลังกับบ่าไปหมดเลยจ้ะ'],['อัญชัน','แบบนี้ต้องลูกประคบอุ่น ๆ ค่ะป้า ต้องผสมสมุนไพรหลายชนิดด้วย']],
+    symptom:'ปวดเมื่อยกล้ามเนื้อหลังและบ่าจากการก้มทำงานนาน ไม่มีแผล ไม่บวมแดงร้อน',
+    hint:'ตาหมอยาบอกว่า ลูกประคบตำรับพื้นฐานมีเหง้าสีเหลือง 2 ชนิด กับต้นหอมที่ช่วยขับลมอีก 1 ชนิด',
+    thanks:'อุ่นสบายหลังเลยจ้ะ หอมกลิ่นไพลกับตะไคร้ชื่นใจจริง ๆ'},
+  fisher3:{npc:'fisher',ch:3,title:'ลุงเบ็ดเมาเรือ',need:['khing'],reward:3,
+    intro:[['ลุงเบ็ด','พรุ่งนี้ลุงจะพายเรือไปตลาดน้ำ แต่ลุงเมาเรือ คลื่นไส้ทุกทีเลย'],['อัญชัน','หนูมีสมุนไพรที่ช่วยได้ค่ะ']],
+    symptom:'เมาเรือ คลื่นไส้ จะเดินทางพรุ่งนี้ ไม่มีโรคประจำตัว ไม่ได้ใช้ยาละลายลิ่มเลือด',
+    thanks:'ลุงจะจิบก่อนลงเรือนะ ขอบใจมากหลาน'},
+  kid3:{npc:'kid',ch:3,title:'น้องต้นกล้าเข่าถลอก',need:['buabok'],reward:3,
+    intro:[['น้องต้นกล้า','ฮือ… วิ่งไล่ผีเสื้อแล้วหกล้ม เข่าถลอกเลย'],['อัญชัน','มาล้างแผลด้วยน้ำสะอาดก่อนนะ แผลเล็กนิดเดียว เดี๋ยวพี่ทำยาทาให้']],
+    symptom:'เข่าถลอก แผลเล็กตื้น ล้างสะอาดแล้ว เลือดหยุดแล้ว ไม่มีอาการแพ้',
+    thanks:'ไม่แสบแล้ว! ขอบคุณครับพี่อัญชัน'},
+  farmer3:{npc:'farmer',ch:3,title:'ลุงสวนข้อเท้าพลิก',need:[],doctor:true,reward:4,
+    alt:{label:'ประคบเย็นก่อน',sub:'ยังไม่ประคบร้อน'},stopHerbs:['plai','prakob'],
+    stop:'หยุดก่อน! ข้อเท้าพลิกที่เพิ่งเกิด บวม แดง ร้อน ห้ามประคบร้อนใน 24 ชั่วโมงแรก จะทำให้บวมมากขึ้น',
+    intro:[['ลุงสวน','เมื่อเช้าลุงเหยียบคันนาพลาด ข้อเท้าพลิก ตอนนี้บวมแดงร้อนเลย ขอลูกประคบร้อน ๆ หน่อยสิหลาน'],['อัญชัน','เพิ่งเป็นเมื่อเช้าเองหรือคะ…']],
+    symptom:'ข้อเท้าพลิกเมื่อเช้า (ไม่ถึง 24 ชั่วโมง) บวม แดง ร้อน อยากได้ลูกประคบร้อน',
+    say:'ลุงคะ ข้อเท้าเพิ่งพลิกยังไม่ควรประคบร้อนค่ะ ',
+    doctorText:'ช่วง 24 ชั่วโมงแรกให้พักข้อเท้า ประคบเย็นครั้งละ 15–20 นาที และยกเท้าสูง ถ้าบวมมาก ปวดมาก หรือลงน้ำหนักไม่ได้ ให้ไปพบแพทย์ค่ะ พ้นช่วงนี้ไปแล้วค่อยใช้ลูกประคบอุ่น ๆ',
+    thanks:'โอ้ ลุงเกือบทำให้บวมกว่าเดิมแล้ว ขอบใจนะหลาน'}};
 
 // ขั้นตอนปรุงยา (แตะครกทีละขั้น)
 const PREP={
@@ -683,7 +720,8 @@ const PREP={
   anchan:['เด็ดดอกอัญชันสด ๆ','แช่น้ำอุ่นให้สีออก','กรองเอาน้ำสีน้ำเงิน','บีบมะนาวนิดเดียว… สีเปลี่ยนเป็นม่วง!'],
   fa:['เด็ดใบฟ้าทะลายโจรที่โตเต็มที่','ล้างให้สะอาด ผึ่งลมให้แห้ง','บดเป็นผงละเอียด','บรรจุแคปซูลตามขนาดที่กำหนด'],
   aloe:['ตัดใบว่านหางจระเข้ ล้างให้สะอาด','ปอกเปลือกเขียวออก','ล้างยางสีเหลืองออกให้หมด','ตักวุ้นใส ทาบาง ๆ บนแผล'],
-  plai:['ล้างเหง้าไพล หั่นบาง ๆ','ตำพอหยาบ','ผสมขมิ้นชันกับตะไคร้','ห่อผ้าเป็นลูกประคบ นึ่งให้อุ่น'],
+  prakob:['ล้างไพล ขมิ้นชัน ตะไคร้ หั่นบาง ๆ','ตำพอหยาบให้กลิ่นหอมออก','คลุกเกลือกับการบูรเล็กน้อย','ห่อผ้าดิบ มัดเป็นลูกกลม','นึ่งให้อุ่น แตะท้องแขนทดสอบความร้อนก่อนประคบ'],
+  plai:['ล้างเหง้าไพล หั่นบาง ๆ','ตำให้ละเอียด','คั้นผสมน้ำมัน','เป็นน้ำมันไพลไว้ทาภายนอก'],
   khing:['ล้างเหง้าขิง ฝานบาง ๆ','ต้มกับน้ำสะอาด','กรองเป็นน้ำขิงอุ่น ๆ','จิบก่อนเดินทาง 30 นาที'],
   buabok:['เด็ดใบบัวบก ล้างให้สะอาด','ตำให้ละเอียด','คั้นเอาน้ำ','ผสมเป็นเจลทาบาง ๆ']};
 
@@ -703,7 +741,29 @@ const CHAPTERS={
       ['ช่วยยายแก้วที่โดนน้ำร้อนลวก',S=>!!S.healed.grandma2],
       ['ให้คำแนะนำพี่ดาวที่ตั้งครรภ์',S=>!!S.healed.dao2],
       ['ใช้แสงชีวิต ✦12 ฟื้นกังหันน้ำ',S=>!!S.restored.wheel]]},
-  3:{name:'บึงบัวคืนชีวา',soon:true,tasks:[['บทนี้กำลังสร้าง จะมาในเฟสถัดไป',()=>false]]}};
+  3:{name:'บึงบัวคืนชีวา',tasks:[
+      ['ปลูกไพล ขิง และบัวบก ให้ครบทั้ง 3 ชนิด',S=>['plai','khing','buabok'].every(k=>Object.values(S.plots).some(p=>p&&p.herb===k))],
+      ['ปรุงลูกประคบช่วยป้านาที่ปวดหลัง',S=>!!S.healed.rice3],
+      ['ช่วยลุงเบ็ดที่เมาเรือ',S=>!!S.healed.fisher3],
+      ['ทำแผลให้น้องต้นกล้าที่เข่าถลอก',S=>!!S.healed.kid3],
+      ['ให้คำแนะนำลุงสวนที่ข้อเท้าพลิก',S=>!!S.healed.farmer3],
+      ['ใช้แสงชีวิต ✦15 ฟื้นบึงบัว',S=>!!S.restored.pond]]},
+  4:{name:'ใจกลางหมอกเทา',soon:true,tasks:[['บทนี้กำลังสร้าง จะมาในเฟสถัดไป',()=>false]]}};
+
+// ตำรับยาผสม
+const RECIPES={
+  prakob:{name:'ลูกประคบสมุนไพร',col:'#c9a040',herbs:['plai','kamin','takrai'],
+    use:'นึ่งให้อุ่นแล้วประคบ บรรเทาอาการปวดเมื่อยกล้ามเนื้อ เคล็ดขัดยอก ตำรับพื้นฐานมีไพล ขมิ้นชัน ตะไคร้ เพิ่มเกลือและการบูรเล็กน้อย',
+    warn:'ห้ามประคบบริเวณแผลเปิด และห้ามประคบร้อนบริเวณที่บวมแดงร้อนใน 24 ชั่วโมงแรก ระวังลูกประคบร้อนเกินไป โดยเฉพาะผู้สูงอายุ เด็ก และผู้ป่วยเบาหวาน',
+    fact:'ลูกประคบที่ใช้แล้วผึ่งให้แห้ง เก็บในตู้เย็น นำมานึ่งใช้ซ้ำได้อีก 3–4 ครั้ง'}};
+
+// ภารกิจวันนี้ (สุ่มใหม่ทุกวัน)
+const DAILY={per:3,reward:2,bonus:5,pool:[
+  {t:'water',n:4,text:'รดน้ำ 4 ครั้ง'},
+  {t:'harvest',n:3,text:'เก็บเกี่ยว 3 ครั้ง'},
+  {t:'herb',n:2,text:'เก็บเกี่ยว{h} 2 ครั้ง'},
+  {t:'kinds',n:3,text:'เก็บเกี่ยวสมุนไพรต่างชนิดกัน 3 ชนิด'},
+  {t:'water',n:6,text:'รดน้ำ 6 ครั้ง'}]};
 
 // บทพูดในฉากสำคัญ: [ผู้พูด, ข้อความ] ผู้พูด '' = ผู้บรรยาย
 const STORY={
@@ -731,11 +791,26 @@ const STORY={
     ['ตาหมอยา','ได้ยินไหมหลาน เสียงกังหันน้ำ! น้ำจะไหลไปตามรางไม้ไผ่ รดทุกแปลงให้เอง'],
     ['อัญชัน','ว้าว… มีรุ้งกินน้ำตรงน้ำตกด้วยค่ะตา!'],
     ['ตาหมอยา','แต่บึงบัวยังหลับใหล… และต้นตอของหมอกเทาอยู่ในป่าไผ่หลังเขา'],
-    ['','จบเฟส 1 แล้ว ขอบคุณที่ช่วยปลุกสวน! บทที่ 3 “บึงบัวคืนชีวา” จะมาในเฟสถัดไป ระหว่างนี้ปลูกและเก็บสมุนไพรต่อได้เรื่อย ๆ']]};
+    ['อัญชัน','งั้นหนูจะไปปลุกบึงบัวต่อเลยค่ะ!']],
+  ch3start:[
+    ['ตาหมอยา','บึงบัวคือหัวใจของสวน สมัยก่อนทุกคืนเพ็ญเดือนสิบสอง ชาวเกาะจะลอยกระทงกันที่นั่น'],
+    ['ตาหมอยา','แปลงข้างเรือนกับแปลงใหม่ริมทางตื่นแล้ว ลองปลูกไพล ขิง และบัวบกดูนะหลาน'],
+    ['ตาหมอยา','แล้วตาจะสอนทำ “ลูกประคบ” ตำรับยาที่ต้องผสมสมุนไพรหลายชนิดเข้าด้วยกัน'],
+    ['','ระบบใหม่: เลือกสมุนไพรได้หลายชนิดพร้อมกันเพื่อปรุงเป็นตำรับ และมี “ภารกิจวันนี้” ให้ทำทุกวัน']],
+  pondRestored:[
+    ['อัญชัน','ดอกบัวบานทั้งบึงเลย! หิ่งห้อยก็กลับมาแล้วค่ะตา'],
+    ['ตาหมอยา','คืนนี้เพ็ญเดือนสิบสองพอดี… เรามาลอยกระทงขอบคุณสายน้ำกันเถอะ']],
+  festival:[
+    ['ยายแก้ว','กระทงใบตองของยายสวยไหมจ๊ะ ใช้วัสดุธรรมชาติ ย่อยสลายได้ ไม่ทำร้ายสายน้ำ'],
+    ['ลุงเบ็ด','ปีนี้ปลากลับมาเต็มบึงเลย ขอบใจนะอัญชัน'],
+    ['ตาหมอยา','หลานปลุกสวนได้เกือบทั้งเกาะแล้ว… แต่หมอกเทาที่ป่าไผ่หลังเขายังหนาอยู่'],
+    ['อัญชัน','หนูจะขึ้นไปดูต้นตอของหมอกให้ได้ค่ะ!'],
+    ['','จบเฟส 2 แล้ว ขอบคุณที่ช่วยปลุกบึงบัว! บทที่ 4 “ใจกลางหมอกเทา” จะมาในเฟสถัดไป ระหว่างนี้ทำภารกิจวันนี้และปลูกสมุนไพรต่อได้เรื่อย ๆ']]};
 
 // คำพูดทั่วไปเมื่อแตะชาวบ้าน
 const CHAT={
   grandpa_sleep:[['ตาหมอยา','ครอก… ฟี้… (ตาหลับลึกมาก ต้องฟื้นเรือนไทยให้ตาตื่น)']],
+  grandpa3:[['ตาหมอยา','ลูกประคบตำรับพื้นฐานของตา มีไพล ขมิ้นชัน และตะไคร้ ตำพอหยาบ ห่อผ้า นึ่งให้อุ่นแล้วค่อยประคบนะหลาน']],
   grandpa:[['ตาหมอยา','สมุนไพรไทยใช้ให้ถูกส่วน ถูกขนาด ถูกวิธี ถ้าใช้แล้วอาการไม่ดีขึ้นต้องไปหาหมอนะหลาน'],['ตาหมอยา','ฟ้าทะลายโจรขมจัด ตำราไทยเรียกยารสขมเย็น ส่วนขิงกับตะไคร้เป็นยารสร้อน ช่วยขับลม']],
   farmer:[['ลุงสวน','รดน้ำตอนเช้าหรือเย็นดีที่สุด แดดอ่อน น้ำไม่ระเหยเร็ว']],
   grandma:[['ยายแก้ว','สมุนไพรต้องตากให้แห้งสนิท ไม่อย่างนั้นจะขึ้นรา เก็บในภาชนะปิดสนิทนะจ๊ะ']],
@@ -832,9 +907,9 @@ function fogTargets(){PLOTS.forEach(p=>{const st=plotState(p.id),s=S.plots[p.id]
  fogs.forest.target=fogs.forest2.target=1;fogs.edge.target=1-bloom()*.75}
 
 /* ---------------- ความสดใสของเกาะ ---------------- */
-function bloom(){let sc=0,mx=0;PLOTS.filter(p=>p.ch<=2).forEach(p=>{mx+=1;const s=S.plots[p.id];if(s)sc+=s.ever?1:.35});
- const pts=Object.keys(PATIENTS).filter(k=>PATIENTS[k].ch<=2);mx+=pts.length*.5;sc+=pts.filter(k=>S.healed[k]).length*.5;
- mx+=5;sc+=(S.restored.house?2:0)+(S.restored.wheel?3:0);return Math.min(1,sc/mx)}
+function bloom(){let sc=0,mx=0;const cm=Math.max(2,playCh());PLOTS.filter(p=>p.ch<=cm).forEach(p=>{mx+=1;const s=S.plots[p.id];if(s)sc+=s.ever?1:.35});
+ const pts=Object.keys(PATIENTS).filter(k=>PATIENTS[k].ch<=cm);mx+=pts.length*.5;sc+=pts.filter(k=>S.healed[k]).length*.5;
+ mx+=5+(cm>=3?3:0);sc+=(S.restored.house?2:0)+(S.restored.wheel?3:0)+(S.restored.pond?3:0);return Math.min(1,sc/mx)}
 let bloomShown=-1;
 function applyBloom(){const b=bloom();if(Math.abs(b-bloomShown)<.001)return;bloomShown=b;
  $('#world').style.filter=`saturate(${(.34+.66*b).toFixed(3)}) brightness(${(.94+.06*b).toFixed(3)})`;
@@ -854,6 +929,11 @@ let wheelSpd=0;
 const rainbow=new THREE.Group();{['#ff5a5a','#ffa84a','#ffe45a','#6ad46a','#5aa8ff','#8a6aff'].forEach((c,i)=>{const t=new THREE.Mesh(new THREE.TorusGeometry(6.4-i*.28,.15,6,56,Math.PI),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0,depthWrite:false,fog:false}));rainbow.add(t)});
  rainbow.position.set(-6.2,WL-.6,-6.4);rainbow.rotation.y=Math.PI/2-AZ0;scene.add(rainbow)}
 let rainbowA=0;
+// บึงบัว: ดอกบัวค่อย ๆ บาน + หิ่งห้อย
+let lotusK=0;const POND_C=new THREE.Vector3(POND.x,WL,POND.z);
+const flies=[];for(let i=0;i<34;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex,color:i%3?'#d8ff7a':'#fff6a0',transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.setScalar(.32);s.visible=false;scene.add(s);
+ const a=R(0,6.28),r=R(.5,POND.r+2.2);flies.push({s,x:POND.x+Math.cos(a)*r,z:POND.z+Math.sin(a)*r,y:R(.4,2.2),ph:R(0,6),sp:R(.4,1)})}
+let fliesA=0;
 
 /* ---------------- ตัวละคร ---------------- */
 const people=[];
@@ -1009,7 +1089,7 @@ function herbCard(k,extra){const h=HERBS[k];return `<h2>${h.name}</h2><p class="
 /* ---------------- การกระทำในเกม ---------------- */
 function act(type,d,cb){anchan.act={type,t:0,d};anchan.actCb=cb}
 function onPlot(id){const o=plotObjs[id],p=o.p,st=plotState(id),s=S.plots[id];
- if(st==='locked'){toast(`หมอกเทายังหนาเกินไป แปลงนี้จะตื่นใน${p.ch>2?'เฟสถัดไป':'บทที่ '+p.ch}`);return}
+ if(st==='locked'){toast(`หมอกเทายังหนาเกินไป แปลงนี้จะตื่นในบทที่ ${p.ch}`);return}
  const go=cb=>walkThen(plotCands(p),[p.x,p.z],cb);
  if(st==='empty'){if(p.fixed){go(()=>plant(id,p.fixed));return}
    const opts=seedList().map(k=>`<button class="opt" data-k="${k}"><span class="dot" style="background:${herbCol(k)}"></span><b>${herbName(k)}</b><small>${HERBS[k].short}</small></button>`).join('');
@@ -1020,9 +1100,9 @@ function onPlot(id){const o=plotObjs[id],p=o.p,st=plotState(id),s=S.plots[id];
  if(st==='ripe')go(()=>harvest(id))}
 function plant(id,k){act('kneel',.9,()=>{S.plots[id]={herb:k,stage:0,growEnd:0};save();const p=plotObjs[id].p;SFX.pop();burst(p.x,H(p.x,p.z)+.5,p.z,18,['#9be07a','#d8ffb0'],1.6,2);updTasks();ga('sg_plant',{herb:k});
   if(!S.flags.tipWater){S.flags.tipWater=1;save();setTimeout(()=>say('ต้องรดน้ำก่อนนะ แตะที่หยดน้ำได้เลย'),600)}})}
-function water(id){act('water',1.5,()=>{const s=S.plots[id];if(!s)return;s.growEnd=now()+(s.stage===0?GROW.t1:GROW.t2)*1000;save();updTasks()});SFX.water();anchan.waterPlot=id}
+function water(id){act('water',1.5,()=>{const s=S.plots[id];if(!s)return;s.growEnd=now()+(s.stage===0?GROW.t1:GROW.t2)*1000;save();updTasks();dailyHit('water')});SFX.water();anchan.waterPlot=id}
 function harvest(id){act('kneel',.8,()=>{const s=S.plots[id],p=plotObjs[id].p;if(!s)return;const k=s.herb,first=!S.harv[k];S.harv[k]=(S.harv[k]||0)+1;s.stage=1;s.growEnd=0;s.ever=1;save();
-  const from=new THREE.Vector3(p.x,H(p.x,p.z)+1,p.z);SFX.harvest();burst(p.x,H(p.x,p.z)+.8,p.z,30,['#ffe08a','#ffffff',herbCol(k)],2.2,3.5);addHerb(k,GROW.yield,from);setTimeout(()=>addLight(first?3:1,from),350);anchan.hop=.5;ga('sg_harvest',{herb:k});
+  const from=new THREE.Vector3(p.x,H(p.x,p.z)+1,p.z);SFX.harvest();burst(p.x,H(p.x,p.z)+.8,p.z,30,['#ffe08a','#ffffff',herbCol(k)],2.2,3.5);addHerb(k,GROW.yield,from);setTimeout(()=>addLight(first?3:1,from),350);anchan.hop=.5;ga('sg_harvest',{herb:k});setTimeout(()=>dailyHit('harvest',k),700);
   if(k==='anchan'&&!S.flags.firstHarvest){S.flags.firstHarvest=1;save();setTimeout(()=>talk(STORY.firstHarvest,checkProgress),1300)}else setTimeout(checkProgress,1300);
   if(first&&k!=='anchan')setTimeout(()=>{if(!busy())openModal(herbCard(k,'<p><b>เก็บเกี่ยวครั้งแรก!</b> บันทึกลงสมุดยาแล้ว</p>')+'<div class="row"><button class="pri" id="mx">เยี่ยมเลย</button></div>');const b=$('#mx');if(b)b.onclick=closeModal},1500)})}
 
@@ -1031,35 +1111,50 @@ function activePatient(npcId){for(const [k,p] of Object.entries(PATIENTS)){if(p.
 function onNPC(n){if(n===anchan){say(['วันนี้จะปลุกแปลงไหนดีนะ','หมอกเทาไปไกล ๆ เลย!','สู้ ๆ อัญชัน!'][Math.floor(R(0,3))]);anchan.hop=.5;return}
  n.hop=.5;const pk=activePatient(n.id);
  if(n===grandpa&&!S.restored.house){walkThen(ring(n.x,n.z,1,10),[n.x,n.z],()=>talk(CHAT.grandpa_sleep));return}
- if(!pk){const lines=CHAT[n.id]||[];walkThen(ring(n.x,n.z,1,10),[n.x,n.z],()=>{n.face=Math.atan2(anchan.x-n.x,anchan.z-n.z);if(lines.length)talk([lines[Math.floor(R(0,lines.length))]])});return}
+ if(!pk){const lines=n===grandpa&&playCh()===3&&!S.healed.rice3?CHAT.grandpa3:CHAT[n.id]||[];walkThen(ring(n.x,n.z,1,10),[n.x,n.z],()=>{n.face=Math.atan2(anchan.x-n.x,anchan.z-n.z);if(lines.length)talk([lines[Math.floor(R(0,lines.length))]])});return}
  walkThen(ring(n.x,n.z,1,10),[n.x,n.z],()=>{n.face=Math.atan2(anchan.x-n.x,anchan.z-n.z);const P=PATIENTS[pk];if(!S.flags['seen_'+pk]){S.flags['seen_'+pk]=1;save();talk(P.intro,()=>remedyPick(pk))}else remedyPick(pk)})}
-function remedyPick(pk,note){const P=PATIENTS[pk],qty=P.qty||1;const list=HERB_ORDER.filter(k=>k==='anchan'||seedList().includes(k));
- const opts=list.map(k=>{const c=S.inv[k]||0;return `<button class="opt${c<qty?' no':''}" data-k="${k}"><span class="dot" style="background:${herbCol(k)}"></span><b>${herbName(k)}</b><small>มี ${c}${qty>1?` (ใช้ ${qty})`:''}</small></button>`}).join('');
- openModal(`<h2>${P.title}</h2><div class="sym"><span class="pt">${P.food?'คำขอ':'อาการ'}</span><br>${P.symptom}</div>${note||''}<p><b>เลือกสมุนไพรที่เหมาะสม</b></p><div class="opts">${opts}<button class="opt doc" data-k="doctor"><span class="dot">✚</span><b>ไม่ใช้สมุนไพร</b><small>แนะนำให้พบแพทย์</small></button></div><div class="row"><button id="mx">ไว้ทีหลัง</button></div>`);
- $('#mx').onclick=closeModal;$('#mcard').querySelectorAll('.opt').forEach(b=>b.onclick=()=>chooseRemedy(pk,b.dataset.k))}
-function chooseRemedy(pk,k){const P=PATIENTS[pk],qty=P.qty||1;
- if(k==='doctor'){if(P.doctor){closeModal();SFX.ok();talk([['อัญชัน','พี่ดาวคะ ฟ้าทะลายโจรห้ามใช้ในคนท้องค่ะ '+P.doctorText],[NPC[P.npc].name,P.thanks]],()=>heal(pk,null));return}
-   SFX.wrong();remedyPick(pk,`<p class="warn">อาการนี้ดูแลเบื้องต้นด้วยสมุนไพรได้ ลองเลือกชนิดที่ตรงอาการดูนะ (ถ้าใช้แล้วไม่ดีขึ้น ค่อยแนะนำให้พบแพทย์)</p>`);return}
- if(P.doctor&&k==='fa'){SFX.wrong();remedyPick(pk,`<p class="warn"><b>${P.stop}</b><br>${HERBS.fa.warn}</p>`);return}
- if(!P.need.includes(k)){SFX.wrong();const h=HERBS[k];remedyPick(pk,`<p class="warn">${h.name}: ${h.short} ยังไม่ตรงกับ${P.food?'คำขอ':'อาการ'}นี้นะ ลองใหม่อีกครั้ง</p>`);return}
- if((S.inv[k]||0)<qty){SFX.wrong();remedyPick(pk,`<p class="warn">ต้องมี${herbName(k)}อย่างน้อย ${qty} ไปปลูกและเก็บเกี่ยวก่อนนะ</p>`);return}
- closeModal();brewStart(k,()=>{S.inv[k]-=qty;save();renderInv();talk([[NPC[P.npc].name,P.thanks]],()=>heal(pk,k))})}
+function remedyPick(pk,note,pre){const P=PATIENTS[pk],qty=P.qty||1;const list=HERB_ORDER.filter(k=>k==='anchan'||seedList().includes(k));const sel=new Set(pre||[]);
+ const opts=list.map(k=>{const c=S.inv[k]||0;return `<button class="opt${c<qty?' no':''}${sel.has(k)?' sel':''}" data-k="${k}"><span class="dot" style="background:${herbCol(k)}"></span><b>${herbName(k)}</b><small>มี ${c}${qty>1?` (ใช้ ${qty})`:''}</small></button>`}).join('');
+ const alt=P.alt||{label:'ไม่ใช้สมุนไพร',sub:'แนะนำให้พบแพทย์'};
+ openModal(`<h2>${P.title}</h2><div class="sym"><span class="pt">${P.food?'คำขอ':'อาการ'}</span><br>${P.symptom}</div>${note||''}<p><b>เลือกสมุนไพร</b> <small class="muted">แตะเลือกได้หลายชนิด ถ้าเป็นตำรับผสม</small></p><div class="opts">${opts}<button class="opt doc" data-k="doctor"><span class="dot">✚</span><b>${alt.label}</b><small>${alt.sub}</small></button></div><div class="row"><button id="mx">ไว้ทีหลัง</button><button class="pri" id="my" ${sel.size?'':'disabled'}>ปรุงยา${sel.size?` (${sel.size})`:''}</button></div>`);
+ $('#mx').onclick=closeModal;
+ const upd=()=>{const b=$('#my');b.disabled=!sel.size;b.textContent='ปรุงยา'+(sel.size?` (${sel.size})`:'')};
+ $('#mcard').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='doctor'){chooseRemedy(pk,['doctor']);return}
+   if(sel.has(k)){sel.delete(k);b.classList.remove('sel')}else{if(sel.size>=3){toast('ตำรับหนึ่งใส่ได้ไม่เกิน 3 ชนิดนะ');return}sel.add(k);b.classList.add('sel')}SFX.pop();upd()});
+ $('#my').onclick=()=>{if(sel.size)chooseRemedy(pk,[...sel])}}
+function chooseRemedy(pk,keys){const P=PATIENTS[pk],qty=P.qty||1,again=(html)=>{SFX.wrong();remedyPick(pk,html,keys.filter(k=>k!=='doctor'))};
+ if(keys[0]==='doctor'){if(P.doctor){closeModal();SFX.ok();talk([['อัญชัน',(P.say||'')+P.doctorText],[NPC[P.npc].name,P.thanks]],()=>heal(pk,null));return}
+   again(`<p class="warn">อาการนี้ดูแลเบื้องต้นด้วยสมุนไพรได้ ลองเลือกชนิดที่ตรงอาการดูนะ (ถ้าใช้แล้วไม่ดีขึ้น ค่อยแนะนำให้พบแพทย์)</p>`);return}
+ const stopHit=P.doctor&&(keys.some(k=>(P.stopHerbs||[]).includes(k))||(P.stopHerbs||[]).includes('prakob')&&keys.length>1);
+ if(stopHit){const sk=keys.find(k=>(P.stopHerbs||[]).includes(k));again(`<p class="warn"><b>${P.stop}</b>${sk&&HERBS[sk]&&sk==='fa'?'<br>'+HERBS[sk].warn:''}</p>`);return}
+ if(P.doctor){again(`<p class="warn">ลองคิดอีกทีนะ กรณีนี้ยังไม่ควรใช้สมุนไพรที่เลือก</p>`);return}
+ let key;
+ if(P.recipe){const R0=RECIPES[P.recipe],need=R0.herbs;const wrong=keys.filter(k=>!need.includes(k)),miss=need.filter(k=>!keys.includes(k));
+   if(wrong.length){again(`<p class="warn">${wrong.map(herbName).join(' ')} ไม่ใช่ส่วนผสมของ${R0.name}นะ</p>`);return}
+   if(miss.length){again(`<p class="warn">ยังขาดส่วนผสมอีก ${miss.length} ชนิด<br>${P.hint||''}</p>`);return}
+   key=P.recipe}
+ else{if(keys.length>1){again(`<p class="warn">อาการนี้ใช้สมุนไพรชนิดเดียวก็พอ ไม่ต้องผสมหลายอย่าง</p>`);return}
+   const k=keys[0];if(!P.need.includes(k)){const h=HERBS[k];again(`<p class="warn">${h.name}: ${h.short} ยังไม่ตรงกับ${P.food?'คำขอ':'อาการ'}นี้นะ ลองใหม่อีกครั้ง</p>`);return}key=k}
+ const use=P.recipe?RECIPES[P.recipe].herbs:[key];const lack=use.find(k=>(S.inv[k]||0)<qty);
+ if(lack){again(`<p class="warn">ต้องมี${herbName(lack)}อย่างน้อย ${qty} ไปปลูกและเก็บเกี่ยวก่อนนะ</p>`);return}
+ closeModal();brewStart(key,()=>{use.forEach(k=>S.inv[k]-=qty);if(P.recipe){S.recipes=S.recipes||{};S.recipes[P.recipe]=1}save();renderInv();talk([[NPC[P.npc].name,P.thanks]],()=>heal(pk,key))})}
+function recipeCard(r,extra){const R0=RECIPES[r];return `<h2>${R0.name}</h2><p class="book"><span class="sci">ตำรับยาผสม: ${R0.herbs.map(herbName).join(' + ')}</span></p>${extra||''}<p>${R0.use}</p><p class="warn">ข้อควรระวัง: ${R0.warn}</p><p class="fact">รู้ไหม: ${R0.fact}</p>`}
 function heal(pk,k){const P=PATIENTS[pk],n=NPC[P.npc];S.healed[pk]=1;save();n.hop=.6;const from=headPos(n);burst(n.x,from.y,n.z,40,['#ffe08a','#ffb6d8','#ffffff'],2,3);SFX.ok();addLight(P.reward,from);ga('sg_heal',{case:pk,herb:k||'doctor'});updTasks();
- if(k&&k!=='anchan')setTimeout(()=>{openModal(herbCard(k,'<p><b>บันทึกความรู้ลงสมุดยา</b></p>')+'<div class="row"><button class="pri" id="mx">เข้าใจแล้ว</button></div>');$('#mx').onclick=()=>{closeModal();checkProgress()}},900);
- else if(k==='anchan')setTimeout(()=>{openModal(herbCard('anchan')+'<div class="row"><button class="pri" id="mx">สวยจัง!</button></div>');$('#mx').onclick=()=>{closeModal();checkProgress()}},900);else setTimeout(checkProgress,900)}
+ const card=k&&RECIPES[k]?recipeCard(k,'<p><b>ค้นพบตำรับใหม่! บันทึกลงสมุดยาแล้ว</b></p>'):k&&k!=='anchan'?herbCard(k,'<p><b>บันทึกความรู้ลงสมุดยา</b></p>'):k==='anchan'?herbCard('anchan'):null;
+ if(card)setTimeout(()=>{openModal(card+`<div class="row"><button class="pri" id="mx">${k==='anchan'?'สวยจัง!':'เข้าใจแล้ว'}</button></div>`);$('#mx').onclick=()=>{closeModal();checkProgress()}},900);else setTimeout(checkProgress,900)}
 
 /* มินิเกมตำยา */
 let brew=null;
-function brewStart(k,cb){const steps=PREP[k]||['เตรียมสมุนไพร','ตำให้ละเอียด','พร้อมใช้'];brew={k,steps,n:0,tot:steps.length*2,cb};$('#brewTitle').textContent=`ปรุง${herbName(k)}`;$('#brewStep').textContent='แตะครกเพื่อเริ่ม: '+steps[0];$('#ringP').style.strokeDashoffset=327;
- $('#brewHerb').innerHTML=Array.from({length:14},()=>`<circle cx="${R(60,140)}" cy="${R(72,84)}" r="${R(4,8)}" fill="${herbCol(k)}" opacity=".9"/>`).join('');$('#brew').classList.remove('hide')}
+function brewStart(k,cb){const steps=PREP[k]||['เตรียมสมุนไพร','ตำให้ละเอียด','พร้อมใช้'];brew={k,steps,n:0,tot:steps.length*2,cb};$('#brewTitle').textContent=`ปรุง${RECIPES[k]?RECIPES[k].name:herbName(k)}`;const cols=RECIPES[k]?RECIPES[k].herbs.map(herbCol):[herbCol(k)];$('#brewStep').textContent='แตะครกเพื่อเริ่ม: '+steps[0];$('#ringP').style.strokeDashoffset=327;
+ $('#brewHerb').innerHTML=Array.from({length:14},()=>`<circle cx="${R(60,140)}" cy="${R(72,84)}" r="${R(4,8)}" fill="${cols[Math.floor(R(0,cols.length))]}" opacity=".9"/>`).join('');$('#brew').classList.remove('hide')}
 function pound(){if(!brew||brew.n>=brew.tot)return;brew.n++;const box=$('#mortarBox');box.classList.remove('hit');void box.offsetWidth;box.classList.add('hit');setTimeout(()=>box.classList.remove('hit'),130);SFX.thud();
  $('#ringP').style.strokeDashoffset=327*(1-brew.n/brew.tot);const si=Math.min(brew.steps.length-1,Math.floor((brew.n)/2));$('#brewStep').textContent=`ขั้นที่ ${si+1}/${brew.steps.length}: ${brew.steps[si]}`;
  if(brew.n>=brew.tot){$('#brewStep').textContent='ปรุงเสร็จแล้ว!';SFX.ok();const b=brew;setTimeout(()=>{$('#brew').classList.add('hide');brew=null;b.cb()},900)}}
 $('#mortarBox').onclick=pound;
 
 /* ฟื้นสถานที่ */
-function onLandmark(k){const L=LANDMARKS[k];if(S.restored[k]){bubble('',{house:'เรือนไทยหมอยา อบอุ่นและหอมกลิ่นสมุนไพร',wheel:'กังหันน้ำหมุนส่งน้ำเข้าแปลงทุกแปลง',pond:'บึงบัวบานสะพรั่ง'}[k],LM_POS[k]);return}
- if(L.ch>playCh()){toast(k==='pond'?'บึงบัวยังหลับใหล… จะฟื้นได้ในบทที่ 3 (เฟสถัดไป)':'หมอกเทายังหนาเกินไป');return}
+function onLandmark(k){const L=LANDMARKS[k];if(S.restored[k]){bubble('',{house:'เรือนไทยหมอยา อบอุ่นและหอมกลิ่นสมุนไพร',wheel:'กังหันน้ำหมุนส่งน้ำเข้าแปลงทุกแปลง',pond:'บึงบัวบานสะพรั่ง หิ่งห้อยระยิบระยับยามค่ำ'}[k],LM_POS[k]);return}
+ if(L.ch>playCh()){toast(k==='pond'?'บึงบัวยังหลับใหล… จะฟื้นได้ในบทที่ 3':'หมอกเทายังหนาเกินไป');return}
  if(S.light<L.cost){toast(`ต้องใช้แสงชีวิต ✦${L.cost} (ตอนนี้มี ✦${S.light}) เก็บเกี่ยวและช่วยชาวบ้านเพื่อสะสมเพิ่ม`,3.2);return}
  openModal(`<h2>ฟื้นฟู${L.name}</h2><p>ใช้แสงชีวิต <b>✦${L.cost}</b> ขับไล่หมอกเทาและปลุก${L.name}ให้ตื่น</p><div class="row"><button id="mx">ยังก่อน</button><button class="pri" id="my">ฟื้นฟูเลย!</button></div>`);
  $('#mx').onclick=closeModal;$('#my').onclick=()=>{closeModal();const c=k==='house'?[houseFront()]:ring(LM_POS[k].x,LM_POS[k].z,k==='pond'?POND.r+1.3:2.4,14);walkThen(c,[LM_POS[k].x,LM_POS[k].z],()=>restore(k))}}
@@ -1067,19 +1162,50 @@ function houseFront(){const ry=-Math.PI/4+.12,c=Math.cos(ry),s=Math.sin(ry);cons
 function restore(k){const L=LANDMARKS[k];S.light-=L.cost;renderLight(true);cine=true;$('#bubble').classList.remove('on');const P=LM_POS[k];ga('sg_restore',{place:k});
  camTo({tx:P.x,ty:P.y-2,tz:P.z,zoom:1.55,el:.55},1.6);SFX.swell();
  let t=0;const spin=setInterval(()=>{t+=.05;for(let i=0;i<4;i++){const a=t*6+i*1.57,r=3.2-t*.9;spark(P.x+Math.cos(a)*r,P.y-4+t*2.2,P.z+Math.sin(a)*r,{c:['#ffe08a','#fff6c8','#c9ff9a'][i%3],life:.9,size:.45,vy:.6})}if(t>=2.4)clearInterval(spin)},50);
- setTimeout(()=>{S.restored[k]=1;save();anim.sat={k,t:0};burst(P.x,P.y-1.5,P.z,110,['#ffe08a','#ffffff','#ffb6d8','#c9ff9a','#9ad8ff'],5,5);SFX.fanfare();flash();
+ setTimeout(()=>{S.restored[k]=1;save();updTasks();anim.sat={k,t:0};burst(P.x,P.y-1.5,P.z,110,['#ffe08a','#ffffff','#ffb6d8','#c9ff9a','#9ad8ff'],5,5);SFX.fanfare();flash();
    if(k==='wheel'){rainbowA=0}releaseLanterns(k==='house'?14:20)},2600);
- setTimeout(()=>{if(k==='house'){grandpaWake();talk(STORY.houseRestored,()=>chapterDone(1))}else if(k==='wheel'){talk(STORY.wheelRestored,()=>chapterDone(2))}else{cine=false;camHome()}},5200)}
+ setTimeout(()=>{if(k==='house'){grandpaWake();talk(STORY.houseRestored,()=>chapterDone(1))}else if(k==='wheel'){talk(STORY.wheelRestored,()=>chapterDone(2))}else if(k==='pond'){camTo({tx:POND.x,ty:.5,tz:POND.z,zoom:1.35,el:.62},2.4);setTimeout(()=>talk(STORY.pondRestored,festival),1800)}else{cine=false;camHome()}},5200)}
 const anim={sat:null};
 function flash(){const f=document.createElement('div');f.style.cssText='position:fixed;inset:0;background:#fff8e0;z-index:9;pointer-events:none;opacity:.85;transition:opacity 1.2s';document.body.appendChild(f);requestAnimationFrame(()=>requestAnimationFrame(()=>f.style.opacity=0));setTimeout(()=>f.remove(),1300)}
 function grandpaWake(){grandpa.sleep=false;goTo(grandpa,YARD.x-.6+.62,YARD.z-.2+.1,()=>{grandpa.face=-Math.PI/2-.3;grandpa.pestle.visible=true;grandpa.pounding=true})}
 function banner(small,big,cb){$('#banSmall').textContent=small;$('#banBig').textContent=big;const b=$('#banner');b.classList.remove('on');void b.offsetWidth;b.classList.add('on');setTimeout(()=>{b.classList.remove('on');cb&&cb()},4300)}
 function chapterDone(n){SFX.fanfare();ga('sg_chapter_done',{ch:n});releaseLanterns(16);banner(`บทที่ ${n} สำเร็จ`,CHAPTERS[n].name,()=>{S.ch=n+1;save();updTasks();const C=CHAPTERS[S.ch];
-  if(C.soon){cine=false;camHome();banner('จบเฟส 1','ขอบคุณที่ช่วยปลุกสวน');return}
-  banner(`บทที่ ${S.ch}`,C.name,()=>{// แพนกล้องให้เห็นแปลงที่ตื่นใหม่
-    const np=PLOTS.filter(p=>p.ch===S.ch);showMarksInCine=true;camTo({tx:np[0].x,ty:1,tz:np[0].z,zoom:1.4},1.8);
-    setTimeout(()=>{np.forEach(p=>burst(p.x,H(p.x,p.z)+1,p.z,40,['#c9ff9a','#ffe08a'],2.5,3));SFX.swell();
-      setTimeout(()=>{camTo({tx:np[np.length-1].x,ty:1,tz:np[np.length-1].z,zoom:1.4},1.8);setTimeout(()=>{showMarksInCine=false;talk(STORY['ch'+S.ch+'start']||[],()=>{cine=false;camHome();checkProgress()})},2000)},1600)},1900)})})}
+  if(C.soon){const ph=S.ch-2,cb=chapterEndCb;chapterEndCb=null;banner(`จบเฟส ${ph}`,ph===1?'ขอบคุณที่ช่วยปลุกสวน':'ขอบคุณที่ช่วยปลุกบึงบัว',()=>{cine=false;camHome();cb&&cb();updDaily()});return}
+  banner(`บทที่ ${S.ch}`,C.name,()=>chapterIntro(S.ch))})}
+let chapterEndCb=null;
+function chapterIntro(n){cine=true;S.flags['ch'+n+'intro']=1;save();// แพนกล้องให้เห็นแปลงที่ตื่นใหม่
+ const np=PLOTS.filter(p=>p.ch===n);showMarksInCine=true;camTo({tx:np[0].x,ty:1,tz:np[0].z,zoom:1.4},1.8);
+ setTimeout(()=>{np.forEach(p=>burst(p.x,H(p.x,p.z)+1,p.z,40,['#c9ff9a','#ffe08a'],2.5,3));SFX.swell();fogTargets();
+   setTimeout(()=>{camTo({tx:np[np.length-1].x,ty:1,tz:np[np.length-1].z,zoom:1.4},1.8);setTimeout(()=>{showMarksInCine=false;talk(STORY['ch'+n+'start']||[],()=>{cine=false;camHome();checkProgress();updDaily()})},2000)},1600)},1900)}
+
+/* ---------------- เทศกาลลอยกระทง (ฉากใหญ่ปิดเฟส 2) ---------------- */
+const krathongs=[];
+const ktLeaf=T('#4f9a3a'),ktTrunk=T('#e8dcc0'),ktPetal=[T('#ff8fb4'),T('#ffffff'),T('#ffd23a'),T('#c9a6ff')];
+function makeKrathong(){const g=new THREE.Group();g.add(mesh(new THREE.CylinderGeometry(.34,.28,.12,12),ktTrunk,0,.02,0,false));
+ for(let i=0;i<8;i++){const a=i/8*6.28;const l=mesh(new THREE.ConeGeometry(.1,.26,4),ktLeaf,Math.cos(a)*.3,.12,Math.sin(a)*.3,false);l.rotation.z=-Math.cos(a)*.5;l.rotation.x=Math.sin(a)*.5;g.add(l)}
+ const pc=ktPetal[Math.floor(R(0,4))];for(let i=0;i<5;i++){const a=i/5*6.28;const f=mesh(new THREE.SphereGeometry(.09,8,6),pc,Math.cos(a)*.14,.15,Math.sin(a)*.14,false);g.add(f)}
+ g.add(mesh(new THREE.CylinderGeometry(.018,.018,.22,6),T('#fff4d0'),0,.25,0,false));
+ const fl=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex,color:'#ffb347',transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));fl.position.y=.42;fl.scale.setScalar(.55);g.add(fl);g.userData.fl=fl;scene.add(g);return g}
+function addKrathong(mode,x,z,delay){const g=makeKrathong();g.visible=false;const k={g,mode,x,z,t:-(delay||0),ph:R(0,6),a:Math.atan2(z-POND.z,x-POND.x),r:Math.hypot(x-POND.x,z-POND.z),u:0};krathongs.push(k);return k}
+function riverAt(u){const P=RIVER.slice(5),n=P.length-1,f=Math.max(0,Math.min(n-.001,u*n)),i=Math.floor(f),e=f-i;return [lerp(P[i][0],P[i+1][0],e),lerp(P[i][1],P[i+1][1],e)]}
+function stepKrathongs(dt,t){for(let i=krathongs.length-1;i>=0;i--){const k=krathongs[i];k.t+=dt;if(k.t<0)continue;k.g.visible=true;
+  if(k.mode==='pond'){k.a+=dt*.05*(k.r>1.2?1:-1);k.r=Math.min(POND.r-.35,k.r+dt*.06);k.x=POND.x+Math.cos(k.a)*k.r;k.z=POND.z+Math.sin(k.a)*k.r}
+  else{k.u+=dt*.012;if(k.u>=1){scene.remove(k.g);krathongs.splice(i,1);continue}const p=riverAt(k.u);k.x=p[0]+Math.sin(k.ph)*.4;k.z=p[1]+Math.cos(k.ph)*.4}
+  const sc=Math.min(1,k.t*2);k.g.scale.setScalar(sc);k.g.position.set(k.x,WL+.04+Math.sin(t*2+k.ph)*.03,k.z);k.g.rotation.y+=dt*.15;k.g.rotation.z=Math.sin(t*1.7+k.ph)*.05;
+  k.g.userData.fl.material.opacity=.75+Math.sin(t*13+k.ph)*.2}}
+function firework(x,y,z){const cols=[['#ff5a7a','#ffd0dc'],['#ffd23a','#fff6c8'],['#7ad4ff','#ffffff'],['#c9a6ff','#ffe08a'],['#8aff9a','#ffffff']][Math.floor(R(0,5))];
+ for(let i=0;i<14;i++)setTimeout(()=>spark(x,y-8+i*.55,z,{c:'#ffe0a0',life:.3,size:.25}),i*35);
+ setTimeout(()=>{for(let i=0;i<70;i++){const a=R(0,6.28),b=Math.acos(R(-1,1)),v=R(3.2,4.2);spark(x,y,z,{vx:Math.sin(b)*Math.cos(a)*v,vy:Math.cos(b)*v,vz:Math.sin(b)*Math.sin(a)*v,g:1.6,c:cols[i%2],life:R(1.2,1.9),size:R(.3,.5)})}
+   if(actx&&sndOn){noiseHit(.6,300,.5);noiseHit(1.4,4200,.12,.1)}},520)}
+function festival(){cine=true;ga('sg_festival');const prevT=timeI;flash();applyTime(2);bloomShown=-1;applyBloom();SFX.swell();
+ camTo({tx:POND.x+1,ty:1.2,tz:POND.z+1,zoom:1.05,el:.5,az:CAM.az+.5},3);
+ // อัญชันวางกระทงใบแรก
+ anchan.hop=.5;const a0=Math.atan2(anchan.z-POND.z,anchan.x-POND.x);addKrathong('pond',POND.x+Math.cos(a0)*(POND.r-.4),POND.z+Math.sin(a0)*(POND.r-.4),.3);
+ for(let i=0;i<11;i++){const a=R(0,6.28),r=R(.6,POND.r-.5);addKrathong('pond',POND.x+Math.cos(a)*r,POND.z+Math.sin(a)*r,1+i*.45)}
+ for(let i=0;i<9;i++){const k=addKrathong('river',0,0,1.5+i*1.6);k.u=R(0,.08)}
+ setTimeout(()=>releaseLanterns(36),2500);
+ let fw=0;const fwI=setInterval(()=>{fw++;const a=R(0,6.28),r=R(3,10);firework(POND.x+Math.cos(a)*r,R(9,14),POND.z+Math.sin(a)*r);if(fw>=22)clearInterval(fwI)},650);
+ setTimeout(()=>talk(STORY.festival,()=>{setTimeout(()=>{chapterEndCb=()=>{if(prevT!==2){applyTime(prevT);bloomShown=-1;applyBloom()}};chapterDone(3)},600)}),3200)}
 function checkProgress(){updTasks();fogTargets()}
 
 /* ---------------- อินพุต ---------------- */
@@ -1157,7 +1283,9 @@ if(hasSave&&S.flags.prologue){$('#playBtn').textContent='เล่นต่อ';
 function startGame(fresh){if(fresh){S=defSave();try{localStorage.removeItem(SAVE_KEY)}catch(e){}}titleDone=true;$('#title').classList.add('out');setTimeout(()=>$('#title').remove(),1300);
  if(!S.flags.mute)setSound(true);applyTime(S.time||0);applyBloom();fogTargets();
  if(S.restored.house){grandpa.sleep=false;grandpa.x=YARD.x+.02;grandpa.z=YARD.z-.1;grandpa.face=-Math.PI/2-.3;grandpa.pestle.visible=true;grandpa.pounding=true}
- if(!S.flags.prologue){prologue();ga('sg_start',{mode:'new'})}else{showHud();camHome(2.2);ga('sg_start',{mode:'continue',ch:S.ch})}}
+ if(!S.flags.prologue){prologue();ga('sg_start',{mode:'new'})}else{showHud();camHome(2.2);ga('sg_start',{mode:'continue',ch:S.ch});
+   if(S.ch>=3&&!CHAPTERS[S.ch].soon&&!S.flags['ch'+S.ch+'intro']){cine=true;setTimeout(()=>banner(`บทที่ ${S.ch}`,CHAPTERS[S.ch].name,()=>chapterIntro(S.ch)),1800)}}
+ updDaily()}
 $('#playBtn').onclick=()=>startGame(false);
 $('#newBtn').onclick=()=>{if(confirmNew())startGame(true)};
 function confirmNew(){return true}
@@ -1175,8 +1303,26 @@ $('#menuBtn').onclick=()=>{ga('sg_menu');openModal(`<h2>เมนู</h2>
 function howTo(){openModal(`<h2>วิธีเล่น</h2><p>• แตะพื้นเพื่อพาอัญชันเดิน ลากเพื่อหมุนกล้อง ถ่างนิ้วหรือล้อเมาส์เพื่อซูม</p><p>• แตะแปลงที่มีไอคอน <b>+</b> เพื่อปลูก แตะ <b>หยดน้ำ</b> เพื่อรดน้ำ รอให้โต แล้วแตะ <b>ประกายดาว</b> เพื่อเก็บเกี่ยว</p><p>• ชาวบ้านที่มีเครื่องหมาย <b>!</b> ต้องการความช่วยเหลือ เลือกสมุนไพรให้ตรงอาการ แล้วแตะครกตำยาทีละขั้น บางคนห้ามใช้สมุนไพรบางชนิด ต้องแนะนำให้พบแพทย์</p><p>• สะสมแสงชีวิต ✦ เพื่อฟื้นเรือนไทย กังหันน้ำ และบึงบัว ยิ่งฟื้นมาก เกาะยิ่งสดใส</p><p class="fact">ข้อมูลสมุนไพรในเกมเพื่อการเรียนรู้ ก่อนใช้จริงควรปรึกษาแพทย์ เภสัชกร หรือแพทย์แผนไทย</p><div class="row"><button class="pri" id="mx">เข้าใจแล้ว</button></div>`);$('#mx').onclick=closeModal}
 function openBook(){const known=HERB_ORDER.filter(k=>k==='anchan'||seedList().includes(k));ga('sg_book');
  openModal(`<h2>สมุดยาสมุนไพร</h2><div class="book">${HERB_ORDER.map(k=>{const h=HERBS[k];if(!known.includes(k))return `<h3 class="lock"><span class="dot" style="background:#bbb"></span>??? (ปลดล็อกในบทถัดไป)</h3>`;
-   return `<h3><span class="dot" style="background:${h.col}"></span>${h.name}${S.harv[k]?' ✓':''}</h3><div class="sci">${h.sci} · ${h.part||''}</div><p>${h.use}</p>${h.warn?`<p class="warn">ข้อควรระวัง: ${h.warn}</p>`:''}`}).join('')}</div><div class="row"><button class="pri" id="mx">ปิด</button></div>`);$('#mx').onclick=closeModal}
+   return `<h3><span class="dot" style="background:${h.col}"></span>${h.name}${S.harv[k]?' ✓':''}</h3><div class="sci">${h.sci} · ${h.part||''}</div><p>${h.use}</p>${h.warn?`<p class="warn">ข้อควรระวัง: ${h.warn}</p>`:''}`}).join('')}
+   ${playCh()>=3?`<h2 style="margin-top:18px">ตำรับยาผสม</h2>`+Object.entries(RECIPES).map(([r,R0])=>(S.recipes||{})[r]?`<h3><span class="dot" style="background:${R0.col}"></span>${R0.name} ✓</h3><div class="sci">${R0.herbs.map(herbName).join(' + ')}</div><p>${R0.use}</p><p class="warn">ข้อควรระวัง: ${R0.warn}</p>`:`<h3 class="lock"><span class="dot" style="background:#bbb"></span>??? (ช่วยชาวบ้านเพื่อค้นพบตำรับ)</h3>`).join(''):''}</div><div class="row"><button class="pri" id="mx">ปิด</button></div>`);$('#mx').onclick=closeModal}
 $('#bookBtn').onclick=()=>{if(!busy())openBook()};
+
+/* ---------------- ภารกิจวันนี้ ---------------- */
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function dailyOn(){return S.ch>=3&&!!S.flags.prologue}
+function ensureDaily(){const d=today();if(S.daily&&S.daily.day===d)return S.daily;
+ let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))>>>0;const rr=()=>{h=(h*1664525+1013904223)>>>0;return h/4294967296};
+ const pool=DAILY.pool.slice(),q=[],used=new Set();const herbs=HERB_ORDER.filter(k=>k==='anchan'||seedList().includes(k));
+ while(q.length<DAILY.per&&pool.length){const it=pool.splice(Math.floor(rr()*pool.length),1)[0];if(used.has(it.t))continue;used.add(it.t);const o={t:it.t,n:it.n,c:0,text:it.text};if(it.t==='herb'){o.h=herbs[Math.floor(rr()*herbs.length)];o.text=it.text.replace('{h}',herbName(o.h))}if(it.t==='kinds')o.seen=[];q.push(o)}
+ S.daily={day:d,q,bonus:0};save();return S.daily}
+function dailyHit(type,k){if(!dailyOn())return;const D=ensureDaily();let changed=false;
+ D.q.forEach(o=>{if(o.c>=o.n)return;let inc=false;if(o.t===type&&type==='water')inc=true;if(type==='harvest'){if(o.t==='harvest')inc=true;if(o.t==='herb'&&o.h===k)inc=true;if(o.t==='kinds'&&!o.seen.includes(k)){o.seen.push(k);inc=true}}
+   if(inc){o.c++;changed=true;if(o.c>=o.n){setTimeout(()=>{toast(`ภารกิจวันนี้สำเร็จ: ${o.text} ✦+${DAILY.reward}`);addLight(DAILY.reward,headPos(anchan));SFX.harvest()},300)}}});
+ if(changed){if(!D.bonus&&D.q.every(o=>o.c>=o.n)){D.bonus=1;setTimeout(()=>{SFX.fanfare();releaseLanterns(6);toast(`ทำภารกิจวันนี้ครบทุกข้อ! โบนัส ✦+${DAILY.bonus}`,3.5);addLight(DAILY.bonus,headPos(anchan))},1600)}save();updDaily()}}
+function updDaily(){const b=$('#dailyBtn');if(!dailyOn()){b.classList.add('hide');return}b.classList.remove('hide');const D=ensureDaily();const left=D.q.filter(o=>o.c<o.n).length;b.querySelector('.bd').textContent=left||''}
+function openDaily(){const D=ensureDaily();ga('sg_daily');openModal(`<h2>ภารกิจวันนี้</h2><p class="muted">สุ่มใหม่ทุกวัน ทำสำเร็จข้อละ ✦${DAILY.reward} ครบทุกข้อรับโบนัสอีก ✦${DAILY.bonus}</p><ul class="daily">${D.q.map(o=>`<li class="${o.c>=o.n?'done':''}"><i>${o.c>=o.n?'✓':''}</i><span>${o.text}</span><em>${Math.min(o.c,o.n)}/${o.n}</em></li>`).join('')}</ul>
+ <div class="bonus">${D.bonus?'รับโบนัสวันนี้แล้ว พรุ่งนี้มาใหม่นะ ✦':`โบนัสเมื่อทำครบ ✦${DAILY.bonus}`}</div><div class="row"><button class="pri" id="mx">ไปทำต่อ</button></div>`);$('#mx').onclick=closeModal}
+$('#dailyBtn').onclick=()=>{if(!busy())openDaily()};
 
 /* ---------------- ลูป ---------------- */
 const clock=new THREE.Clock();let T0=0,slow=0,BL=bloom();
@@ -1197,7 +1343,10 @@ function frame(){const dt=Math.min(.05,clock.getDelta());T0+=dt;const t=T0;
  for(const k of['house','wheel']){const tg=S.restored[k]?1:0;satU[k].value=lerp(satU[k].value,tg,Math.min(1,dt*(anim.sat&&anim.sat.k===k?.9:3)))}
  lampPosts.forEach(p=>p.glow.visible=BL>.3);(window.LAMPS||[]).forEach(l=>l.visible=!!S.restored.house);
  rainbowA=lerp(rainbowA,S.restored.wheel?.5:0,dt*.5);rainbow.children.forEach(m=>{m.material.opacity=rainbowA*(.8+.2*Math.sin(t*.7))});rainbow.visible=rainbowA>.01;
- WORLD.lotusPads.visible=WORLD.lotusFl.visible=!!S.restored.pond;
+ lotusK=lerp(lotusK,S.restored.pond?1:0,dt*(anim.sat&&anim.sat.k==='pond'?.35:3));{const vis=lotusK>.01;for(const m of[WORLD.lotusPads,WORLD.lotusFl]){m.visible=vis;if(vis){m.scale.setScalar(lotusK);m.position.copy(POND_C).multiplyScalar(1-lotusK)}}}
+ satU.pond.value=lotusK;pondU.deep.value.copy(pondCol.d0).lerp(waterUniforms.deep.value,lotusK);pondU.shallow.value.copy(pondCol.s0).lerp(waterUniforms.shallow.value,lotusK);
+ fliesA=lerp(fliesA,S.restored.pond?(timeI===2?1:timeI===0?.55:.2):0,dt*.6);flies.forEach(f=>{f.s.visible=fliesA>.01;if(!f.s.visible)return;const x=f.x+Math.sin(t*f.sp+f.ph)*.9,z=f.z+Math.cos(t*f.sp*.8+f.ph)*.9;f.s.position.set(x,Math.max(WL+.3,H(x,z))+f.y+Math.sin(t*1.3+f.ph)*.25,z);f.s.material.opacity=fliesA*(.35+.65*Math.max(0,Math.sin(t*2.2+f.ph*3)))});
+ stepKrathongs(dt,t);
  // ไก่ ผีเสื้อ ละออง ไอน้ำ เมฆ
  chickens.forEach(c=>{c.t-=dt;if(c.t<0){c.t=R(1.5,4);c.tx=lerp(11,15,rnd());c.tz=lerp(-3.5,-.5,rnd())}const dx=c.tx-c.x,dz=c.tz-c.z,d=Math.hypot(dx,dz);if(d>.05){c.x+=dx/d*Math.min(d,dt*.8);c.z+=dz/d*Math.min(d,dt*.8);c.g.rotation.y=Math.atan2(-dz,dx)}
    c.g.position.set(c.x,H(c.x,c.z)+(d>.05?Math.abs(Math.sin(t*14))*.04:0),c.z);c.g.children[1].position.y=d>.05?.38:.3+Math.abs(Math.sin(t*6+c.x))*.08});
@@ -1219,7 +1368,7 @@ addEventListener('resize',resize);resize();applyTime(S.time||0);applyBloom();fog
 // หน้าปก: กล้องมุมกว้างหมุนช้า ๆ
 CAM.zoom=.85;CAM.el=.75;placeCam();
 window.SG={get S(){return S},save,scene,camera,CAM,placeCam,renderer,frameOnce:()=>renderer.render(scene,camera),
-  give:(k,n)=>{addHerb(k,n||3)},light:n=>{addLight(n||10)},grow:()=>{Object.values(S.plots).forEach(s=>{if(s&&s.growEnd)s.growEnd=now()})},startGame,talk,restore,plotState,anchan,goTo,onPlot,onNPC,onLandmark,tap,NPCS:NPC};
+  give:(k,n)=>{addHerb(k,n||3)},light:n=>{addLight(n||10)},grow:()=>{Object.values(S.plots).forEach(s=>{if(s&&s.growEnd)s.growEnd=now()})},startGame,talk,restore,plotState,anchan,goTo,onPlot,onNPC,onLandmark,tap,NPCS:NPC,festival,dailyHit,openDaily,chapterIntro,get krathongs(){return krathongs}};
 requestAnimationFrame(()=>{frame();const l=$('#load');l.style.opacity=0;setTimeout(()=>l.remove(),900)});
 ga('sg_open');
 })();

@@ -95,6 +95,19 @@ button{font:inherit}
 .opt .dot{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
 .opt small{font-size:11.5px;color:#8a6a4a;line-height:1.3}
 .opt.no{opacity:.45}
+.opt.sel{border-color:#6a49c4;background:#f1eaff;box-shadow:0 0 0 3px rgba(143,106,224,.35);opacity:1}
+.opt.sel b::after{content:' ✓';color:#6a49c4}
+.card .muted{font-weight:400;color:#9b7a55;font-size:12.5px}
+.card .row button:disabled{opacity:.45;cursor:default;filter:grayscale(.5)}
+#dailyBtn{position:relative}
+#dailyBtn .bd{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:#e8743a;color:#fff;font-size:11px;line-height:18px;text-align:center;padding:0 4px;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+#dailyBtn .bd:empty{display:none}
+.daily li{list-style:none;display:flex;align-items:center;gap:10px;padding:9px 4px;border-top:1px dashed #e0b980;font-size:14.5px}
+.daily li i{width:24px;height:24px;border-radius:50%;border:2px solid #c98a3c;display:grid;place-items:center;font-style:normal;color:#fff;flex:0 0 auto}
+.daily li.done i{background:#5aa040;border-color:#5aa040}
+.daily li span{flex:1}
+.daily li em{font-style:normal;color:#8a6a4a;font-size:13px}
+.daily .bonus{margin-top:6px;padding:8px 10px;border-radius:10px;background:#fff6dc;border:2px solid #f0c860;font-size:14px;text-align:center}
 .opt.doc{border-color:#3d8fd0;background:#eef7ff}
 .opt.doc .dot{background:#3d8fd0;display:grid;place-items:center;color:#fff;font-size:20px}
 .sym{background:#fff;border:2px dashed #e0b980;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:15px;line-height:1.55}

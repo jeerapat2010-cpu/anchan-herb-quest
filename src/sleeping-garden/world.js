@@ -244,7 +244,8 @@ const PLOTS=[
  {id:'D',x:-6.6,z:9.8,w:4.4,d:1.8,ry:Q,ch:2},
  {id:'E',x:1.6,z:-5.4,w:3.4,d:1.7,ry:Q,ch:2},
  {id:'F',x:4.9,z:-9.6,w:3.2,d:1.7,ry:Q,ch:3},
- {id:'G',x:1.2,z:-9.2,w:3.0,d:1.7,ry:Q,ch:3}];
+ {id:'G',x:1.2,z:-9.2,w:3.0,d:1.7,ry:Q,ch:3},
+ {id:'H',x:-3.4,z:4.8,w:3.2,d:1.7,ry:Q,ch:3}];
 const solidRects=[];
 PLOTS.forEach(p=>{occupied.push([p.x,p.z,Math.max(p.w,p.d)*.6+.4]);solidRects.push({x:p.x,z:p.z,ry:p.ry,hw:p.w/2+.15,hd:p.d/2+.15})});
 /* ---------------- ลานตากสมุนไพร + ครกตำยา ---------------- */
