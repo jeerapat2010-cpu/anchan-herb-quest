@@ -623,11 +623,16 @@ const BODY = (() => {
   B.mood = (m) => { if (m === lastMood) return; if (B.on && m === 'pain' && lastMood !== 'pain') flinchT = performance.now(); lastMood = m; };
 
   // ?2d=1 = ใช้แผนภาพแบบภาพวาดเดิม, ?3d=1 = บังคับลองหุ่น 3 มิติ
-  const q = location.search, want = /[?&]2d=1/.test(q) ? false : /[?&]3d=1/.test(q) ? true : BODY_DEFAULT;
-  if (want && webgl()) {
-    getThree().then((three) => { T = three; setup(); return Promise.all(['m', 'f'].map((s) => getPack(s).then((b) => build(s, b)))); })
-      .then(() => { B.ok = true; raf = requestAnimationFrame(loop); })
-      .catch((e) => { B.ok = false; B.err = String(e); if (cvs) cvs.remove(); });
+  const q = location.search, dbg = /[?&]3d=debug/.test(q);
+  const say = (t) => { B.state = t; if (dbg) { let d = document.querySelector('#b3dbg'); if (!d) { d = document.createElement('div'); d.id = 'b3dbg'; d.style.cssText = 'position:fixed;left:4px;bottom:4px;z-index:99;font:12px monospace;color:#fff;background:#000a;padding:2px 6px'; document.body.appendChild(d); } d.textContent = '3D: ' + t; } };
+  const want = /[?&]2d=1/.test(q) ? false : /[?&]3d=(1|debug)/.test(q) ? true : BODY_DEFAULT;
+  if (!want) say('off');
+  else if (!webgl()) say('no WebGL');
+  else {
+    say('loading three');
+    getThree().then((three) => { T = three; say('loading models'); setup(); return Promise.all(['m', 'f'].map((s) => getPack(s).then((b) => build(s, b)))); })
+      .then(() => { B.ok = true; say('ready'); raf = requestAnimationFrame(loop); })
+      .catch((e) => { B.ok = false; say('error ' + (e && e.message || e)); if (cvs) cvs.remove(); });
   }
   return B;
 })();
