@@ -177,6 +177,35 @@ h1 span{display:block;font-size:.8em}
   #hud{grid-column:1/3}
   #panel{border-radius:26px;margin:0 16px 16px 0;max-height:none;align-self:center}
 }
+
+/* ===== ห้องตำราจุด ===== */
+.atlb{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:16px!important;background:linear-gradient(180deg,rgba(120,200,255,.2),rgba(255,255,255,.06))!important;border-color:rgba(160,220,255,.6)!important}
+.atlb small{font-size:11.5px;opacity:.8}
+#game.atl #hearts,#game.atl #score,#game.atl #dots,#game.atl #combo,#game.atl #pcard{display:none}
+.plab{fill:#fff;stroke:#5a2a10;stroke-width:.35;paint-order:stroke;font-weight:600;pointer-events:none;letter-spacing:.2px}
+.pt.sel .core{fill:#7fe0ff;stroke:#fff}
+.pt.sel .halo{fill:rgba(110,210,255,.5)}
+.atl-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.seg{display:flex;border-radius:12px;overflow:hidden;border:1px solid #c9984a}
+.seg button,.atl-chips button,.flip{padding:6px 12px;font-size:13px;background:#fff8e6;color:var(--ink);border:0}
+.seg button.on,.atl-chips button.on{background:#e09a2c;color:#fff}
+.flip{border-radius:12px;border:1px solid #c9984a}
+.atl-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.atl-chips button{flex:none;border-radius:999px;border:1px solid #c9984a}
+.atl-info{min-height:84px}
+.atl-info .hintp{font-size:13.5px;color:#7a5a30;margin:8px 0}
+.atl-card{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+.atl-card .code{flex:none;min-width:58px;text-align:center;padding:8px 6px;border-radius:12px;background:linear-gradient(160deg,#4c2a6e,#2a1430);color:#ffe7a3;font-family:Chonburi;font-size:17px;box-shadow:0 0 0 2px #e0b04b}
+.atl-card .code.q{background:linear-gradient(160deg,#1f5f8a,#12304a)}
+.atl-card .nm{display:flex;flex-direction:column;line-height:1.3}.atl-card .nm small{color:#8a6a40;font-size:12.5px}
+.atl-info .desc,.atl-info .warn{margin:4px 0}
+.warn{font-size:13.5px;color:#a02a1a;background:#ffe3dc;border-radius:10px;padding:6px 10px}
+.refchip{display:inline-block;font-size:12px;color:#5a3a1e;background:#fff3cf;border:1px solid #e0b04b;border-radius:999px;padding:3px 10px}
+.refchip a{color:#1d6ea8;margin-left:6px}
+.atl-foot{display:flex;gap:8px;margin-top:8px}.atl-foot .btn{flex:1;color:var(--ink);background:#fff;font-size:14px;padding:10px}.atl-foot .btn.pri{color:#3a1a06;background:linear-gradient(180deg,#ffd87a,#e09a2c)}
+.mcard a{color:#1d6ea8}
+/* เวทีมีแสงสปอตไลต์ให้ตัวละครดูเด่น */
+#chart.real::after{content:'';position:absolute;inset:0;border-radius:26px;pointer-events:none;background:radial-gradient(60% 40% at 50% 34%,rgba(255,236,190,.38),transparent 70%),radial-gradient(120% 90% at 50% 50%,transparent 60%,rgba(60,20,40,.28))}
 </style>
 </head>
 <body>
@@ -202,22 +231,24 @@ h1 span{display:block;font-size:.8em}
     <p class="tag">คัดกรองให้ปลอดภัย · กดจุดให้แม่น · ลงน้ำหนักให้พอดี</p>
     <div class="tbtns">
       <button id="playBtn" class="pri">เริ่มฝึกงาน</button>
+      <button id="atlasBtn" class="atlb">📖 ห้องตำราจุดทั่วตัว <small>อ้างอิง WHO · ทดสอบจุด</small></button>
       <div class="row">
         <button data-open="how">วิธีเล่น</button>
         <button data-open="sen">ตำราเส้นประธานสิบ</button>
         <button data-open="safe">ข้อห้ามนวด</button>
+        <button data-open="ref">แหล่งอ้างอิง</button>
       </div>
     </div>
     <p class="note">เกมเพื่อการเรียนรู้เบื้องต้น ไม่ใช่การรักษาแทนแพทย์แผนไทย ตำแหน่งจุดในเกมปรับให้เล่นง่าย การนวดจริงควรรับบริการจากผู้ที่ผ่านการอบรมตามหลักสูตร</p>
   </div>
-  <div class="credit">ริเริ่มโดย ภก.จีรภัทร พลายงาม · สสจ.สมุทรปราการ<span class="ver">เวอร์ชัน 2.0 · อัปเดต 14 ธ.ค. 2569 18:30 น.</span></div>
+  <div class="credit">ริเริ่มโดย ภก.จีรภัทร พลายงาม · สสจ.สมุทรปราการ<span class="ver">เวอร์ชัน 2.1 · อัปเดต 14 ธ.ค. 2569 20:00 น.</span></div>
 </section>
 
 <!-- เลือกวัน -->
 <section id="days" class="screen">
   <div class="dhead"><button class="back" data-go="title">‹</button><h2>เลือกวันฝึกงาน</h2></div>
   <div id="dayList"></div>
-  <div class="credit">ริเริ่มโดย ภก.จีรภัทร พลายงาม · สสจ.สมุทรปราการ<span class="ver">เวอร์ชัน 2.0 · อัปเดต 14 ธ.ค. 2569 18:30 น.</span></div>
+  <div class="credit">ริเริ่มโดย ภก.จีรภัทร พลายงาม · สสจ.สมุทรปราการ<span class="ver">เวอร์ชัน 2.1 · อัปเดต 14 ธ.ค. 2569 20:00 น.</span></div>
 </section>
 
 <!-- เกม -->
@@ -483,6 +514,75 @@ const SAFETY = [
   ['ระวัง', 'หญิงตั้งครรภ์ ผู้สูงอายุกระดูกพรุน ผู้ใส่ข้อเทียม เบาหวาน ความดันสูง'],
   ['ระวัง', 'เพิ่งกินอาหารอิ่มใหม่ ๆ ควรรอประมาณ 30 นาที'],
 ];
+// ตำราจุดทั่วตัว: เฉพาะจุดที่ยืนยันตำแหน่งได้จาก
+// WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)
+// ข้อความตำแหน่ง (loc) เป็นการเรียบเรียงเป็นภาษาไทยของเราเอง ไม่ใช่คำแปลทางการ
+// m = พิกัดบนหุ่นชาย (ซม.; x ติดลบ = ข้างขวาของผู้ป่วย, y = สูงจากพื้น) หุ่นหญิงคำนวณจาก toFemale() แล้วใช้ f: ปรับเป็นรายจุดเมื่อจำเป็น
+// k = ชนิดการย่อสัดส่วนซ้าย-ขวาของหุ่นหญิง: head, arm, sh (ไหล่-สะบัก-อก), sp (ข้างกระดูกสันหลัง), abd, leg
+const ATLAS_SRC = {
+  who: { short: 'WHO 2008', full: 'WHO Standard Acupuncture Point Locations in the Western Pacific Region, World Health Organization Regional Office for the Western Pacific, 2008', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2862941' },
+};
+const ATLAS_REG = {
+  head: ['ศีรษะ-ใบหน้า', '🙂'], arm: ['ไหล่-แขน-มือ', '💪'], back: ['หลัง-สะโพก', '🧍'], front: ['อก-ท้อง', '🫁'], leg: ['ขา-เท้า', '🦵'],
+};
+const ATLAS = [
+  // ---- ศีรษะ-ใบหน้า (ด้านหน้า) ----
+  { id: 'BL2', py: 'Cuanzhu', th: 'หัวคิ้ว', loc: 'แอ่งเล็ก ๆ ที่ปลายด้านในของคิ้ว (หัวคิ้ว)', reg: 'head', v: 'front', m: [-1.8, 170.4], k: 'head' },
+  { id: 'LI20', py: 'Yingxiang', th: 'ข้างปีกจมูก', loc: 'ร่องแก้มข้างปีกจมูก ระดับกึ่งกลางขอบนอกของปีกจมูก', reg: 'head', v: 'front', m: [-3.1, 161.2], k: 'head' },
+  { id: 'ST7', py: 'Xiaguan', th: 'หน้าหู ใต้โหนกแก้ม', loc: 'แอ่งหน้าหู ระหว่างขอบล่างของโหนกแก้มกับรอยบากของกรามล่าง (อ้าปากแล้วแอ่งจะนูนขึ้น)', reg: 'head', v: 'front', m: [-8.3, 164.2], k: 'head' },
+  // ---- ไหล่ แขน มือ ----
+  { id: 'LI15', py: 'Jianyu', th: 'หัวไหล่', loc: 'แอ่งใต้ปลายกระดูกหัวไหล่ด้านหน้า ระหว่างปลายกระดูกไหล่กับปุ่มกระดูกต้นแขน', reg: 'arm', v: 'front', m: [-19.6, 142.6], k: 'sh' },
+  { id: 'LU5', py: 'Chize', th: 'ข้อพับศอก ด้านนอก', loc: 'รอยพับข้อศอก ในแอ่งด้านนอกของเส้นเอ็นกล้ามเนื้อไบเซปส์', reg: 'arm', v: 'front', m: [-29.2, 110.5], k: 'arm' },
+  { id: 'LI11', py: 'Quchi', th: 'ปลายรอยพับศอกด้านนอก', loc: 'ครึ่งทางระหว่างจุด LU5 กับปุ่มกระดูกต้นแขนด้านนอก เมื่องอศอก ตรงปลายรอยพับด้านนอก', reg: 'arm', v: 'front', m: [-31.6, 110.2], k: 'arm' },
+  { id: 'LU7', py: 'Lieque', th: 'ข้อมือด้านนิ้วโป้ง (สูงจากรอยข้อมือ)', loc: 'ด้านนิ้วโป้งของแขนท่อนล่าง ในร่องเอ็นของกล้ามเนื้อหัวแม่มือ สูงจากรอยพับข้อมือด้านฝ่ามือประมาณ 1.5 B-cun (ราว 2.7 ซม.)', reg: 'arm', v: 'front', m: [-31.8, 91.4], k: 'arm' },
+  { id: 'LU9', py: 'Taiyuan', th: 'ข้อมือ ด้านนิ้วโป้ง', loc: 'บนรอยพับข้อมือด้านฝ่ามือ ฝั่งนิ้วโป้ง ตรงแอ่งระหว่างกระดูกข้อมือกับเส้นเอ็นหัวแม่มือ', reg: 'arm', v: 'front', m: [-31.6, 88.7], k: 'arm' },
+  { id: 'HT7', py: 'Shenmen', th: 'ข้อมือ ด้านนิ้วก้อย', loc: 'บนรอยพับข้อมือด้านฝ่ามือ ฝั่งนิ้วก้อย ติดด้านนิ้วโป้งของเอ็นกล้ามเนื้อ flexor carpi ulnaris', reg: 'arm', v: 'front', m: [-29.0, 88.7], k: 'arm' },
+  { id: 'LI10', py: 'Shousanli', th: 'แขนท่อนล่างด้านนอก ใต้ข้อศอก', loc: 'ด้านหลัง-นอกของแขนท่อนล่าง ใต้รอยพับข้อศอกลงมา 2 B-cun (ราว 3.6 ซม.) บนเส้นเชื่อม LI5 กับ LI11', reg: 'arm', v: 'back', m: [-31.2, 106.6], k: 'arm' },
+  { id: 'LI4', py: 'Hegu', th: 'หลังมือ ข้างกระดูกนิ้วชี้', loc: 'หลังมือ ด้านนิ้วโป้งของกึ่งกลางกระดูกฝ่ามือชิ้นที่ 2 (กระดูกที่ต่อกับนิ้วชี้)', reg: 'arm', v: 'back', m: [-33.7, 83.4], k: 'arm' },
+  { id: 'SI3', py: 'Houxi', th: 'หลังมือ ใต้โคนนิ้วก้อย', loc: 'หลังมือ ด้านนิ้วก้อย ถัดจากข้อต่อโคนนิ้วก้อยเข้ามาทางข้อมือเล็กน้อย ตรงรอยต่อสีผิวเข้ม-อ่อน', reg: 'arm', v: 'back', m: [-29.8, 81.2], k: 'arm' },
+  { id: 'SI9', py: 'Jianzhen', th: 'หลังหัวไหล่ ใต้รักแร้', loc: 'ด้านหลัง-ล่างของข้อไหล่ เหนือรอยพับรักแร้ด้านหลังขึ้นไปประมาณ 1 B-cun (ราว 2 ซม.)', reg: 'arm', v: 'back', m: [-19.4, 132.6], k: 'sh' },
+  { id: 'SI12', py: 'Bingfeng', th: 'เหนือสันสะบัก', loc: 'แอ่งเหนือสันกระดูกสะบัก ตรงเหนือกึ่งกลางของสันสะบัก', reg: 'arm', v: 'back', m: [-12.4, 141.8], k: 'sh' },
+  { id: 'SI11', py: 'Tianzong', th: 'กลางสะบัก', loc: 'แอ่งในกระดูกสะบัก ที่จุดแบ่งระหว่าง 1 ใน 3 ส่วนบนกับ 2 ใน 3 ส่วนล่างของเส้นจากกึ่งกลางสันสะบักถึงมุมล่างสะบัก', reg: 'arm', v: 'back', m: [-11.0, 133.2], k: 'sh' },
+  // ---- หลัง-สะโพก (ข้างกระดูกสันหลัง 1.5 B-cun ≈ 3.7 ซม.) ----
+  { id: 'BL11', py: 'Dazhu', th: 'ข้างกระดูกสันหลัง ระดับอกที่ 1', loc: 'ข้างกระดูกสันหลังห่างจากแนวกลาง 1.5 B-cun ระดับขอบล่างของปุ่มกระดูก T1', reg: 'back', v: 'back', m: [-3.8, 147.2], k: 'sp' },
+  { id: 'BL13', py: 'Feishu', th: 'ข้างกระดูกสันหลัง ระดับอกที่ 3', loc: 'ข้างกระดูกสันหลังห่างจากแนวกลาง 1.5 B-cun ระดับขอบล่างของปุ่มกระดูก T3', reg: 'back', v: 'back', m: [-3.8, 141.1], k: 'sp' },
+  { id: 'BL15', py: 'Xinshu', th: 'ข้างกระดูกสันหลัง ระดับอกที่ 5', loc: 'ข้างกระดูกสันหลังห่างจากแนวกลาง 1.5 B-cun ระดับขอบล่างของปุ่มกระดูก T5', reg: 'back', v: 'back', m: [-3.8, 134.9], k: 'sp' },
+  { id: 'BL17', py: 'Geshu', th: 'ข้างกระดูกสันหลัง ระดับอกที่ 7', loc: 'ข้างกระดูกสันหลังห่างจากแนวกลาง 1.5 B-cun ระดับขอบล่างของปุ่มกระดูก T7 (ใกล้มุมล่างของสะบัก)', reg: 'back', v: 'back', m: [-3.8, 128.7], k: 'sp' },
+  { id: 'BL18', py: 'Ganshu', th: 'ข้างกระดูกสันหลัง ระดับอกที่ 9', loc: 'ข้างกระดูกสันหลังห่างจากแนวกลาง 1.5 B-cun ระดับขอบล่างของปุ่มกระดูก T9', reg: 'back', v: 'back', m: [-3.8, 122.5], k: 'sp' },
+  { id: 'BL20', py: 'Pishu', th: 'ข้างกระดูกสันหลัง ระดับอกที่ 11', loc: 'ข้างกระดูกสันหลังห่างจากแนวกลาง 1.5 B-cun ระดับขอบล่างของปุ่มกระดูก T11', reg: 'back', v: 'back', m: [-3.8, 116.3], k: 'sp' },
+  { id: 'BL21', py: 'Weishu', th: 'ข้างกระดูกสันหลัง ระดับอกที่ 12', loc: 'ข้างกระดูกสันหลังห่างจากแนวกลาง 1.5 B-cun ระดับขอบล่างของปุ่มกระดูก T12', reg: 'back', v: 'back', m: [-3.8, 113.2], k: 'sp' },
+  { id: 'BL23', py: 'Shenshu', th: 'ข้างกระดูกสันหลัง ระดับเอวที่ 2', loc: 'บริเวณเอว ข้างกระดูกสันหลังห่างจากแนวกลาง 1.5 B-cun ระดับขอบล่างของปุ่มกระดูก L2', reg: 'back', v: 'back', m: [-3.8, 107.0], k: 'sp' },
+  { id: 'BL25', py: 'Dachangshu', th: 'ข้างกระดูกสันหลัง ระดับเอวที่ 4', loc: 'บริเวณเอว ข้างกระดูกสันหลังห่างจากแนวกลาง 1.5 B-cun ระดับขอบล่างของปุ่มกระดูก L4 (ระดับแนวสะโพกบน)', reg: 'back', v: 'back', m: [-3.8, 100.8], k: 'sp' },
+  { id: 'BL32', py: 'Ciliao', th: 'ช่องกระดูกก้นกบที่ 2', loc: 'บริเวณกระดูกก้นกบ (sacrum) ในช่องรูกระดูกด้านหลังช่องที่ 2', reg: 'back', v: 'back', m: [-2.2, 92.6], k: 'sp' },
+  { id: 'BL36', py: 'Chengfu', th: 'กึ่งกลางรอยพับใต้ก้น', loc: 'กึ่งกลางรอยพับระหว่างก้นกับต้นขาด้านหลัง', reg: 'back', v: 'back', m: [-9.0, 76.8], k: 'leg' },
+  // ---- อก-ท้อง ----
+  { id: 'LU1', py: 'Zhongfu', th: 'หน้าอกด้านบน ใกล้หัวไหล่', loc: 'หน้าอกส่วนบน ระดับช่องซี่โครงที่ 1 ห่างจากแนวกลางลำตัว 6 B-cun', reg: 'front', v: 'front', m: [-13.6, 137.6], k: 'sh' },
+  { id: 'ST25', py: 'Tianshu', th: 'ข้างสะดือ', loc: 'ท้องส่วนบน ห่างจากกึ่งกลางสะดือออกข้าง 2 B-cun (ราว 4-5 ซม.)', reg: 'front', v: 'front', m: [-4.8, 104.0], k: 'abd' },
+  { id: 'SP15', py: 'Daheng', th: 'ข้างสะดือ ห่างออกไป', loc: 'ท้องส่วนบน ห่างจากกึ่งกลางสะดือออกข้าง 4 B-cun (ราว 9 ซม.)', reg: 'front', v: 'front', m: [-9.7, 104.0], k: 'abd' },
+  // ---- ขา-เท้า ----
+  { id: 'ST34', py: 'Liangqiu', th: 'เหนือเข่า ด้านนอก', loc: 'ต้นขาด้านหน้า-นอก ระหว่างกล้ามเนื้อ vastus lateralis กับเอ็น rectus femoris เหนือฐานลูกสะบ้า 2 B-cun (ราว 4 ซม.)', reg: 'leg', v: 'front', m: [-12.7, 58.4], k: 'leg' },
+  { id: 'SP10', py: 'Xuehai', th: 'เหนือเข่า ด้านใน', loc: 'ต้นขาด้านใน บนส่วนนูนของกล้ามเนื้อ vastus medialis เหนือฐานลูกสะบ้าด้านใน 2 B-cun (ราว 4 ซม.)', reg: 'leg', v: 'front', m: [-8.4, 58.0], k: 'leg' },
+  { id: 'ST35', py: 'Dubi', th: 'ใต้ลูกสะบ้า ด้านนอก (ตาเข่านอก)', loc: 'หน้าเข่า ในแอ่งด้านนอกของเอ็นลูกสะบ้า (เมื่องอเข่า)', reg: 'leg', v: 'front', m: [-13.7, 46.2], k: 'leg' },
+  { id: 'SP9', py: 'Yinlingquan', th: 'ใต้เข่า ด้านใน', loc: 'ขาท่อนล่างด้านใน ในแอ่งใต้ปุ่มกระดูกหน้าแข้งด้านใน ติดขอบกระดูกหน้าแข้ง', reg: 'leg', v: 'front', m: [-7.3, 41.6], k: 'leg' },
+  { id: 'ST36', py: 'Zusanli', th: 'ใต้เข่า ข้างสันหน้าแข้ง', loc: 'หน้าขาท่อนล่าง บนเส้นเชื่อม ST35 กับ ST41 ต่ำจาก ST35 ลงมา 3 B-cun (ราว 8 ซม.) บนกล้ามเนื้อ tibialis anterior', reg: 'leg', v: 'front', m: [-13.8, 38.2], k: 'leg' },
+  { id: 'ST40', py: 'Fenglong', th: 'หน้าแข้งด้านนอก กลางขา', loc: 'ขาท่อนล่างด้านหน้า-นอก ด้านนอกของกล้ามเนื้อ tibialis anterior สูงจากตาตุ่มนอก 8 B-cun', reg: 'leg', v: 'front', m: [-15.3, 27.4], k: 'leg' },
+  { id: 'SP6', py: 'Sanyinjiao', th: 'เหนือตาตุ่มใน', loc: 'ขาท่อนล่างด้านใน หลังขอบกระดูกหน้าแข้ง สูงจากตาตุ่มในขึ้นมา 3 B-cun (ราว 8 ซม.) (หญิงตั้งครรภ์ควรหลีกเลี่ยงการกดแรง)', reg: 'leg', v: 'front', m: [-8.0, 15.4], k: 'leg' },
+  { id: 'ST41', py: 'Jiexi', th: 'หน้าข้อเท้า', loc: 'หน้าข้อเท้า ในแอ่งกลาง ระหว่างเส้นเอ็นยืดนิ้วหัวแม่เท้ากับเอ็นยืดนิ้วเท้าอื่น', reg: 'leg', v: 'front', m: [-11.8, 9.8], k: 'leg' },
+  { id: 'BL40', py: 'Weizhong', th: 'กลางข้อพับเข่า', loc: 'ด้านหลังเข่า กึ่งกลางรอยพับข้อพับเข่า', reg: 'leg', v: 'back', m: [-11.0, 48.5], k: 'leg', warn: 'ข้อพับเข่ามีหลอดเลือดและเส้นประสาทอยู่ตื้น ในเกมนับเป็นจุดห้ามกดแรง ใช้ศึกษาตำแหน่งเท่านั้น' },
+  { id: 'BL57', py: 'Chengshan', th: 'กลางน่อง รอยต่อเอ็นร้อยหวาย', loc: 'ด้านหลังขาท่อนล่าง ตรงรอยบุ๋มแหลมที่เอ็นร้อยหวายมาบรรจบกับกล้ามเนื้อน่อง 2 มัด', reg: 'leg', v: 'back', m: [-11.6, 26.6], k: 'leg' },
+  { id: 'BL60', py: 'Kunlun', th: 'หลังตาตุ่มนอก', loc: 'ข้อเท้าด้านหลัง-นอก ในแอ่งระหว่างตาตุ่มนอกกับเอ็นร้อยหวาย', reg: 'leg', v: 'back', m: [-13.3, 7.4], k: 'leg' },
+  { id: 'KI3', py: 'Taixi', th: 'หลังตาตุ่มใน', loc: 'ข้อเท้าด้านหลัง-ใน ในแอ่งระหว่างตาตุ่มในกับเอ็นร้อยหวาย', reg: 'leg', v: 'back', m: [-10.1, 7.4], k: 'leg' },
+];
+// จุดของหุ่นหญิง: แปลงความสูงแบบเป็นช่วง ๆ + ย่อความกว้างตามชนิดจุด (ตรวจด้วยภาพแล้วปรับ f: เป็นรายจุดตามต้องการ)
+const ATLAS_YMAP = [[0, 0], [9.5, 9.5], [48.5, 48.5], [85, 86], [117, 117.5], [130.5, 126], [138, 132], [147.5, 140.2], [152, 146], [158.8, 152.4], [170.3, 162.6], [174, 165], [190, 181]];
+const ATLAS_XS = { head: .97, arm: .84, sh: .81, sp: 1, abd: .9, leg: .96 };
+function atlasXY(p, sex) {
+  if (sex !== 'f') return p.m.slice();
+  if (p.f) return p.f.slice();
+  const [x, y] = p.m; let yy = y;
+  for (let i = 1; i < ATLAS_YMAP.length; i++) { const [a, b] = ATLAS_YMAP[i - 1], [c, d] = ATLAS_YMAP[i]; if (y <= c) { yy = b + (y - a) / (c - a) * (d - b); break; } }
+  return [Math.round(x * ATLAS_XS[p.k] * 10) / 10, Math.round(yy * 10) / 10];
+}
 // พิกัดจุดบนหุ่น 3 มิติ (สร้างจาก tools/thai-massage-3d/points.py) m = หุ่นชาย, f = หุ่นหญิง
 const BODY3D = {"m":{"pts":{"skullBase":[217.5,141.5],"neckSide":[212.9,158.1],"spineNeck":[200.0,165.4],"trapMid":[250.6,193.5],"scapTop":[243.7,234.9],"scapMid":[248.3,271.7],"shoulderBack":[282.8,237.2],"scapSide":[266.7,306.2],"lumbar1":[216.6,347.6],"lumbar2":[216.6,375.2],"lumbar3":[216.6,402.8],"spineLow":[200.0,375.2],"flank":[243.7,333.8],"glute":[252.9,481.0],"popliteal":[250.6,648.9],"calf1":[252.0,688.0],"calf2":[252.9,724.8],"calf3":[254.3,780.0],"temple":[167.8,84.5],"browIn":[192.6,88.6],"foreMid":[200.0,71.6],"eyeOut":[175.2,97.4],"eyeball":[185.3,96.4],"throat":[200.0,172.8],"kneeUp":[149.4,609.8],"patella":[149.4,639.7],"kneeIn":[174.2,642.0],"kneeOut":[125.5,642.0],"kneeDown":[149.4,667.3],"shin":[136.5,734.0],"ankleFront":[145.7,828.3],"malleolus":[128.2,844.4],"forearm":[64.8,391.3],"wrist":[51.9,453.4],"palm":[48.2,485.6],"fingerBase":[44.5,508.6],"fingerTip":[39.9,539.0]},"box":{"neck":[149.5,91.0,151.5,231.1],"shoulder":[146.6,112.0,189.6,247.6],"lowback":[144.8,278.6,163.3,257.6],"calf":[199.9,598.2,105.1,232.5],"head":[125.5,29.3,116.9,185.9],"knee":[76.7,561.0,146.3,221.8],"ankle":[64.6,603.7,148.4,304.3],"hand":[-15.5,335.9,135.6,258.4]},"glow":{"bp":["front",200.0,85.4,52],"sprainNew":["front",144.8,835.2,34],"fracture":["front",52.8,453.4,28],"dvt":["back",147.1,715.6,42],"shingles":["back",241.4,283.2,44]}},"f":{"pts":{"skullBase":[217.5,171.0],"neckSide":[212.9,188.4],"spineNeck":[200.0,194.9],"trapMid":[240.5,227.1],"scapTop":[240.5,255.6],"scapMid":[248.3,292.4],"shoulderBack":[267.2,264.8],"scapSide":[258.0,315.4],"lumbar1":[216.6,343.0],"lumbar2":[216.6,370.6],"lumbar3":[216.6,398.2],"spineLow":[200.0,370.6],"flank":[243.7,331.5],"glute":[252.9,476.4],"popliteal":[247.8,648.9],"calf1":[249.7,688.0],"calf2":[250.6,724.8],"calf3":[252.4,780.0],"temple":[168.7,124.0],"browIn":[192.6,124.0],"foreMid":[200.0,113.0],"eyeOut":[175.2,131.4],"eyeball":[185.3,130.5],"throat":[200.0,200.4],"kneeUp":[152.2,609.8],"patella":[152.2,639.7],"kneeIn":[176.1,642.0],"kneeOut":[128.2,642.0],"kneeDown":[152.2,667.3],"shin":[139.3,734.0],"ankleFront":[145.7,828.3],"malleolus":[128.2,844.4],"forearm":[86.8,393.6],"wrist":[75.8,448.8],"palm":[70.3,478.7],"fingerBase":[65.2,500.3],"fingerTip":[59.2,537.1]},"box":{"neck":[152.0,123.0,144.3,217.4],"shoulder":[152.3,147.2,162.7,216.0],"lowback":[145.4,276.9,162.0,254.0],"calf":[197.1,598.2,106.0,232.5],"head":[130.2,74.5,108.2,164.3],"knee":[79.4,561.0,145.5,221.8],"ankle":[64.6,603.7,151.2,304.3],"hand":[5.0,339.4,136.0,251.9]},"glow":{"bp":["front",200.0,117.6,52],"sprainNew":["front",144.8,835.2,34],"fracture":["front",75.8,448.8,28],"dvt":["back",149.4,715.6,42],"shingles":["back",241.4,301.6,44]}}};
 // ---------- หุ่นคน 3 มิติ ----------
@@ -498,7 +598,8 @@ const BODY = (() => {
   for (const k in VIEWS) ORIG.box[k] = VIEWS[k].box.slice();
   let T, renderer, scene, cam, cvs, shadow, av = {}, cur = null, dirty = true, vb = [0, 0, 400, 900];
   let rotY = 0, rotFrom = 0, rotTo = 0, rotT0 = 0, flinchT = 0, lastMood = '', raf = 0, W = 0, H = 0;
-  const tint = { value: 0 }, hairCol = { value: null };
+  const tint = { value: 0 }, hairCol = { value: null }, outC = { value: null }, outK = { value: 0 };
+  const OUTFITS = ['#2f6fb8', '#1f9a86', '#b8344f', '#e0a020', '#8a60d0', '#3f8f48', '#d9622b', '#c2467f'];
 
   function webgl() { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); } catch (e) { return false; } }
   function getThree() {
@@ -550,6 +651,15 @@ const BODY = (() => {
       new T.MeshLambertMaterial({ map: tx.hairC, alphaMap: tx.hairA, alphaTest: .42, side: T.DoubleSide, color: 0xb0b0b0 }),
     ];
     hairShader(mats[1]); hairShader(mats[2]);
+    // แต่งตัว: ย้อมสีเสื้อผ้า (พิกเซลที่ไม่ใช่สีผิว) ตามผู้ป่วยแต่ละคน ผิวและหน้าไม่เปลี่ยน
+    outC.value = new T.Color(0x1f9a86);
+    mats[0].onBeforeCompile = (sh) => {
+      sh.uniforms.uOut = outC; sh.uniforms.uOutK = outK;
+      sh.fragmentShader = 'uniform vec3 uOut;\nuniform float uOutK;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+  float oL = dot(diffuseColor.rgb, vec3(.2126, .7152, .0722));
+  float oSkin = smoothstep(1.1, 1.4, diffuseColor.r / (diffuseColor.g + .002)) * smoothstep(1.04, 1.3, diffuseColor.g / (diffuseColor.b + .002)) * step(.035, oL);
+  diffuseColor.rgb = mix(diffuseColor.rgb, uOut * (.32 + 2.2 * sqrt(oL)), (1. - oSkin) * uOutK * .9);`);
+    };
     const mesh = new T.Mesh(g, mats); mesh.visible = false; mesh.frustumCulled = false;
     scene.add(mesh); av[sex] = mesh;
     if (dbg) B.dbg = { T, scene, av, render: () => { dirty = true; } };
@@ -609,6 +719,7 @@ const BODY = (() => {
     if (!B.on) { B.on = true; document.querySelector('#chart').classList.add('real'); }
     if (cur !== av[sex]) { if (cur) cur.visible = false; cur = av[sex]; cur.visible = true; }
     shadow.visible = true;
+    { let h = 0; const nm = String(c.name || c.sex || 'x'); for (let i = 0; i < nm.length; i++) h = (h * 31 + nm.charCodeAt(i)) >>> 0; outC.value.set(c.outfit || OUTFITS[h % OUTFITS.length]).convertSRGBToLinear(); outK.value = c.outfit === false ? 0 : 1; }
     const gray = c.hair && lum(c.hair) > .3;
     tint.value = gray ? Math.min(.9, .35 + lum(c.hair) * .55) : 0;
     hairCol.value = new T.Color(c.hair || '#222222').convertSRGBToLinear();
@@ -642,7 +753,7 @@ const BODY = (() => {
 })();
 </script>
 <script>
-const VERSION_TEXT = 'เวอร์ชัน 2.0 · อัปเดต 14 ธ.ค. 2569 18:30 น.';
+const VERSION_TEXT = 'เวอร์ชัน 2.1 · อัปเดต 14 ธ.ค. 2569 20:00 น.';
 // ===== หมอนวดไทยจับจุด: ระบบเกม =====
 const $ = (s) => document.querySelector(s);
 const NS = 'http://www.w3.org/2000/svg';
@@ -671,6 +782,7 @@ const sfx = {
   ouch: () => { tone(330, .15, 'square', .06); tone(247, .3, 'square', .05, .1); },
   win: () => { [0, 1, 2, 4, 5, 7].forEach((n, i) => tone(PENTA[n], .7, 'triangle', .13, i * .11)); },
   page: () => tone(PENTA[5], .12, 'sine', .07),
+  gong: () => { tone(98, 2.2, 'sine', .16); tone(147, 1.8, 'sine', .08); tone(392, 1.4, 'triangle', .05, .02); },
 };
 let pressOsc = null;
 function pressHum(on, v = 0) {
@@ -681,7 +793,7 @@ function pressHum(on, v = 0) {
 let ambT = 0;
 function ambience() { // ระนาดเบา ๆ เป็นระยะ
   clearInterval(ambT);
-  ambT = setInterval(() => { if (!save.sound || !AU.ctx || document.hidden) return; const n = PENTA[(Math.random() * 6) | 0] / 2; tone(n, 1.2, 'sine', .035); if (Math.random() < .5) tone(n * 1.5, 1, 'sine', .02, .25); }, 2600);
+  ambT = setInterval(() => { if (!save.sound || !AU.ctx || document.hidden) return; const n = PENTA[(Math.random() * 6) | 0] / 2; tone(n, 1.2, 'sine', .035); if (Math.random() < .5) tone(n * 1.5, 1, 'sine', .02, .25); if (Math.random() < .25) tone(PENTA[0] / 4, 2.6, 'sine', .03); }, 2600);
 }
 
 // ---------- ฉากหลัง: ละอองแสง ----------
@@ -832,6 +944,13 @@ const INFO = {
     <li>คะแนนต่อเนื่องได้คอมโบ ตัดสินใจไม่ปลอดภัยเสียหัวใจ ❤ หมด 3 ดวงต้องเริ่มวันใหม่</li></ol>
     <p>💡 แผนภาพด้านหน้า ข้างขวาของผู้ป่วยจะอยู่ทางซ้ายมือเรา ส่วนด้านหลังข้างขวาจะอยู่ทางขวามือเรา</p>
     <p class="src">หุ่นคน 3 มิติจาก Microsoft Rocketbox Avatar Library (Copyright (c) 2020 Microsoft, ไลเซนส์ MIT) ปรับท่าและจัดตำแหน่งจุดสำหรับเกมนี้ · ถ้าเครื่องไม่รองรับ 3 มิติ เกมจะแสดงแผนภาพแบบภาพวาดแทน</p>`,
+  ref: () => `<h2>แหล่งอ้างอิง</h2>
+    <p style="margin-top:0;font-size:14px"><b>ห้องตำราจุด (${ATLAS.length} จุด)</b> ตำแหน่งจุดทุกจุดตรวจกับเอกสารต้นฉบับ ส่วนข้อความอธิบายตำแหน่งภาษาไทยเป็นการเรียบเรียงเองเพื่อให้เข้าใจง่าย ไม่ใช่คำแปลทางการ</p>
+    <ul class="safe"><li><span>จุด</span><b>WHO Standard Acupuncture Point Locations in the Western Pacific Region</b> องค์การอนามัยโลก สำนักงานภูมิภาคแปซิฟิกตะวันตก (WHO WPRO) กรุงมะนิลา 2008 <a href="${ATLAS_SRC.who.url}" target="_blank" rel="noopener">เปิดต้นฉบับ</a></li>
+    <li><span>ข้อห้าม</span>คำแนะนำข้อห้ามการนวดไทย จากกรมการแพทย์แผนไทยและการแพทย์ทางเลือก (เผยแพร่ผ่าน Thai PBS) <a href="https://www.thaipbs.or.th/news/content/347041" target="_blank" rel="noopener">ดูบทความ</a></li>
+    <li><span>เส้น</span>แนวคิดเส้นประธานสิบ อ้างอิงเอกสารสำนักงานการนวดไทย กรมการแพทย์แผนไทยและการแพทย์ทางเลือก (คู่มือการนวดไทยสำหรับนักกีฬา ภาคผนวกเส้นประธานสิบ) <a href="https://ont.dtam.moph.go.th/images/document/download/download_0010.pdf" target="_blank" rel="noopener">เปิดเอกสาร</a></li>
+    <li><span>หุ่น</span>หุ่นคน 3 มิติ Microsoft Rocketbox Avatar Library (MIT License)</li></ul>
+    <p class="src"><b>ข้อสังเกต:</b> จุดในด่านนวด (เช่น “ใต้สะบัก” “กลางน่อง”) เป็นตำแหน่งตามกายวิภาคโดยประมาณเพื่อการเรียนรู้ ไม่ได้อ้างว่าเป็นจุดสัญญาณของหน่วยงานใด ส่วนจุดในห้องตำราเป็นชื่อและพิกัดแบบสากลของ WHO จุดที่ยืนยันตำแหน่งกับต้นฉบับไม่ได้ไม่ได้นำมาใส่ ผู้เชี่ยวชาญควรตรวจก่อนนำไปใช้สอนจริง</p>`,
   sen: () => `<h2>ตำราเส้นประธานสิบ</h2><p style="margin-top:0;font-size:14px">เส้นประธานสิบเป็นแนวคิดหลักของการนวดไทย เชื่อว่าเป็นทางเดินของลมในร่างกาย ส่วนใหญ่เริ่มรอบสะดือแล้วแยกไปยังอวัยวะต่าง ๆ</p>
     <div class="senlist">${SEN.map((s, i) => `<div class="sen"><b>${i + 1}. ${s.n}</b><em>${s.s}</em><p>${s.d}</p></div>`).join('')}</div>
     <p class="src">สรุปอย่างย่อเพื่อการเรียนรู้ รายละเอียดแนวเส้นแตกต่างกันบ้างตามตำราและสำนัก</p>`,
@@ -881,6 +1000,7 @@ function startDay(d) {
 }
 function quitDay() { pressHum(false); $('#modal').classList.remove('on'); renderDays(); show('days'); }
 $('#quitBtn').onclick = () => {
+  if (window.ATL && ATL.on) return ATL.exit();
   openModal(`<h2>ออกจากวันนี้?</h2><p>ความคืบหน้าของวันนี้จะหายไป</p><div class="ebtns"><button class="btn" id="qNo" style="background:#fff">เล่นต่อ</button><button class="btn pri" id="qYes">ออก</button></div>`);
   $('#qNo').onclick = () => $('#modal').classList.remove('on'); $('#qYes').onclick = quitDay;
 };
@@ -1055,7 +1175,7 @@ function endDay() {
     <div style="font-size:13.5px;color:#7a5a30">คัดกรองปลอดภัย ${safeN}/${G.log.filter(Boolean).length} ราย</div>
     <table class="etab">${G.list.map((k, i) => { const l = G.log[i], c = CASES[k]; return `<tr><td>${l ? (l.safe ? '✅' : '⚠️') : '·'} ${c.name} <small style="color:#9a7a50">${{ ok: 'นวดได้', care: 'ระวัง', no: 'ห้ามนวด' }[c.ans]}</small></td><td>${l ? starStr(l.stars) : '-'}</td></tr>`; }).join('')}</table>
     <div class="ebtns"><button class="btn" id="eAgain">เล่นวันนี้อีกครั้ง</button>${G.day < DAYS.length - 1 && !failed ? '<button class="btn pri" id="eNext">วันถัดไป</button>' : '<button class="btn pri" id="eMenu">กลับหน้าเลือกวัน</button>'}</div>`;
-  show('end'); if (!failed) { FX.rain(st * 30); sfx.win(); } else sfx.bad();
+  show('end'); if (!failed) { FX.rain(st * 30); sfx.win(); sfx.gong(); } else sfx.bad();
   $('#eAgain').onclick = () => startDay(G.day);
   const n = $('#eNext'); if (n) n.onclick = () => startDay(G.day + 1);
   const m = $('#eMenu'); if (m) m.onclick = () => { renderDays(); show('days'); };
@@ -1063,6 +1183,116 @@ function endDay() {
 
 // ทางลัดทดสอบ
 window.TM = { G, startDay, nextPatient, decide: (a) => decide(a, panel.querySelector(`[data-a="${a}"]`)), startMassage, CASES, PTS };
+// ===== ห้องตำราจุด: ดูจุดทั่วตัวบนหุ่น 3 มิติ พร้อมแหล่งอ้างอิง + โหมดทดสอบ =====
+// ใช้เฉพาะจุดใน atlas-data.js ซึ่งยืนยันตำแหน่งกับ WHO (2008) แล้ว
+const ATL = (() => {
+  const A = { on: false, sex: 'm', reg: 'all', view: 'front', sel: null, quiz: null };
+  save.atlas = save.atlas || { best: 0, stars: 0 };
+  const sx = (p, v) => { const [x, y] = atlasXY(p, A.sex); return [200 + (v === 'back' ? -x : x) * 4.6, 872 - y * 4.6]; };
+  const list = () => ATLAS.filter((p) => p.v === A.view && (A.reg === 'all' || p.reg === A.reg));
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const pseudo = () => ({ sex: A.sex, hair: A.sex === 'f' ? '#2a1b14' : '#241810', age: 30 });
+
+  function boxOf(ps) {
+    if (!ps.length) return FULL;
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    ps.forEach((p) => { const [x, y] = sx(p, A.view); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); });
+    const w = Math.max(150, (x1 - x0) * 1.5), h = Math.max(150, (y1 - y0) * 1.5), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const s = Math.max(w, h * .5); // เผื่อสัดส่วนเวที
+    return fitBox([cx - s / 2, cy - Math.max(h, s * 1.1) / 2, s, Math.max(h, s * 1.1)]);
+  }
+  function draw(ps, box, opts = {}) {
+    const r = Math.max(5, box[2] * .034), labs = !opts.blind && box[2] <= 250;
+    gPts.innerHTML = ps.map((p) => { const [x, y] = sx(p, A.view); return `<g class="pt" data-id="${p.id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="hit" r="${r * 1.8}"/><circle class="halo" r="${r}"/><circle class="core" r="${r * .62}" style="--sw:${r * .14}"/>${labs ? `<text class="plab" y="${-r * 1.5}" font-size="${r * 1.25}" text-anchor="middle">${p.id}</text>` : ''}</g>`; }).join('');
+    gPts.querySelectorAll('.pt').forEach((g) => g.addEventListener('pointerdown', (e) => { e.preventDefault(); (opts.onTap || pick)(nearest(e) || g, e); }));
+  }
+  function ripple(g) {
+    const c = document.createElementNS(NS, 'circle'), r = +g.querySelector('.halo').getAttribute('r'), t = g.getAttribute('transform').match(/[-\d.]+/g);
+    c.setAttribute('class', 'ripple'); c.setAttribute('r', r); c.setAttribute('stroke-width', r * .14); c.setAttribute('cx', t[0]); c.setAttribute('cy', t[1]); gFx.appendChild(c); setTimeout(() => c.remove(), 900);
+  }
+  function chime(p) { const i = ATLAS.indexOf(p); tone(PENTA[i % 6] * 1, .5, 'triangle', .13); tone(PENTA[(i % 6) + 2] || 1568, .7, 'sine', .07, .09); }
+
+  // ---------- เข้า-ออก ----------
+  function enter() {
+    if (!BODY.ok) { toast(BODY.state === 'ready' || BODY.state === 'off' || /error|no WebGL/.test(BODY.state || '') ? 'ห้องตำราจุดต้องใช้หุ่น 3 มิติ (เครื่องนี้ใช้ไม่ได้ หรือปิดไว้)' : 'กำลังโหลดหุ่น 3 มิติ… ลองอีกครั้งใน 2-3 วินาทีนะ'); return; }
+    ac(); ambience(); sfx.page(); A.on = true; A.reg = 'all'; A.view = 'front'; A.sel = null; A.quiz = null;
+    $('#game').classList.add('atl'); show('game'); $('#hDay').textContent = 'ห้องตำราจุด'; $('#pcard').classList.add('hide'); gPain.innerHTML = '';
+    G.case = null; BODY.use(pseudo()); BODY.mood('calm'); setView('front'); BODY.view('front', true); track('massage_atlas_open');
+    browse();
+  }
+  function exit() { A.on = false; A.quiz = null; $('#game').classList.remove('atl'); gPts.innerHTML = ''; gFx.innerHTML = ''; zoomTo(FULL, 10); $('#modal').classList.remove('on'); sfx.page(); show('title'); }
+
+  // ---------- โหมดดูตำรา ----------
+  function browse() {
+    A.quiz = null; A.sel = null;
+    let ps = list(); if (!ps.length && A.reg !== 'all') { A.view = A.view === 'front' ? 'back' : 'front'; setView(A.view); ps = list(); }
+    const box = boxOf(ps); zoomTo(box, 650); draw(ps, box); gFx.innerHTML = '';
+    const cnt = ATLAS.filter((p) => p.v === A.view).length;
+    setPanel(`<div class="atl-bar"><div class="seg">${['m', 'f'].map((s) => `<button data-sex="${s}" class="${A.sex === s ? 'on' : ''}">${s === 'm' ? 'ชาย' : 'หญิง'}</button>`).join('')}</div>
+      <button class="flip" id="atlFlip">↻ ${A.view === 'front' ? 'ดูด้านหลัง' : 'ดูด้านหน้า'}</button></div>
+      <div class="atl-chips"><button data-reg="all" class="${A.reg === 'all' ? 'on' : ''}">ทั้งตัว</button>${Object.entries(ATLAS_REG).map(([k, [n, e]]) => `<button data-reg="${k}" class="${A.reg === k ? 'on' : ''}">${e} ${n}</button>`).join('')}</div>
+      <div class="atl-info" id="atlInfo"><p class="hintp">แตะจุดเรืองแสงบนตัวผู้ป่วยเพื่ออ่านตำแหน่ง · ด้าน${A.view === 'front' ? 'หน้า' : 'หลัง'}มี ${cnt} จุด</p></div>
+      <div class="atl-foot"><button class="btn pri" id="atlQuiz">🎯 ทดสอบจุด</button><button class="btn" id="atlRef">📚 แหล่งอ้างอิง</button></div>`);
+    panel.querySelectorAll('[data-sex]').forEach((b) => b.onclick = () => { A.sex = b.dataset.sex; sfx.page(); BODY.use(pseudo()); BODY.view(A.view, true); browse(); });
+    panel.querySelectorAll('[data-reg]').forEach((b) => b.onclick = () => { A.reg = b.dataset.reg; sfx.page(); browse(); });
+    $('#atlFlip').onclick = () => { A.view = A.view === 'front' ? 'back' : 'front'; whoosh(); setView(A.view); browse(); };
+    $('#atlQuiz').onclick = startQuiz; $('#atlRef').onclick = () => openModal(INFO.ref());
+  }
+  function pick(g) {
+    const p = ATLAS.find((q) => q.id === g.dataset.id); A.sel = p;
+    gPts.querySelectorAll('.pt').forEach((e) => e.classList.toggle('sel', e === g)); ripple(g); chime(p);
+    const r = g.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 10, .6);
+    $('#atlInfo').innerHTML = `<div class="atl-card"><div class="code">${p.id}</div><div class="nm"><b>${esc(p.th)}</b><small>${esc(p.py)} · ${ATLAS_REG[p.reg][0]}</small></div></div>
+      <p class="desc">📍 ${esc(p.loc)}</p>${p.warn ? `<p class="warn">⚠ ${esc(p.warn)}</p>` : ''}
+      <div class="refchip">อ้างอิง: ${ATLAS_SRC.who.short} <a href="${ATLAS_SRC.who.url}" target="_blank" rel="noopener">ดูต้นฉบับ</a></div>`;
+  }
+  function whoosh() { const c = save.sound && ac(); if (!c) return; [330, 440, 587].forEach((f, i) => tone(f, .25, 'sine', .05, i * .05)); }
+
+  // ---------- โหมดทดสอบ ----------
+  function startQuiz() {
+    const pool = ATLAS.filter((p) => !p.warn).sort(() => Math.random() - .5).slice(0, 8);
+    A.quiz = { q: pool, i: 0, score: 0, ok: 0, combo: 0, miss: [] }; track('massage_atlas_quiz'); nextQ();
+  }
+  function nextQ() {
+    const Q = A.quiz; if (Q.i >= Q.q.length) return endQuiz();
+    const p = Q.q[Q.i]; Q.tries = 0; A.view = p.v; setView(p.v); BODY.view(p.v);
+    let cand = ATLAS.filter((x) => x.v === p.v && x.reg === p.reg); if (cand.length < 3) cand = ATLAS.filter((x) => x.v === p.v);
+    A.reg = 'all'; const box = boxOf(cand); zoomTo(box, 650); draw(cand, box, { blind: true, onTap: answer });
+    setPanel(`<div class="step"><span>ข้อ ${Q.i + 1} / ${Q.q.length}</span><span>คะแนน ${Q.score}${Q.combo >= 2 ? ` · คอมโบ x${Q.combo}` : ''}</span></div>
+      <div class="atl-card"><div class="code q">${p.id}</div><div class="nm"><b>${esc(p.th)}</b><small>${esc(p.py)}</small></div></div>
+      <p class="desc">📍 ${esc(p.loc)}</p><div class="gnote" id="qNote">แตะจุดที่ตรงกับคำบอกตำแหน่งบนตัวผู้ป่วย</div>
+      <div class="atl-foot"><button class="btn" id="qStop">เลิกทดสอบ</button></div>`);
+    $('#qStop').onclick = () => { sfx.page(); browse(); };
+  }
+  function answer(g) {
+    const Q = A.quiz, p = Q.q[Q.i]; if (Q.lock) return; ripple(g);
+    if (g.dataset.id === p.id) {
+      Q.lock = 1; const pts = Q.tries === 0 ? 100 + Math.min(Q.combo, 5) * 20 : 40; Q.score += pts; Q.ok++; Q.combo = Q.tries === 0 ? Q.combo + 1 : 0;
+      g.classList.add('done'); chime(p); sfx.good(); const r = g.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 22);
+      toast(`ถูกต้อง! ${p.id} ${p.th} +${pts}`, 1100); setTimeout(() => { Q.lock = 0; Q.i++; nextQ(); }, 1250);
+    } else {
+      Q.tries++; Q.combo = 0; g.classList.add('bad'); sfx.bad(); const o = ATLAS.find((x) => x.id === g.dataset.id);
+      if (Q.tries >= 2) { Q.lock = 1; Q.miss.push(p); gPts.querySelector(`[data-id="${p.id}"]`).classList.add('hint'); toast(`จุดที่ถูกคือ ${p.id} ${p.th}`, 1800); setTimeout(() => { Q.lock = 0; Q.i++; nextQ(); }, 2100); }
+      else { toast(`ยังไม่ใช่ นั่นคือ ${o ? o.th : 'จุดอื่น'} ลองอีกครั้ง`, 1400); setTimeout(() => g.classList.remove('bad'), 600); }
+    }
+  }
+  function endQuiz() {
+    const Q = A.quiz, st = Q.ok >= 7 ? 3 : Q.ok >= 5 ? 2 : 1, nb = Q.score > save.atlas.best;
+    save.atlas = { best: Math.max(save.atlas.best, Q.score), stars: Math.max(save.atlas.stars, st) }; persist(); track('massage_atlas_quiz_end', { ok: Q.ok, score: Q.score });
+    gPts.innerHTML = ''; zoomTo(FULL, 600); sfx.win(); FX.rain(st * 25);
+    setPanel(`<h3>จบการทดสอบ · ถูก ${Q.ok}/${Q.q.length} ข้อ</h3><div class="stars" style="font-size:26px">${starStr(st)}</div>
+      <p class="desc">คะแนน <b>${Q.score}</b>${nb ? ' · สถิติใหม่!' : ` · สถิติสูงสุด ${save.atlas.best}`}</p>
+      ${Q.miss.length ? `<p class="desc">ลองทบทวน: ${Q.miss.map((p) => `${p.id} ${esc(p.th)}`).join(', ')}</p>` : '<p class="desc">แม่นทุกจุดเลย 🎉</p>'}
+      <div class="refchip">ตำแหน่งจุดอ้างอิง ${ATLAS_SRC.who.short}</div>
+      <div class="atl-foot"><button class="btn pri" id="qAgain">ทดสอบอีกครั้ง</button><button class="btn" id="qBack">กลับห้องตำรา</button></div>`);
+    $('#qAgain').onclick = startQuiz; $('#qBack').onclick = () => { sfx.page(); browse(); };
+  }
+
+  A.enter = enter; A.exit = exit; A.draw = draw;
+  return A;
+})();
+window.ATL = ATL;
+$('#atlasBtn').onclick = ATL.enter;
 </script>
 </body>
 </html>

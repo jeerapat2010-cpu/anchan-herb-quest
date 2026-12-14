@@ -37,10 +37,12 @@
     <p class="tag">คัดกรองให้ปลอดภัย · กดจุดให้แม่น · ลงน้ำหนักให้พอดี</p>
     <div class="tbtns">
       <button id="playBtn" class="pri">เริ่มฝึกงาน</button>
+      <button id="atlasBtn" class="atlb">📖 ห้องตำราจุดทั่วตัว <small>อ้างอิง WHO · ทดสอบจุด</small></button>
       <div class="row">
         <button data-open="how">วิธีเล่น</button>
         <button data-open="sen">ตำราเส้นประธานสิบ</button>
         <button data-open="safe">ข้อห้ามนวด</button>
+        <button data-open="ref">แหล่งอ้างอิง</button>
       </div>
     </div>
     <p class="note">เกมเพื่อการเรียนรู้เบื้องต้น ไม่ใช่การรักษาแทนแพทย์แผนไทย ตำแหน่งจุดในเกมปรับให้เล่นง่าย การนวดจริงควรรับบริการจากผู้ที่ผ่านการอบรมตามหลักสูตร</p>
@@ -88,12 +90,14 @@
 <!-- @three-offline -->
 <script>
 <!-- @inline-js src/thai-massage/data.js -->
+<!-- @inline-js src/thai-massage/atlas-data.js -->
 <!-- @inline-js src/thai-massage/body3d-data.js -->
 <!-- @inline-js src/thai-massage/body3d.js -->
 </script>
 <script>
 const VERSION_TEXT = '<!-- @version -->';
 <!-- @inline-js src/thai-massage/game.js -->
+<!-- @inline-js src/thai-massage/atlas.js -->
 </script>
 </body>
 </html>

@@ -26,6 +26,7 @@ const sfx = {
   ouch: () => { tone(330, .15, 'square', .06); tone(247, .3, 'square', .05, .1); },
   win: () => { [0, 1, 2, 4, 5, 7].forEach((n, i) => tone(PENTA[n], .7, 'triangle', .13, i * .11)); },
   page: () => tone(PENTA[5], .12, 'sine', .07),
+  gong: () => { tone(98, 2.2, 'sine', .16); tone(147, 1.8, 'sine', .08); tone(392, 1.4, 'triangle', .05, .02); },
 };
 let pressOsc = null;
 function pressHum(on, v = 0) {
@@ -36,7 +37,7 @@ function pressHum(on, v = 0) {
 let ambT = 0;
 function ambience() { // ระนาดเบา ๆ เป็นระยะ
   clearInterval(ambT);
-  ambT = setInterval(() => { if (!save.sound || !AU.ctx || document.hidden) return; const n = PENTA[(Math.random() * 6) | 0] / 2; tone(n, 1.2, 'sine', .035); if (Math.random() < .5) tone(n * 1.5, 1, 'sine', .02, .25); }, 2600);
+  ambT = setInterval(() => { if (!save.sound || !AU.ctx || document.hidden) return; const n = PENTA[(Math.random() * 6) | 0] / 2; tone(n, 1.2, 'sine', .035); if (Math.random() < .5) tone(n * 1.5, 1, 'sine', .02, .25); if (Math.random() < .25) tone(PENTA[0] / 4, 2.6, 'sine', .03); }, 2600);
 }
 
 // ---------- ฉากหลัง: ละอองแสง ----------
@@ -187,6 +188,13 @@ const INFO = {
     <li>คะแนนต่อเนื่องได้คอมโบ ตัดสินใจไม่ปลอดภัยเสียหัวใจ ❤ หมด 3 ดวงต้องเริ่มวันใหม่</li></ol>
     <p>💡 แผนภาพด้านหน้า ข้างขวาของผู้ป่วยจะอยู่ทางซ้ายมือเรา ส่วนด้านหลังข้างขวาจะอยู่ทางขวามือเรา</p>
     <p class="src">หุ่นคน 3 มิติจาก Microsoft Rocketbox Avatar Library (Copyright (c) 2020 Microsoft, ไลเซนส์ MIT) ปรับท่าและจัดตำแหน่งจุดสำหรับเกมนี้ · ถ้าเครื่องไม่รองรับ 3 มิติ เกมจะแสดงแผนภาพแบบภาพวาดแทน</p>`,
+  ref: () => `<h2>แหล่งอ้างอิง</h2>
+    <p style="margin-top:0;font-size:14px"><b>ห้องตำราจุด (${ATLAS.length} จุด)</b> ตำแหน่งจุดทุกจุดตรวจกับเอกสารต้นฉบับ ส่วนข้อความอธิบายตำแหน่งภาษาไทยเป็นการเรียบเรียงเองเพื่อให้เข้าใจง่าย ไม่ใช่คำแปลทางการ</p>
+    <ul class="safe"><li><span>จุด</span><b>WHO Standard Acupuncture Point Locations in the Western Pacific Region</b> องค์การอนามัยโลก สำนักงานภูมิภาคแปซิฟิกตะวันตก (WHO WPRO) กรุงมะนิลา 2008 <a href="${ATLAS_SRC.who.url}" target="_blank" rel="noopener">เปิดต้นฉบับ</a></li>
+    <li><span>ข้อห้าม</span>คำแนะนำข้อห้ามการนวดไทย จากกรมการแพทย์แผนไทยและการแพทย์ทางเลือก (เผยแพร่ผ่าน Thai PBS) <a href="https://www.thaipbs.or.th/news/content/347041" target="_blank" rel="noopener">ดูบทความ</a></li>
+    <li><span>เส้น</span>แนวคิดเส้นประธานสิบ อ้างอิงเอกสารสำนักงานการนวดไทย กรมการแพทย์แผนไทยและการแพทย์ทางเลือก (คู่มือการนวดไทยสำหรับนักกีฬา ภาคผนวกเส้นประธานสิบ) <a href="https://ont.dtam.moph.go.th/images/document/download/download_0010.pdf" target="_blank" rel="noopener">เปิดเอกสาร</a></li>
+    <li><span>หุ่น</span>หุ่นคน 3 มิติ Microsoft Rocketbox Avatar Library (MIT License)</li></ul>
+    <p class="src"><b>ข้อสังเกต:</b> จุดในด่านนวด (เช่น “ใต้สะบัก” “กลางน่อง”) เป็นตำแหน่งตามกายวิภาคโดยประมาณเพื่อการเรียนรู้ ไม่ได้อ้างว่าเป็นจุดสัญญาณของหน่วยงานใด ส่วนจุดในห้องตำราเป็นชื่อและพิกัดแบบสากลของ WHO จุดที่ยืนยันตำแหน่งกับต้นฉบับไม่ได้ไม่ได้นำมาใส่ ผู้เชี่ยวชาญควรตรวจก่อนนำไปใช้สอนจริง</p>`,
   sen: () => `<h2>ตำราเส้นประธานสิบ</h2><p style="margin-top:0;font-size:14px">เส้นประธานสิบเป็นแนวคิดหลักของการนวดไทย เชื่อว่าเป็นทางเดินของลมในร่างกาย ส่วนใหญ่เริ่มรอบสะดือแล้วแยกไปยังอวัยวะต่าง ๆ</p>
     <div class="senlist">${SEN.map((s, i) => `<div class="sen"><b>${i + 1}. ${s.n}</b><em>${s.s}</em><p>${s.d}</p></div>`).join('')}</div>
     <p class="src">สรุปอย่างย่อเพื่อการเรียนรู้ รายละเอียดแนวเส้นแตกต่างกันบ้างตามตำราและสำนัก</p>`,
@@ -236,6 +244,7 @@ function startDay(d) {
 }
 function quitDay() { pressHum(false); $('#modal').classList.remove('on'); renderDays(); show('days'); }
 $('#quitBtn').onclick = () => {
+  if (window.ATL && ATL.on) return ATL.exit();
   openModal(`<h2>ออกจากวันนี้?</h2><p>ความคืบหน้าของวันนี้จะหายไป</p><div class="ebtns"><button class="btn" id="qNo" style="background:#fff">เล่นต่อ</button><button class="btn pri" id="qYes">ออก</button></div>`);
   $('#qNo').onclick = () => $('#modal').classList.remove('on'); $('#qYes').onclick = quitDay;
 };
@@ -410,7 +419,7 @@ function endDay() {
     <div style="font-size:13.5px;color:#7a5a30">คัดกรองปลอดภัย ${safeN}/${G.log.filter(Boolean).length} ราย</div>
     <table class="etab">${G.list.map((k, i) => { const l = G.log[i], c = CASES[k]; return `<tr><td>${l ? (l.safe ? '✅' : '⚠️') : '·'} ${c.name} <small style="color:#9a7a50">${{ ok: 'นวดได้', care: 'ระวัง', no: 'ห้ามนวด' }[c.ans]}</small></td><td>${l ? starStr(l.stars) : '-'}</td></tr>`; }).join('')}</table>
     <div class="ebtns"><button class="btn" id="eAgain">เล่นวันนี้อีกครั้ง</button>${G.day < DAYS.length - 1 && !failed ? '<button class="btn pri" id="eNext">วันถัดไป</button>' : '<button class="btn pri" id="eMenu">กลับหน้าเลือกวัน</button>'}</div>`;
-  show('end'); if (!failed) { FX.rain(st * 30); sfx.win(); } else sfx.bad();
+  show('end'); if (!failed) { FX.rain(st * 30); sfx.win(); sfx.gong(); } else sfx.bad();
   $('#eAgain').onclick = () => startDay(G.day);
   const n = $('#eNext'); if (n) n.onclick = () => startDay(G.day + 1);
   const m = $('#eMenu'); if (m) m.onclick = () => { renderDays(); show('days'); };
