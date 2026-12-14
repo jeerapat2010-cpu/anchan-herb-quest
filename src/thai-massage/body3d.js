@@ -53,7 +53,7 @@ const BODY = (() => {
         // ผมสีเข้ม: ไม่ให้เงาวาว (roughness = 1) และย้อมสีผมหงอกตามผู้ป่วย
         sh.fragmentShader = 'uniform float uTint;\nuniform vec3 uHair;\nvarying float vHair;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
   float hairL = dot(diffuseColor.rgb, vec3(.2126, .7152, .0722)), hairK = vHair * smoothstep(.1, .025, hairL);
-  diffuseColor.rgb = mix(diffuseColor.rgb, uHair * (.34 + 2. * hairL), uTint * hairK);`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n  roughnessFactor = mix(roughnessFactor, 1., hairK);');
+  diffuseColor.rgb = mix(diffuseColor.rgb, uHair * (.4 + 1.1 * hairL), uTint * hairK);`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n  roughnessFactor = mix(roughnessFactor, 1., hairK);');
       };
     };
     const skin = { roughness: .62, metalness: 0, normalScale: new T.Vector2(.7, .7) };
