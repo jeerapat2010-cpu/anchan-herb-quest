@@ -7,13 +7,14 @@ const HK=Object.keys(HERBS);
 const QG=GAME_DATA.quests.garden;
 const QB=GAME_DATA.quests.beach;
 const QM=GAME_DATA.quests.mountain;
+const QC=GAME_DATA.quests.city;
 const STORY=GAME_DATA.story||{};
-const CH=[{id:'garden',name:'สวนสมุนไพรยามเย็น',theme:'garden',levels:QG,col:'#4f9e3c',music:'field'},{id:'beach',name:'ชายหาดตะวันจ้า',theme:'beach',levels:QB,col:'#2fb0c4',music:'field'},{id:'mountain',name:'ภูเขาเมฆหมอก',theme:'mountain',levels:QM,col:'#6a7fb8',music:'mountain',time:110}];
+const CH=[{id:'garden',name:'สวนสมุนไพรยามเย็น',theme:'garden',levels:QG,col:'#4f9e3c',music:'field'},{id:'beach',name:'ชายหาดตะวันจ้า',theme:'beach',levels:QB,col:'#2fb0c4',music:'field'},{id:'mountain',name:'ภูเขาเมฆหมอก',theme:'mountain',levels:QM,col:'#6a7fb8',music:'mountain',time:110},{id:'city',name:'เมืองสมุนไพรตลาดทอง',theme:'city',levels:QC,col:'#d9893a',music:'city',time:105}];
 const LESSONS=GAME_DATA.lessons;
 const SKILLS={shot:{name:'ลูกยาสมุนไพร',key:'J',cd:.4,desc:'ยิงลูกยาเรืองแสงเล็งเป้าอัตโนมัติ กด J หรือปุ่มลูกยา',bg:'radial-gradient(circle at 35% 30%,#9de27a,#3f9a3a)'},
  press:{name:'ประคบร้อน',key:'K',cd:5,desc:'ปล่อยคลื่นความร้อนสมุนไพรรอบตัว กระแทกศัตรูรอบด้าน กด K หรือปุ่มประคบ',bg:'radial-gradient(circle at 35% 30%,#ffcf6b,#d9772a)'},
  guard:{name:'ม่านใบบัว',key:'L',cd:18,desc:'กางม่านพลังใบบัวป้องกันทุกการโจมตี 4 วินาที และฟื้นพลังใจ 1 ดวง กด L หรือปุ่มม่านบัว',bg:'radial-gradient(circle at 35% 30%,#9fe8f0,#2f8fa8)'}};
-const NODES=[{type:'lesson',i:0},{type:'ch',i:0},{type:'lesson',i:1},{type:'ch',i:1},{type:'lesson',i:2},{type:'ch',i:2},{type:'soon',t:'เมืองสมุนไพร',d:'ตลาดยาและร้านค้า ระวังพ่อค้ายาเถื่อนโฆษณาเกินจริง'},{type:'soon',t:'โรงเรียนนวดไทย',d:'เรียนท่านวดและสกิลใหม่ ต่อสู้อสูรออฟฟิศซินโดรม'},{type:'soon',t:'หอคอยราชันโรคา',d:'ศึกสุดท้ายกับราชันโรคา และตามหาแม่ของอัญชัน'}];
+const NODES=[{type:'lesson',i:0},{type:'ch',i:0},{type:'lesson',i:1},{type:'ch',i:1},{type:'lesson',i:2},{type:'ch',i:2},{type:'ch',i:3},{type:'soon',t:'โรงเรียนนวดไทย',d:'เรียนท่านวดและสกิลใหม่ ต่อสู้อสูรออฟฟิศซินโดรม'},{type:'soon',t:'หอคอยราชันโรคา',d:'ศึกสุดท้ายกับราชันโรคา และตามหาแม่ของอัญชัน'}];
 const DIFF={easy:{name:'ง่าย',foeN:.7,spd:.85,time:1.3,boss:.7,hp:1,wrong:5,spit:0},normal:{name:'ปกติ',foeN:1,spd:1,time:1,boss:1,hp:0,wrong:8,spit:0},hard:{name:'ยาก',foeN:1.4,spd:1.18,time:.82,boss:1.35,hp:0,wrong:12,spit:.35,wrongHeart:true}};
 let diff=(()=>{try{return localStorage.getItem('anchan-diff')}catch(e){}})();if(!DIFF[diff])diff='normal';
 const DF=()=>DIFF[diff];
@@ -102,6 +103,7 @@ const uT={value:0};
 const TH={
  garden:{sky:['#45459a','#f79e80','#ffd199'],sun:[-1,.32,-.7],sunC:'#ffc98f',sunI:1.05,hemi:['#ffe0c8','#4c6b3c',.78],fog:'#f4c08e',sea:'#5b8fae',seaDeep:'#2d5f8a',seaShallow:'#6fb4c4',cloud:'#ffd9c0',ground:'#71ad49',hue:[80,115],edge:'#e8d2a0',pond:{x:-15,z:12,r:6.2,c:'#3f8aa3'},roof:['#b8322a','#cf4a32'],palm:.3,flowers:1,grass:1,ff:1,land:'#78b24f',far:{type:'hills',c:'#3f6a5a'},mist:.25},
  beach:{sky:['#2f7fd8','#8fcdf2','#e6f6ff'],sun:[.45,.85,-.35],sunC:'#fff0d0',sunI:.9,hemi:['#e8f4ff','#b89a66',.62],fog:'#cfeaf7',sea:'#2fb0c4',seaDeep:'#127fb4',seaShallow:'#58e0d4',cloud:'#ffffff',ground:'#dcc08a',hue:[38,55],edge:'#f6e7c0',pond:{x:15,z:-12,r:6.5,c:'#3fd0d0'},roof:['#2f7fa8','#3f9ac0'],palm:.85,flowers:.3,grass:.45,ff:.25,land:'#e8d29a',far:{type:'isles',c:'#2f6a5a'},mist:0},
+ city:{sky:['#3b6fc4','#ffd9a0','#fff1d6'],sun:[.3,.7,-.6],sunC:'#fff0c8',sunI:1,hemi:['#fff0d8','#8a7a5a',.7],fog:'#f6e3c0',sea:'#4f9fb8',seaDeep:'#2a6f94',seaShallow:'#6fc4c4',cloud:'#fff6e6',ground:'#a3a86a',hue:[60,90],edge:'#e2cfa0',pond:{x:15,z:12,r:5,c:'#4aa0b8'},roof:['#c4402e','#d9632f'],palm:0,flowers:.4,grass:.35,ff:.5,land:'#b0b070',far:{type:'hills',c:'#5a7a5a'},mist:.2},
  mountain:{sky:['#34508e','#9fb8dc','#eef3f8'],sun:[.55,.5,.45],sunC:'#ffeed6',sunI:.82,hemi:['#dfe8fb','#4a5a46',.58],fog:'#dde5ef',sea:'#d6dfeb',seaDeep:'#b4c4dc',seaShallow:'#f6f8fc',cloud:'#ffffff',ground:'#557d44',hue:[90,140],edge:'#b3ad9f',pond:{x:-14,z:-13,r:5.4,c:'#5fa8c8'},roof:['#4a3a7a','#5e4a92'],palm:0,pine:.7,flowers:.5,grass:.8,ff:.7,land:'#7aa060',far:{type:'peaks',c:'#55648f'},mist:1}};
 let world=new THREE.Group();scene.add(world);
 let OBST=[],TREES=[],POND={x:0,z:0,r:1},curTheme=null,potLiquid,potGlow,potBeam,ffGeo,ffPos,ffBase=[],FF=0;
@@ -139,6 +141,14 @@ function buildWorld(name){seaU.sd.value=sunDir;if(curTheme===name)return;curThem
  else if(name==='mountain'){const rk=F('#8d877c'),rk2=F('#a49d90'),moss=M('#5b8a45');
   for(let i=0;i<9;i++){const a=i/9*Math.PI*2+rnd(-.2,.2),r=rnd(33,42),x=Math.cos(a)*r,z=Math.sin(a)*r;if(!okSpot(x,z,2.5))continue;const pl=new THREE.Group();pl.position.set(x,0,z);let y=0;const n=2+Math.floor(rnd(0,3));for(let k=0;k<n;k++){const sz=rnd(1.3,2)*(1-k*.18);const b=mesh(new THREE.DodecahedronGeometry(sz,0),k%2?rk2:rk,rnd(-.2,.2),y+sz*.8,rnd(-.2,.2));b.scale.y=1.25;b.rotation.set(rnd(0,3),rnd(0,3),0);pl.add(b);y+=sz*1.7}pl.add(mesh(blobGeo(.7),moss,0,y+.1,0));W.add(pl);OBST.push({x,z,r:1.8})}
   for(let i=0;i<6;i++){const a=rnd(0,7),r=rnd(14,40),x=Math.cos(a)*r,z=Math.sin(a)*r;if(!okSpot(x,z,1.5))continue;const c=new THREE.Group();c.position.set(x,0,z);let y=0;for(let k=0;k<4;k++){const sz=.55-k*.1;c.add(mesh(new THREE.DodecahedronGeometry(sz,0),rk2,rnd(-.05,.05),y+sz*.7,rnd(-.05,.05)));y+=sz*1.3}W.add(c);OBST.push({x,z,r:.6})}}
+ else if(name==='city'){const awn=['#e4572e','#f2b134','#3fa7a0','#8e5bd0','#d94f86'],wd=M('#8a5a34'),crate=M('#b58a52'),goods=['#3f9a3a','#ef8a12','#c9b23a','#5cc04a','#e8a317'];
+  for(let i=0;i<10;i++){const a=i/10*Math.PI*2+rnd(-.12,.12),r=rnd(30,40),x=Math.cos(a)*r,z=Math.sin(a)*r;if(!okSpot(x,z,2.6))continue;const st=new THREE.Group();st.position.set(x,0,z);st.rotation.y=Math.atan2(-x,-z);
+   st.add(mesh(new THREE.BoxGeometry(3,1,1.2),wd,0,.5,0));
+   for(const px of [-1.5,1.5]){st.add(mesh(new THREE.CylinderGeometry(.07,.07,2.6,6),wd,px,1.3,-.5));st.add(mesh(new THREE.CylinderGeometry(.07,.07,2.3,6),wd,px,1.15,.55))}
+   const rf=mesh(new THREE.BoxGeometry(3.4,.1,1.9),M(awn[i%awn.length]),0,2.55,0);rf.rotation.x=.18;st.add(rf);
+   for(let k=0;k<5;k++)st.add(mesh(new THREE.SphereGeometry(.2,8,6),M(goods[(i+k)%goods.length]),-1.1+k*.55,1.15,0));
+   W.add(st);OBST.push({x,z,r:1.9})}
+  for(let i=0;i<10;i++){const a=rnd(0,7),r=rnd(12,40),x=Math.cos(a)*r,z=Math.sin(a)*r;if(!okSpot(x,z,1.2))continue;const c=mesh(new THREE.BoxGeometry(.9,.8,.9),crate,x,.4,z);c.rotation.y=rnd(0,3);W.add(c);OBST.push({x,z,r:.7});if(Math.random()<.5){const c2=mesh(new THREE.BoxGeometry(.6,.6,.6),crate,x+.1,1.1,z);c2.rotation.y=rnd(0,3);W.add(c2)}}}
  else{const starM=M('#ff8a5c'),shellM=M('#ffd6e0');for(let i=0;i<26;i++){const a=rnd(0,7),r=rnd(38,44.5),x=Math.cos(a)*r,z=Math.sin(a)*r;
    if(i%2){const st=new THREE.Group();st.position.set(x,.05,z);for(let k=0;k<5;k++){const b=mesh(new THREE.BoxGeometry(.12,.06,.45),starM,0,0,0,false);b.position.set(Math.sin(k*1.257)*.2,0,Math.cos(k*1.257)*.2);b.rotation.y=k*1.257;st.add(b)}W.add(st)}
    else{const sh=mesh(new THREE.ConeGeometry(.22,.4,7),shellM,x,.15,z);sh.rotation.set(1.3,rnd(0,7),0);W.add(sh)}}
@@ -354,6 +364,7 @@ const deg=(root,sc,i)=>root+sc[((i%5)+5)%5]+12*Math.floor(i/5);
 const TRACKS={
  title:{bpm:70,sc:SC_MAJ,prog:[62,58,60,57],str:.05,tk:[.55,0,0,0,.28,0,0,.2],lead:'flute',leadV:.09,bass:.09,drum:0,mel:[4,5,6,5,4,2,3,4, 2,3,4,3,2,0,1,2]},
  field:{bpm:104,sc:SC_MAJ,prog:[60,57,53,55],str:.018,lead:'triangle',leadV:.06,bass:.11,drum:1,mel:[0,2,4,2,5,4,2,1, 2,4,5,7,6,4,5,4]},
+ city:{bpm:112,sc:SC_MAJ,prog:[60,55,57,53],str:.025,tk:[.5,0,.3,0,.45,0,.3,.2],lead:'triangle',leadV:.065,bass:.11,drum:1,mel:[4,5,7,5,4,2,4,5, 7,9,7,5,4,2,0,2]},
  mountain:{bpm:92,sc:SC_MIN,prog:[62,58,60,57],str:.04,tk:[.6,0,0,.3,.45,0,.3,0],lead:'flute',leadV:.075,bass:.1,drum:3,mel:[0,2,3,4,3,2,0,-1, 2,3,4,6,5,4,3,2]},
  boss:{bpm:148,sc:SC_MIN,prog:[57,53,55,52],str:.035,tk:[.75,0,.35,0,.7,.3,.45,.3],br:.06,lead:'square',leadV:.03,bass:.13,drum:2,mel:[0,2,3,4,3,2,4,5, 7,5,4,3,4,2,3,0]},
  calm:{bpm:80,sc:SC_MAJ,prog:[60,65,62,67],str:.032,lead:'flute',leadV:.06,bass:.07,drum:0,mel:[2,4,5,4,2,1,2,0, 4,5,7,5,4,2,4,2]},
@@ -527,7 +538,7 @@ function showIntroCard(){const q=Q();state='intro';hudShow(false);document.body.
  const sk=SAVE.skills.map(s=>`${SKILLS[s].name} (${SKILLS[s].key})`).join(' · ');
  $('#iNote').textContent=(q.boss?'':`เก็บผิดต้นจะเสียเวลา ${wrongSec()} วินาที${DF().wrongHeart?' และเสียพลังใจ 1 ดวง':''} เก็บครบแล้วกลับไปปรุงยาที่หม้อยาในศาลา `)+(sk?`สกิลที่มี: ${sk} กระโดดเหยียบศัตรูก็ได้`:'ยังไม่มีสกิลโจมตี ใช้การกระโดดเหยียบศัตรูแทน')+` · ความยาก${DF().name}`;
  $('#iGo').textContent=q.boss?'เข้าสู่การต่อสู้':'ออกเดินทาง';showOv('#intro');setTimeout(()=>$('#iGo').focus(),50)}
-const wrongSec=()=>DF().wrong+(C().id==='mountain'?4:0);
+const wrongSec=()=>DF().wrong+(C().id==='mountain'||C().id==='city'?4:0);
 $('#iGo').onclick=()=>{if(!SAVE.wp){SAVE.wp=1;save();showWeapon(()=>$('#iGo').onclick());return}gaEvent('level_start',{chapter:C().id,level:li+1,boss:!!Q().boss,difficulty:diff});hideAll();setupLevel();state='play';document.body.classList.add('playing');hudShow(true);setMusic(Q().boss?'boss':C().music||'field');
  if(Q().boss){sfx.roar();sting('boss');toast(`${Q().foe[0]} ปรากฏตัวแล้ว!`,true)}else toast(Q().riddle?'อ่านปริศนาที่มุมซ้ายบน แล้วหาสมุนไพรให้ตรงลักษณะ':'มองหาลำแสงสมุนไพร เดินเข้าไปเพื่อเก็บ')};
 function clearShots(){shots.forEach(s=>scene.remove(s.m));shots.length=0;drops.forEach(s=>scene.remove(s.m));drops.length=0;waves.forEach(w=>scene.remove(w.m));waves.length=0;quakes.forEach(w=>scene.remove(w.m));quakes.length=0}
