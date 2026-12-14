@@ -44,3 +44,20 @@ for (const [name, offline] of [['index.html', false], ['anchan-offline.html', tr
   if (!offline) console.log(ga4 ? `GA4: ${ga4}` : 'GA4: ยังไม่ได้ตั้งค่า (src/config.json)');
   console.log(`dist/${name}  ${(html.length / 1024).toFixed(1)} KB`);
 }
+
+// ฉากทดลองแยก (ไม่กระทบเกมหลัก): src/preview-iso/index.html -> dist/preview-iso/index.html
+const pv = config.preview || {};
+const pvText = `ฉากทดลอง ${pv.version || '0.1'} · อัปเดต ${new Date(pv.updated || Date.now()).toLocaleString('th-TH', { timeZone: 'Asia/Bangkok', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })} น.`;
+const pvHerbs = JSON.stringify(Object.fromEntries(['fa', 'kamin', 'takrai', 'aloe', 'plai'].map((k) => [k, gameHerbs[k]])));
+mkdirSync(join(root, 'dist', 'preview-iso'), { recursive: true });
+for (const [name, offline] of [['index.html', false], ['offline.html', true]]) {
+  const three = offline ? `<script>${read('vendor/three/three.min.js')}</script>` : `<script src="${THREE_CDN}"></script>`;
+  const html = read('src/preview-iso/index.html')
+    .replace('<!-- @herbs -->', () => pvHerbs)
+    .replace('<!-- @three -->', () => three)
+    .replace(/<!-- @analytics -->\n?/, () => analytics(offline))
+    .replace(/<!-- @version -->/g, () => pvText);
+  if (html.includes('<!-- @')) throw new Error(`ยังมี placeholder ค้างใน preview-iso/${name}`);
+  writeFileSync(join(root, 'dist', 'preview-iso', name), html);
+  console.log(`dist/preview-iso/${name}  ${(html.length / 1024).toFixed(1)} KB`);
+}
