@@ -560,6 +560,7 @@ const BODY = (() => {
     hairShader(mats[1]); hairShader(mats[2]);
     const mesh = new T.Mesh(g, mats); mesh.visible = false; mesh.frustumCulled = false;
     scene.add(mesh); av[sex] = mesh;
+    if (dbg) B.dbg = { T, scene, av, render: () => { dirty = true; } };
   }
   function setup() {
     const chart = document.querySelector('#chart'), fig = document.querySelector('#fig');
