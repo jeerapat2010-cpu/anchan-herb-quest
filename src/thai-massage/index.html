@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2a1430">
+<title>หมอนวดไทยจับจุด</title>
+<meta name="description" content="เกมฝึกเป็นหมอนวดไทย คัดกรองผู้ป่วยตามข้อห้ามนวด แตะกดจุดให้ถูกตำแหน่งและลงน้ำหนักพอดี เรียนรู้เส้นประธานสิบ">
+<!-- @analytics -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+<!-- @inline-css src/thai-massage/style.css -->
+</style>
+</head>
+<body>
+<div id="bg">
+  <div class="sky"></div>
+  <svg class="sala" viewBox="0 0 400 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <defs><linearGradient id="wood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5a2e1c"/><stop offset="1" stop-color="#2c140c"/></linearGradient></defs>
+    <path d="M-20 0H420V34Q200 74 -20 34Z" fill="url(#wood)"/>
+    <path d="M-20 34Q200 74 420 34" stroke="#d9a441" stroke-width="2.5" fill="none" opacity=".8"/>
+    <g fill="#d9a441" opacity=".55"><path d="M40 44l6 10 6-10z"/><path d="M100 52l6 10 6-10z"/><path d="M160 57l6 10 6-10z"/><path d="M228 57l6 10 6-10z"/><path d="M288 52l6 10 6-10z"/><path d="M348 44l6 10 6-10z"/></g>
+    <rect x="-6" y="30" width="26" height="300" fill="url(#wood)"/><rect x="380" y="30" width="26" height="300" fill="url(#wood)"/>
+  </svg>
+  <div class="lantern l1"></div><div class="lantern l2"></div><div class="lantern l3"></div>
+  <canvas id="dust"></canvas>
+</div>
+
+<!-- หน้าปก -->
+<section id="title" class="screen on">
+  <div class="tcard">
+    <div class="emblem"><svg viewBox="0 0 120 120"><defs><radialGradient id="eg" cx=".5" cy=".4"><stop offset="0" stop-color="#ffe7a3"/><stop offset="1" stop-color="#c98a2c"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="#3a1c3e" stroke="url(#eg)" stroke-width="4"/><g fill="none" stroke="url(#eg)" stroke-width="3" stroke-linecap="round"><path d="M60 22v76"/><path d="M60 40q-22 6-26 30M60 40q22 6 26 30"/><path d="M60 62q-14 8-16 26M60 62q14 8 16 26"/></g><g fill="#ffe7a3"><circle cx="60" cy="40" r="5"/><circle cx="34" cy="70" r="4"/><circle cx="86" cy="70" r="4"/><circle cx="44" cy="88" r="4"/><circle cx="76" cy="88" r="4"/><circle cx="60" cy="62" r="4"/></g></svg></div>
+    <div class="sub">ศาลานวดไทย · เกมฝึกหมอนวด</div>
+    <h1>หมอนวดไทย<span>จับจุด</span></h1>
+    <p class="tag">คัดกรองให้ปลอดภัย · กดจุดให้แม่น · ลงน้ำหนักให้พอดี</p>
+    <div class="tbtns">
+      <button id="playBtn" class="pri">เริ่มฝึกงาน</button>
+      <div class="row">
+        <button data-open="how">วิธีเล่น</button>
+        <button data-open="sen">ตำราเส้นประธานสิบ</button>
+        <button data-open="safe">ข้อห้ามนวด</button>
+      </div>
+    </div>
+    <p class="note">เกมเพื่อการเรียนรู้เบื้องต้น ไม่ใช่การรักษาแทนแพทย์แผนไทย ตำแหน่งจุดในเกมปรับให้เล่นง่าย การนวดจริงควรรับบริการจากผู้ที่ผ่านการอบรมตามหลักสูตร</p>
+  </div>
+  <div class="credit">ริเริ่มโดย ภก.จีรภัทร พลายงาม · สสจ.สมุทรปราการ<span class="ver"><!-- @version --></span></div>
+</section>
+
+<!-- เลือกวัน -->
+<section id="days" class="screen">
+  <div class="dhead"><button class="back" data-go="title">‹</button><h2>เลือกวันฝึกงาน</h2></div>
+  <div id="dayList"></div>
+  <div class="credit">ริเริ่มโดย ภก.จีรภัทร พลายงาม · สสจ.สมุทรปราการ<span class="ver"><!-- @version --></span></div>
+</section>
+
+<!-- เกม -->
+<section id="game" class="screen">
+  <header id="hud">
+    <button class="back" id="quitBtn" aria-label="ออก">‹</button>
+    <div class="hmid"><small id="hDay">วันที่ 1</small><div id="dots"></div></div>
+    <div class="hr"><div id="hearts"></div><div id="score">0</div></div>
+    <button class="snd" id="sndBtn" aria-label="เสียง">♪</button>
+  </header>
+  <div id="stage">
+    <div id="chart">
+      <svg id="fig" viewBox="0 0 400 900" preserveAspectRatio="xMidYMid meet"></svg>
+      <div id="viewTag">ด้านหน้า</div>
+      <div id="combo"></div>
+    </div>
+    <div id="pcard">
+      <svg id="face" viewBox="0 0 100 100"></svg>
+      <div><b id="pName"></b><small id="pInfo"></small></div>
+    </div>
+    <div id="bubble"></div>
+  </div>
+  <div id="panel"></div>
+</section>
+
+<!-- สรุปวัน -->
+<section id="end" class="screen"><div class="ecard" id="ecard"></div></section>
+
+<div id="modal"><div class="mcard"><button class="x" id="mClose">×</button><div id="mBody"></div></div></div>
+<canvas id="fx"></canvas>
+<div id="toast"></div>
+
+<script>
+<!-- @inline-js src/thai-massage/data.js -->
+</script>
+<script>
+const VERSION_TEXT = '<!-- @version -->';
+<!-- @inline-js src/thai-massage/game.js -->
+</script>
+</body>
+</html>
