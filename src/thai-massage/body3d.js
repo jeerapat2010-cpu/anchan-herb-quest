@@ -11,7 +11,8 @@ const BODY = (() => {
   for (const k in VIEWS) ORIG.box[k] = VIEWS[k].box.slice();
   let T, renderer, scene, cam, cvs, shadow, av = {}, cur = null, dirty = true, vb = [0, 0, 400, 900];
   let rotY = 0, rotFrom = 0, rotTo = 0, rotT0 = 0, flinchT = 0, lastMood = '', raf = 0, W = 0, H = 0;
-  const tint = { value: 0 }, hairCol = { value: null };
+  const tint = { value: 0 }, hairCol = { value: null }, outC = { value: null }, outK = { value: 0 };
+  const OUTFITS = ['#2f6fb8', '#1f9a86', '#b8344f', '#e0a020', '#8a60d0', '#3f8f48', '#d9622b', '#c2467f'];
 
   function webgl() { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); } catch (e) { return false; } }
   function getThree() {
@@ -63,6 +64,15 @@ const BODY = (() => {
       new T.MeshLambertMaterial({ map: tx.hairC, alphaMap: tx.hairA, alphaTest: .42, side: T.DoubleSide, color: 0xb0b0b0 }),
     ];
     hairShader(mats[1]); hairShader(mats[2]);
+    // แต่งตัว: ย้อมสีเสื้อผ้า (พิกเซลที่ไม่ใช่สีผิว) ตามผู้ป่วยแต่ละคน ผิวและหน้าไม่เปลี่ยน
+    outC.value = new T.Color(0x1f9a86);
+    mats[0].onBeforeCompile = (sh) => {
+      sh.uniforms.uOut = outC; sh.uniforms.uOutK = outK;
+      sh.fragmentShader = 'uniform vec3 uOut;\nuniform float uOutK;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+  float oL = dot(diffuseColor.rgb, vec3(.2126, .7152, .0722));
+  float oSkin = smoothstep(1.1, 1.4, diffuseColor.r / (diffuseColor.g + .002)) * smoothstep(1.04, 1.3, diffuseColor.g / (diffuseColor.b + .002)) * step(.035, oL);
+  diffuseColor.rgb = mix(diffuseColor.rgb, uOut * (.32 + 2.2 * sqrt(oL)), (1. - oSkin) * uOutK * .9);`);
+    };
     const mesh = new T.Mesh(g, mats); mesh.visible = false; mesh.frustumCulled = false;
     scene.add(mesh); av[sex] = mesh;
     if (dbg) B.dbg = { T, scene, av, render: () => { dirty = true; } };
@@ -122,6 +132,7 @@ const BODY = (() => {
     if (!B.on) { B.on = true; document.querySelector('#chart').classList.add('real'); }
     if (cur !== av[sex]) { if (cur) cur.visible = false; cur = av[sex]; cur.visible = true; }
     shadow.visible = true;
+    { let h = 0; const nm = String(c.name || c.sex || 'x'); for (let i = 0; i < nm.length; i++) h = (h * 31 + nm.charCodeAt(i)) >>> 0; outC.value.set(c.outfit || OUTFITS[h % OUTFITS.length]).convertSRGBToLinear(); outK.value = c.outfit === false ? 0 : 1; }
     const gray = c.hair && lum(c.hair) > .3;
     tint.value = gray ? Math.min(.9, .35 + lum(c.hair) * .55) : 0;
     hairCol.value = new T.Color(c.hair || '#222222').convertSRGBToLinear();
