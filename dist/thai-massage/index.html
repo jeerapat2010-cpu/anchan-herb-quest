@@ -507,7 +507,7 @@ const BODY = (() => {
   }
   function getPack(sex) {
     const emb = window.TM_MODELS && window.TM_MODELS[sex];
-    const url = emb ? 'data:application/octet-stream;base64,' + emb : `models/${sex}.bin?v=c44bac0690`;
+    const url = emb ? 'data:application/octet-stream;base64,' + emb : `models/${sex}.bin?v=12759479e2`;
     return fetch(url).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
   }
   function img(bytes) {
@@ -547,7 +547,7 @@ const BODY = (() => {
     const mats = [
       new T.MeshStandardMaterial({ ...skin, map: tx.body, normalMap: tx.bodyN }),
       new T.MeshStandardMaterial({ ...skin, map: tx.head, normalMap: tx.headN, roughness: .55 }),
-      new T.MeshLambertMaterial({ map: tx.hairC, alphaMap: tx.hairA, alphaTest: .42, side: T.DoubleSide }),
+      new T.MeshLambertMaterial({ map: tx.hairC, alphaMap: tx.hairA, alphaTest: .42, side: T.DoubleSide, color: 0xb0b0b0 }),
     ];
     hairShader(mats[1]); hairShader(mats[2]);
     const mesh = new T.Mesh(g, mats); mesh.visible = false; mesh.frustumCulled = false;

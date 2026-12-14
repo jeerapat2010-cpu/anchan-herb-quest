@@ -60,7 +60,7 @@ const BODY = (() => {
     const mats = [
       new T.MeshStandardMaterial({ ...skin, map: tx.body, normalMap: tx.bodyN }),
       new T.MeshStandardMaterial({ ...skin, map: tx.head, normalMap: tx.headN, roughness: .55 }),
-      new T.MeshLambertMaterial({ map: tx.hairC, alphaMap: tx.hairA, alphaTest: .42, side: T.DoubleSide }),
+      new T.MeshLambertMaterial({ map: tx.hairC, alphaMap: tx.hairA, alphaTest: .42, side: T.DoubleSide, color: 0xb0b0b0 }),
     ];
     hairShader(mats[1]); hairShader(mats[2]);
     const mesh = new T.Mesh(g, mats); mesh.visible = false; mesh.frustumCulled = false;
