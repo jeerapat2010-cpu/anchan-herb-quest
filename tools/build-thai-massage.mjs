@@ -2,6 +2,7 @@
 // ไม่แตะเกมอื่นใน repo; GA4 ติดทั้งเว็บและไฟล์ออฟไลน์
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -17,6 +18,8 @@ const analytics = (offline) => !ga4 ? '' :
 // หุ่น 3 มิติ: เว็บโหลด three.js จาก CDN และไฟล์ models/*.bin ทีหลัง (เกมเริ่มเล่นได้ทันที)
 // ไฟล์ออฟไลน์ฝัง three.js และโมเดลไว้ในไฟล์เดียว
 const MODELS = ['m', 'f'];
+// ใส่รหัสไฟล์โมเดลท้าย URL ให้เบราว์เซอร์โหลดใหม่ทุกครั้งที่โมเดลเปลี่ยน
+const modelV = createHash('sha1').update(Buffer.concat(MODELS.map((m) => readFileSync(join(root, 'src/thai-massage/models', m + '.bin'))))).digest('hex').slice(0, 10);
 const threeOffline = () => `<script>${read('vendor/three/three.min.js')}</script>\n<script>window.TM_MODELS={${MODELS.map((m) => `${m}:'${readFileSync(join(root, 'src/thai-massage/models', m + '.bin')).toString('base64')}'`).join(',')}};</script>\n`;
 
 function build(offline) {
@@ -25,6 +28,7 @@ function build(offline) {
     .replace(/<!-- @inline-js (\S+) -->\n?/g, (_, f) => read(f))
     .replace(/<!-- @three-offline -->\n?/, () => offline ? threeOffline() : '')
     .replace(/<!-- @analytics -->\n?/, () => analytics(offline))
+    .replace(/<!-- @model-v -->/g, () => modelV)
     .replace(/<!-- @version -->/g, () => versionText);
 }
 
