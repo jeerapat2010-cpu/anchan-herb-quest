@@ -141,3 +141,4 @@ button.pri:disabled{filter:grayscale(.8) brightness(.8);box-shadow:none}
   #hint{bottom:84px}
 }
 #nocamDone{padding:14px 30px;border-radius:18px;font-size:18px}
+@media (max-height:780px){#title{justify-content:flex-start;overflow:auto}.credit{position:static;margin-top:10px}}

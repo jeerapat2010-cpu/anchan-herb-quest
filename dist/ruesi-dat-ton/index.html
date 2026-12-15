@@ -154,6 +154,7 @@ button.pri:disabled{filter:grayscale(.8) brightness(.8);box-shadow:none}
   #hint{bottom:84px}
 }
 #nocamDone{padding:14px 30px;border-radius:18px;font-size:18px}
+@media (max-height:780px){#title{justify-content:flex-start;overflow:auto}.credit{position:static;margin-top:10px}}
 </style>
 </head>
 <body>
@@ -193,7 +194,7 @@ button.pri:disabled{filter:grayscale(.8) brightness(.8);box-shadow:none}
     </div>
     <p class="note">เป็นการออกกำลังกายเพื่อยืดเหยียดและผ่อนคลาย ไม่ใช่การรักษาโรค · ห้ามฝืนเมื่อเจ็บ · มีโรคประจำตัวควรปรึกษาแพทย์ก่อน</p>
   </div>
-  <div class="credit">ริเริ่มโดย ภก.จีรภัทร พลายงาม · สสจ.สมุทรปราการ<span class="ver">เวอร์ชัน 1.0 · อัปเดต 15 ธ.ค. 2569 15:00 น.</span></div>
+  <div class="credit">ริเริ่มโดย ภก.จีรภัทร พลายงาม · สสจ.สมุทรปราการ<span class="ver">เวอร์ชัน 1.1 · อัปเดต 15 ธ.ค. 2569 15:30 น.</span></div>
 </section>
 
 <!-- แผนที่ด่าน -->
@@ -239,7 +240,7 @@ button.pri:disabled{filter:grayscale(.8) brightness(.8);box-shadow:none}
 <div id="toast"></div>
 
 <script>
-const VERSION_TEXT = 'เวอร์ชัน 1.0 · อัปเดต 15 ธ.ค. 2569 15:00 น.';
+const VERSION_TEXT = 'เวอร์ชัน 1.1 · อัปเดต 15 ธ.ค. 2569 15:30 น.';
 // ===== ข้อมูลเกม ฤๅษีดัดตน ท้ากล้อง =====
 // พิกัดภาพฤๅษี (หันหน้าเข้าหาผู้เล่น แบบกระจก: แขนซ้ายของฤๅษีอยู่ซ้ายจอ) หน่วย: กว้าง -100..100 สูง 0 (หัว) .. 200 (เท้า)
 const NEUTRAL = {
@@ -309,7 +310,7 @@ const POSES = {
     how: 'ยืนตรง ประสานกำมือไว้ด้านหน้า (ซ้ายทับขวา) ย่อตัวลงพร้อมเกร็งหน้าท้องและขมิบก้น แล้วค่อยๆ ยืดตัวขึ้น',
     know: 'เป็นท่ายืนที่เน้นบริหารขา',
     caution: 'ย่อเท่าที่ทำได้ ไม่ฝืน ผู้มีปัญหาข้อเข่าให้ย่อเพียงเล็กน้อยหรือข้ามท่านี้',
-    hold: 4, full: true,
+    hold: 4, full: true, yaw: 0.45,
     guide: pose({
       head: [0, 46], neck: [0, 64], shL: [-20, 70], shR: [20, 70],
       elL: [-27, 96], elR: [27, 96], wrL: [-3, 104], wrR: [3, 104],
@@ -329,7 +330,7 @@ const POSES = {
     how: 'ยืนแยกเท้า วางมือที่ต้นขา ยกขาข้างหนึ่งขึ้น ค้างไว้ แล้ววางลง',
     know: 'ช่วยฝึกการทรงตัว ท่าต้นฉบับยกขาซ้ายขึ้นแล้ววางลงสลับกันไป',
     caution: 'ทำใกล้ผนังหรือพนักเก้าอี้ไว้จับกันล้ม โดยเฉพาะผู้สูงอายุ',
-    hold: 4, full: true,
+    hold: 4, full: true, yaw: 0.4,
     guide: pose({
       hipL: [-13, 112], hipR: [13, 112],
       knL: [-27, 128], anL: [-31, 166], knR: [22, 155], anR: [27, 196],
@@ -341,7 +342,7 @@ const POSES = {
     how: 'ยืนแยกเท้าเล็กน้อย ค่อยๆ ก้มตัวไปข้างหน้า มือไล้ลงตามต้นขาเท่าที่ไหว แล้วค่อยๆ ยืดตัวกลับ (หันข้างให้กล้องจะจับง่ายขึ้น)',
     know: 'เป็นท่าก้มตัว ช่วยบริหารไหล่ สะโพก และหลัง',
     caution: 'ผู้มีอาการปวดหลัง ปวดร้าวลงขา หรือชาที่ขา ควรเลี่ยงท่านี้ (กดข้ามท่าได้)',
-    hold: 4, full: true, risky: true,
+    hold: 4, full: true, risky: true, yaw: 0.95,
     guide: pose({
       head: [0, 82], neck: [0, 90], shL: [-20, 94], shR: [20, 94],
       elL: [-23, 128], elR: [23, 128], wrL: [-15, 158], wrR: [15, 158],
@@ -378,6 +379,7 @@ const SOURCES = [
   { t: 'บทความ "การออกแบบสื่อโมชั่น 2 มิติ จากภูมิปัญญาท่ากายบริหารฤาษีดัดตนเพื่อสุขภาวะบำบัด" วารสารอารยธรรมศึกษา โขง-สาละวิน (ตารางสรุปท่าพื้นฐาน 15 ท่า อ้างอิงหนังสือ "ฤๅษีดัดตน" กรมพัฒนาการแพทย์แผนไทยและการแพทย์ทางเลือก พ.ศ. 2556)', u: 'https://so04.tci-thaijo.org/index.php/jnuks/article/download/267881/181991/1075261' },
   { t: 'บทความวิจัยใน วารสารสาธารณสุขมหาวิทยาลัยราชภัฏอุบลราชธานี อ้างอิงคู่มือ "ขยับกายสบายชีวาด้วยกายบริหารแบบไทย ท่าฤาษีดัดตนพื้นฐาน 15 ท่า" สถาบันการแพทย์แผนไทย (2546)', u: 'https://he02.tci-thaijo.org/index.php/ubruphjou/article/download/171079/122977/481651' },
   { t: 'ฐานเศรษฐกิจ: กรมการแพทย์แผนไทยฯ ปรับท่าฤๅษีดัดตนจากต้นฉบับ 80 ท่าที่วัดโพธิ์ เป็นกายบริหารเน้นสมดุล การหายใจ และสติ', u: 'https://www.thansettakij.com/health-wellness/658470' },
+  { t: 'หุ่นคน 3 มิติ: Microsoft Rocketbox Avatar Library (ไลเซนส์ MIT) ตกแต่งชุดฤๅษีเพิ่มเติม', u: 'https://github.com/microsoft/Microsoft-Rocketbox' },
   { t: 'Google MediaPipe Pose Landmarker (เทคโนโลยีจับท่าทางที่เกมใช้ ประมวลผลในเครื่อง)', u: 'https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/web_js' },
 ];
 // ===== ตรวจท่าจากจุดร่างกาย 33 จุดของ MediaPipe (ประมวลผลในเครื่องเท่านั้น) =====
@@ -698,6 +700,107 @@ const RuesiArt = (() => {
   }
   return { draw, mix };
 })();
+// ===== หุ่นฤๅษี 3 มิติ (โมเดลคน Microsoft Rocketbox ไลเซนส์ MIT + ชุดฤๅษีที่สร้างเพิ่ม) =====
+// โหลด three.js r128 และไฟล์ models/ruesi.bin (ไฟล์ออฟไลน์ฝังไว้ในหน้า) แล้ววาดลงแคนวาส 2 มิติที่ต้องการ
+// ถ้าเครื่องไม่รองรับ WebGL หรือโหลดไม่สำเร็จ เกมจะใช้ภาพวาดเวกเตอร์เดิมแทน
+const Ruesi3D = (() => {
+  const M = { ok: false, failed: false };
+  let T, renderer, scene, cam, mesh, bones = [], rest = [], poses = {}, qs = 32767;
+  const qa = {}, qb = {};
+  function webgl() { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); } catch (e) { return false; } }
+  function getThree() {
+    if (window.THREE) return Promise.resolve(window.THREE);
+    return new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; s.onload = () => (window.THREE ? ok(window.THREE) : no(new Error('three'))); s.onerror = () => no(new Error('three')); document.head.appendChild(s); });
+  }
+  function getPack() {
+    if (window.RS_MODEL_B64) return fetch('data:application/octet-stream;base64,' + window.RS_MODEL_B64).then((r) => r.arrayBuffer());
+    return fetch('models/ruesi.bin?v=7f420139').then((r) => { if (!r.ok) throw new Error('model ' + r.status); return r.arrayBuffer(); });
+  }
+  const tex = (bytes) => new Promise((ok, no) => {
+    const u = URL.createObjectURL(new Blob([bytes], { type: 'image/jpeg' })), im = new Image();
+    im.onload = () => { const t = new T.Texture(im); t.encoding = T.sRGBEncoding; t.flipY = true; t.anisotropy = 4; t.needsUpdate = true; ok(t); setTimeout(() => URL.revokeObjectURL(u), 2000); };
+    im.onerror = no; im.src = u;
+  });
+  async function build(buf) {
+    if (String.fromCharCode(...new Uint8Array(buf, 0, 4)) !== 'RSB1') throw new Error('bad model');
+    const hl = new DataView(buf).getUint32(4, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, hl))), base = 8 + hl;
+    const blob = (k) => { const [o, n] = h.blobs[k]; return buf.slice(base + o, base + o + n); };
+    const qp = new Int16Array(blob('pos')), qn = new Int8Array(blob('nor')), qu = new Uint16Array(blob('uv'));
+    const si = new Uint8Array(blob('si')), sw = new Uint8Array(blob('sw')), idx = new Uint16Array(blob('idx'));
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.BufferAttribute(Float32Array.from(qp, (x) => x / 100), 3));
+    g.setAttribute('normal', new T.BufferAttribute(Float32Array.from(qn, (x) => x / 127), 3));
+    g.setAttribute('uv', new T.BufferAttribute(Float32Array.from(qu, (x) => x / 65535), 2));
+    g.setAttribute('skinIndex', new T.BufferAttribute(Uint16Array.from(si), 4));
+    g.setAttribute('skinWeight', new T.BufferAttribute(Float32Array.from(sw, (x) => x / 255), 4));
+    g.setIndex(new T.BufferAttribute(idx, 1));
+    for (const [s, c, m] of h.groups) g.addGroup(s, c, m);
+    const [tb, th, ta] = await Promise.all([tex(blob('body')), tex(blob('head')), tex(blob('acc'))]);
+    const mat = (map, o = {}) => new T.MeshStandardMaterial(Object.assign({ map, skinning: true, roughness: 0.62, metalness: 0 }, o));
+    const mats = [mat(tb, { roughness: 0.55 }), mat(th, { roughness: 0.5 }), mat(ta, { roughness: 0.8, side: T.DoubleSide })];
+    mesh = new T.SkinnedMesh(g, mats);
+    bones = h.bones.map((b) => { const B = new T.Bone(); B.name = b.n; B.position.fromArray(b.pos); B.quaternion.fromArray(b.q); return B; });
+    h.bones.forEach((b, i) => { if (b.p >= 0) bones[b.p].add(bones[i]); });
+    rest = h.bones.map((b) => b.pos);
+    mesh.add(bones[0]); mesh.updateMatrixWorld(true);
+    mesh.bind(new T.Skeleton(bones));
+    mesh.frustumCulled = false;
+    poses = h.poses; qs = h.qs;
+    scene.add(mesh);
+  }
+  function setupScene() {
+    renderer = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.outputEncoding = T.sRGBEncoding;
+    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    scene = new T.Scene();
+    cam = new T.PerspectiveCamera(24, 0.8, 10, 2000);
+    scene.add(new T.HemisphereLight(0xfff1dc, 0x4a3050, 0.75));
+    const key = new T.DirectionalLight(0xffe2b8, 1.25); key.position.set(160, 260, 320); scene.add(key);
+    const rim = new T.DirectionalLight(0xffb070, 0.9); rim.position.set(-260, 180, -220); scene.add(rim);
+    const fill = new T.DirectionalLight(0xb8c8ff, 0.35); fill.position.set(-200, 80, 260); scene.add(fill);
+  }
+  function load() {
+    if (M.promise) return M.promise;
+    M.promise = (async () => {
+      if (!webgl()) throw new Error('no webgl');
+      T = await getThree();
+      setupScene();
+      await build(await getPack());
+      M.ok = true;
+    })().catch((e) => { M.failed = true; console.warn('Ruesi3D', e); throw e; });
+    return M.promise;
+  }
+  function slerpPose(a, b, t) {
+    const A = poses[a] || poses.neutral, B = poses[b] || poses.neutral;
+    for (let i = 0; i < bones.length; i++) {
+      const x = A.q[i], y = B.q[i];
+      bones[i].quaternion.set(x[0] / qs, x[1] / qs, x[2] / qs, x[3] / qs).normalize();
+      if (t > 0) { const q2 = new T.Quaternion(y[0] / qs, y[1] / qs, y[2] / qs, y[3] / qs).normalize(); bones[i].quaternion.slerp(q2, t); }
+    }
+    bones[0].position.set(A.root[0] + (B.root[0] - A.root[0]) * t, A.root[1] + (B.root[1] - A.root[1]) * t, A.root[2] + (B.root[2] - A.root[2]) * t);
+  }
+  // วาดหุ่นลงแคนวาส 2 มิติ: from/to = ชื่อท่า, k = 0..1, time = วินาที (ใช้หายใจ/หมุนเล็กน้อย)
+  function draw(ctx, from, to, k, box, time = 0, opts = {}) {
+    if (!M.ok) return false;
+    const w = Math.max(2, Math.round(box.w)), h = Math.max(2, Math.round(box.h));
+    if (renderer.domElement.width !== w || renderer.domElement.height !== h) renderer.setSize(w, h, false);
+    slerpPose(from, to, k);
+    // หายใจ: อกขยับเบาๆ
+    const sp = bones.find((b) => b.name === 'Bip01_Spine2');
+    if (sp) sp.rotateX(Math.sin(time * 1.6) * 0.012);
+    mesh.rotation.y = opts.yaw != null ? opts.yaw : Math.sin(time * 0.35) * 0.22;
+    const height = opts.crop === 'upper' ? 120 : 214;
+    cam.aspect = w / h;
+    const fovR = cam.fov * Math.PI / 180, dist = (height / 2) / Math.tan(fovR / 2) / Math.min(1, cam.aspect / 0.8) * 1.04;
+    const cy = opts.crop === 'upper' ? 140 : 104;
+    cam.position.set(0, cy + 8, dist); cam.lookAt(0, cy, 0); cam.updateProjectionMatrix();
+    renderer.render(scene, cam);
+    ctx.drawImage(renderer.domElement, box.x, box.y, box.w, box.h);
+    return true;
+  }
+  return Object.assign(M, { load, draw });
+})();
 // ===== ตัวเกม ฤๅษีดัดตน ท้ากล้อง =====
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -760,6 +863,20 @@ const RuesiArt = (() => {
   function toast(t) { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 2600); }
   function setSky(c) { const r = document.documentElement.style; r.setProperty('--sky1', c[0]); r.setProperty('--sky2', c[1]); r.setProperty('--sky3', c[2]); }
 
+  // ===== หุ่นฤๅษี 3 มิติ (โหลดเบื้องหลัง ถ้าไม่ได้ใช้ภาพวาดเดิม) =====
+  function aura(ctx, w, h, t) {
+    const g = ctx.createRadialGradient(w / 2, h * 0.45, 4, w / 2, h * 0.45, Math.min(w, h) * 0.5);
+    g.addColorStop(0, `rgba(255,214,120,${0.34 + 0.06 * Math.sin(t * 2)})`); g.addColorStop(0.6, 'rgba(255,170,80,.08)'); g.addColorStop(1, 'rgba(255,170,80,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  }
+  const yawOf = (id, t) => ((POSES[id] && POSES[id].yaw) || 0) + Math.sin(t * 0.35) * 0.16;
+  function drawStill(c, id) { // ภาพนิ่งในการ์ดท่า
+    const ctx = c.getContext('2d'); ctx.clearRect(0, 0, c.width, c.height);
+    if (Ruesi3D.ok) { aura(ctx, c.width, c.height, 0); Ruesi3D.draw(ctx, id, id, 0, { x: 0, y: 0, w: c.width, h: c.height }, 0, { yaw: yawOf(id, 0) }); }
+    else RuesiArt.draw(ctx, POSES[id].guide, { x: 0, y: 0, w: c.width, h: c.height }, 0);
+  }
+  Ruesi3D.load().then(() => document.querySelectorAll('canvas[data-p]').forEach((c) => drawStill(c, c.dataset.p))).catch(() => {});
+
   // ===== ภาพฤๅษีหน้าแรก =====
   const titleCv = $('titleCv'), tctx = titleCv.getContext('2d');
   const titleSeq = ['thepphanom', 'kaekiatSide', 'chuhat', 'yingthanu', 'kaekiatUp'];
@@ -768,6 +885,7 @@ const RuesiArt = (() => {
     const k = (t / 2.6) % titleSeq.length, i = Math.floor(k), f = k - i;
     const a = POSES[titleSeq[i]].guide, b = POSES[titleSeq[(i + 1) % titleSeq.length]].guide;
     const e = f < 0.7 ? 0 : (1 - Math.cos((f - 0.7) / 0.3 * Math.PI)) / 2;
+    if (Ruesi3D.ok) { aura(tctx, 360, 360, t); Ruesi3D.draw(tctx, titleSeq[i], titleSeq[(i + 1) % titleSeq.length], e, { x: 0, y: 0, w: 360, h: 360 }, t); return; }
     RuesiArt.draw(tctx, RuesiArt.mix(a, b, e), { x: 0, y: 0, w: 360, h: 360 }, t, { sparkle: true });
   }
 
@@ -914,12 +1032,12 @@ const RuesiArt = (() => {
     setHint(''); center('');
     $('nocamDone').disabled = true;
     const m = modal(`<h2>${P.emoji} ${P.name}</h2>
-      <div class="pcard" style="grid-template-columns:120px 1fr"><canvas id="introCv" width="240" height="280" style="width:120px;height:140px"></canvas>
+      <div class="pcard" style="grid-template-columns:120px 1fr"><canvas id="introCv" data-p="${G.L.poses[G.i]}" width="240" height="280" style="width:120px;height:140px"></canvas>
       <div><p><b>วิธีทำ:</b> ${P.how}</p><p style="color:var(--gold2)">บริเวณที่ได้ยืดเหยียด: ${P.area}</p></div></div>
       <div class="box">💡 ${P.know}</div>
       <div class="box warn">⚠️ ${P.caution}</div>
       <div class="btns">${P.risky ? '<button id="inSkip">ข้ามท่านี้</button>' : ''}<button id="inGo" class="pri">พร้อม! เริ่มเลย</button></div>`);
-    RuesiArt.draw(m.querySelector('#introCv').getContext('2d'), P.guide, { x: 0, y: 0, w: 240, h: 280 }, 0);
+    drawStill(m.querySelector('#introCv'), G.L.poses[G.i]);
     m.querySelector('#inGo').onclick = () => { closeModal(); G.phase = 'count'; G.t = 0; G.lastCount = 4; };
     const sk = m.querySelector('#inSkip'); if (sk) sk.onclick = () => { closeModal(); skipPose(); };
   }
@@ -1076,7 +1194,9 @@ const RuesiArt = (() => {
       const k = G.phase === 'intro' ? 0 : G.phase === 'count' ? Math.min(1, G.t / 1.6) : G.phase === 'between' ? Math.max(0, 1 - G.t / 1.2) : 1;
       const e = (1 - Math.cos(k * Math.PI)) / 2;
       gctx.clearRect(0, 0, guideCv.width, guideCv.height);
-      RuesiArt.draw(gctx, RuesiArt.mix(NEUTRAL, P.guide, e), { x: 0, y: 0, w: guideCv.width, h: guideCv.height }, clock, { sparkle: G.phase === 'between' && G.celebrate });
+      const id = G.L.poses[G.i];
+      if (Ruesi3D.ok) { aura(gctx, guideCv.width, guideCv.height, clock); Ruesi3D.draw(gctx, 'neutral', id, e, { x: 0, y: 0, w: guideCv.width, h: guideCv.height }, clock, { yaw: yawOf(id, clock) * e + Math.sin(clock * 0.35) * 0.16 * (1 - e) }); }
+      else RuesiArt.draw(gctx, RuesiArt.mix(NEUTRAL, P.guide, e), { x: 0, y: 0, w: guideCv.width, h: guideCv.height }, clock, { sparkle: G.phase === 'between' && G.celebrate });
     }
     const lm = mode === 'cam' ? detect() : null;
     if (mode === 'cam') drawSkeleton(lm, G.match, clock); else sctx.clearRect(0, 0, skelCv.width, skelCv.height);
@@ -1139,7 +1259,7 @@ const RuesiArt = (() => {
     }
     const m = modal(`<h2>📜 คลังท่าและความรู้</h2>${tabs}${body}<div class="btns"><button id="bkClose" class="pri">ปิด</button></div>`);
     m.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => book(b.dataset.t)));
-    m.querySelectorAll('canvas[data-p]').forEach((c) => RuesiArt.draw(c.getContext('2d'), POSES[c.dataset.p].guide, { x: 0, y: 0, w: c.width, h: c.height }, 0));
+    m.querySelectorAll('canvas[data-p]').forEach((c) => drawStill(c, c.dataset.p));
     m.querySelector('#bkClose').onclick = closeModal;
   }
 
@@ -1162,7 +1282,7 @@ const RuesiArt = (() => {
     feed(lm) { fakeLm = lm; mode = 'cam'; }, // ป้อนจุดร่างกายจำลองแทนกล้อง
     guide: (id) => guideToLandmarks(id === 'neutral' ? NEUTRAL : POSES[id].guide),
     start: (id) => startLevel(id), state: () => G && { phase: G.phase, i: G.i, score: G.score, combo: G.combo, hold: G.hold, match: G.match },
-    setMode: (m) => (mode = m), mapView: () => { renderMap(); show('map'); }, book, loadModel: () => loadModel(() => {}), save: () => save,
+    setMode: (m) => (mode = m), mapView: () => { renderMap(); show('map'); }, book, loadModel: () => loadModel(() => {}), save: () => save, model3d: () => Ruesi3D.ok,
   };
 })();
 </script>

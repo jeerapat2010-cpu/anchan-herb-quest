@@ -60,6 +60,20 @@
   function toast(t) { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 2600); }
   function setSky(c) { const r = document.documentElement.style; r.setProperty('--sky1', c[0]); r.setProperty('--sky2', c[1]); r.setProperty('--sky3', c[2]); }
 
+  // ===== หุ่นฤๅษี 3 มิติ (โหลดเบื้องหลัง ถ้าไม่ได้ใช้ภาพวาดเดิม) =====
+  function aura(ctx, w, h, t) {
+    const g = ctx.createRadialGradient(w / 2, h * 0.45, 4, w / 2, h * 0.45, Math.min(w, h) * 0.5);
+    g.addColorStop(0, `rgba(255,214,120,${0.34 + 0.06 * Math.sin(t * 2)})`); g.addColorStop(0.6, 'rgba(255,170,80,.08)'); g.addColorStop(1, 'rgba(255,170,80,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  }
+  const yawOf = (id, t) => ((POSES[id] && POSES[id].yaw) || 0) + Math.sin(t * 0.35) * 0.16;
+  function drawStill(c, id) { // ภาพนิ่งในการ์ดท่า
+    const ctx = c.getContext('2d'); ctx.clearRect(0, 0, c.width, c.height);
+    if (Ruesi3D.ok) { aura(ctx, c.width, c.height, 0); Ruesi3D.draw(ctx, id, id, 0, { x: 0, y: 0, w: c.width, h: c.height }, 0, { yaw: yawOf(id, 0) }); }
+    else RuesiArt.draw(ctx, POSES[id].guide, { x: 0, y: 0, w: c.width, h: c.height }, 0);
+  }
+  Ruesi3D.load().then(() => document.querySelectorAll('canvas[data-p]').forEach((c) => drawStill(c, c.dataset.p))).catch(() => {});
+
   // ===== ภาพฤๅษีหน้าแรก =====
   const titleCv = $('titleCv'), tctx = titleCv.getContext('2d');
   const titleSeq = ['thepphanom', 'kaekiatSide', 'chuhat', 'yingthanu', 'kaekiatUp'];
@@ -68,6 +82,7 @@
     const k = (t / 2.6) % titleSeq.length, i = Math.floor(k), f = k - i;
     const a = POSES[titleSeq[i]].guide, b = POSES[titleSeq[(i + 1) % titleSeq.length]].guide;
     const e = f < 0.7 ? 0 : (1 - Math.cos((f - 0.7) / 0.3 * Math.PI)) / 2;
+    if (Ruesi3D.ok) { aura(tctx, 360, 360, t); Ruesi3D.draw(tctx, titleSeq[i], titleSeq[(i + 1) % titleSeq.length], e, { x: 0, y: 0, w: 360, h: 360 }, t); return; }
     RuesiArt.draw(tctx, RuesiArt.mix(a, b, e), { x: 0, y: 0, w: 360, h: 360 }, t, { sparkle: true });
   }
 
@@ -214,12 +229,12 @@
     setHint(''); center('');
     $('nocamDone').disabled = true;
     const m = modal(`<h2>${P.emoji} ${P.name}</h2>
-      <div class="pcard" style="grid-template-columns:120px 1fr"><canvas id="introCv" width="240" height="280" style="width:120px;height:140px"></canvas>
+      <div class="pcard" style="grid-template-columns:120px 1fr"><canvas id="introCv" data-p="${G.L.poses[G.i]}" width="240" height="280" style="width:120px;height:140px"></canvas>
       <div><p><b>วิธีทำ:</b> ${P.how}</p><p style="color:var(--gold2)">บริเวณที่ได้ยืดเหยียด: ${P.area}</p></div></div>
       <div class="box">💡 ${P.know}</div>
       <div class="box warn">⚠️ ${P.caution}</div>
       <div class="btns">${P.risky ? '<button id="inSkip">ข้ามท่านี้</button>' : ''}<button id="inGo" class="pri">พร้อม! เริ่มเลย</button></div>`);
-    RuesiArt.draw(m.querySelector('#introCv').getContext('2d'), P.guide, { x: 0, y: 0, w: 240, h: 280 }, 0);
+    drawStill(m.querySelector('#introCv'), G.L.poses[G.i]);
     m.querySelector('#inGo').onclick = () => { closeModal(); G.phase = 'count'; G.t = 0; G.lastCount = 4; };
     const sk = m.querySelector('#inSkip'); if (sk) sk.onclick = () => { closeModal(); skipPose(); };
   }
@@ -376,7 +391,9 @@
       const k = G.phase === 'intro' ? 0 : G.phase === 'count' ? Math.min(1, G.t / 1.6) : G.phase === 'between' ? Math.max(0, 1 - G.t / 1.2) : 1;
       const e = (1 - Math.cos(k * Math.PI)) / 2;
       gctx.clearRect(0, 0, guideCv.width, guideCv.height);
-      RuesiArt.draw(gctx, RuesiArt.mix(NEUTRAL, P.guide, e), { x: 0, y: 0, w: guideCv.width, h: guideCv.height }, clock, { sparkle: G.phase === 'between' && G.celebrate });
+      const id = G.L.poses[G.i];
+      if (Ruesi3D.ok) { aura(gctx, guideCv.width, guideCv.height, clock); Ruesi3D.draw(gctx, 'neutral', id, e, { x: 0, y: 0, w: guideCv.width, h: guideCv.height }, clock, { yaw: yawOf(id, clock) * e + Math.sin(clock * 0.35) * 0.16 * (1 - e) }); }
+      else RuesiArt.draw(gctx, RuesiArt.mix(NEUTRAL, P.guide, e), { x: 0, y: 0, w: guideCv.width, h: guideCv.height }, clock, { sparkle: G.phase === 'between' && G.celebrate });
     }
     const lm = mode === 'cam' ? detect() : null;
     if (mode === 'cam') drawSkeleton(lm, G.match, clock); else sctx.clearRect(0, 0, skelCv.width, skelCv.height);
@@ -439,7 +456,7 @@
     }
     const m = modal(`<h2>📜 คลังท่าและความรู้</h2>${tabs}${body}<div class="btns"><button id="bkClose" class="pri">ปิด</button></div>`);
     m.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => book(b.dataset.t)));
-    m.querySelectorAll('canvas[data-p]').forEach((c) => RuesiArt.draw(c.getContext('2d'), POSES[c.dataset.p].guide, { x: 0, y: 0, w: c.width, h: c.height }, 0));
+    m.querySelectorAll('canvas[data-p]').forEach((c) => drawStill(c, c.dataset.p));
     m.querySelector('#bkClose').onclick = closeModal;
   }
 
@@ -462,6 +479,6 @@
     feed(lm) { fakeLm = lm; mode = 'cam'; }, // ป้อนจุดร่างกายจำลองแทนกล้อง
     guide: (id) => guideToLandmarks(id === 'neutral' ? NEUTRAL : POSES[id].guide),
     start: (id) => startLevel(id), state: () => G && { phase: G.phase, i: G.i, score: G.score, combo: G.combo, hold: G.hold, match: G.match },
-    setMode: (m) => (mode = m), mapView: () => { renderMap(); show('map'); }, book, loadModel: () => loadModel(() => {}), save: () => save,
+    setMode: (m) => (mode = m), mapView: () => { renderMap(); show('map'); }, book, loadModel: () => loadModel(() => {}), save: () => save, model3d: () => Ruesi3D.ok,
   };
 })();
