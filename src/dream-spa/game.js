@@ -16,7 +16,11 @@
   const rankOf = (n) => RANKS.filter(([k]) => n >= k).pop()[1];
 
   // ---------- ขยายฉากให้พอดีจอ ----------
-  function fit() { const k = Math.min(innerWidth / 420, innerHeight / 760); stage.style.setProperty('--s', k); document.documentElement.style.setProperty('--s', k); }
+  // ฉาก 3 มิติ (ถ้าเครื่องไม่รองรับ WebGL จะใช้ฉาก 2 มิติแทนอัตโนมัติ)
+  const TD = typeof S3 !== 'undefined' && !/[?#&]2d/.test(location.href) && S3.init($('#c3d'));
+  const ANC = TD ? S3.anchors() : null;
+  if (TD) stage.classList.add('td');
+  function fit() { const k = Math.min(innerWidth / 420, innerHeight / 760); stage.style.setProperty('--s', k); document.documentElement.style.setProperty('--s', k); if (TD) S3.resize(k * (window.devicePixelRatio || 1)); }
   addEventListener('resize', fit); fit();
 
   // ---------- เสียง (สังเคราะห์สด ไม่ต้องโหลดไฟล์) ----------
@@ -88,8 +92,11 @@
 
   // ---------- ฉาก ----------
   const SEATS = [46, 114, 182, 250, 318];
-  const SEAT_Y = 482, DOOR = { x: 361, y: 540 };
+  const SEAT_Y = 482;
+  const DOOR = TD ? { x: ANC.door.x, y: ANC.door.y - 25 } : { x: 361, y: 540 };
+  const seatXY = (i) => TD ? { x: ANC.seats[i].x - 25, y: ANC.seats[i].y - 60 } : { x: SEATS[i] - 25, y: SEAT_Y };
   const stPos = (i) => ({ x: i % 2 ? 216 : 8, y: 90 + Math.floor(i / 2) * 98 });
+  const roomC = (i) => TD ? { x: ANC.rooms[i].center.x, y: ANC.rooms[i].center.y - 40 } : { x: stPos(i).x + 98, y: stPos(i).y + 40 };
   const seatCount = () => 4 + lv('seat');
   const stOpen = (st, d) => d + 1 >= st.day && (!st.buy || lv(st.buy) > 0);
   const serviceOpen = (s, d) => STATIONS.some((st) => st.s === s && stOpen(st, d));
@@ -101,9 +108,10 @@
   };
   const COVER = { massage: '#f6efe2', compress: '#e8f2e6', aroma: '#efe6fa' };
   let lastDecor = -1;
-  function drawBackground() { if (lastDecor === lv('decor')) return; lastDecor = lv('decor'); $('#bgArt').innerHTML = backgroundSVG(lastDecor); }
+  function drawBackground() { if (TD) return; if (lastDecor === lv('decor')) return; lastDecor = lv('decor'); $('#bgArt').innerHTML = backgroundSVG(lastDecor); }
 
   function buildStations(d) {
+    if (TD) return buildRooms3D(d);
     const box = $('#stations'), fr = $('#fronts'); box.innerHTML = ''; fr.innerHTML = '';
     STATIONS.forEach((st, i) => {
       const p = stPos(i), open = stOpen(st, d), sv = SERV[st.s];
@@ -119,6 +127,32 @@
       f.innerHTML = `<svg viewBox="0 0 196 92">${front}</svg><div class="prog"><i></i></div>`;
       fr.appendChild(f);
     });
+  }
+
+  // ห้องในฉาก 3 มิติ: ป้ายชื่อ หมอนวด แถบเวลา วางตามตำแหน่งที่ฉายจากฉาก
+  function buildRooms3D(d) {
+    const box = $('#stations'), fr = $('#fronts'); box.innerHTML = ''; fr.innerHTML = '';
+    S3.setRooms(STATIONS.map((st) => stOpen(st, d))); S3.setDecor(lv('decor'));
+    STATIONS.forEach((st, i) => {
+      const a = ANC.rooms[i], open = stOpen(st, d), sv = SERV[st.s];
+      const el = document.createElement('div'); el.className = 'st' + (open ? '' : ' lock');
+      const lock = open ? '' : `<small>${d + 1 < st.day ? `🔒 เปิดวันที่ ${st.day}` : '🛒 ซื้อได้ในร้านค้า'}</small>`;
+      el.innerHTML = `<div class="lbl" style="left:${a.label.x}px;top:${a.label.y}px">${icon(st.s)}<span>${st.label}${lock}</span></div>${sv.staff && a.staff ? `<div class="stf" style="left:${a.staff.x - 22}px;top:${a.staff.y - 50}px">${STAFF}</div>` : ''}`;
+      box.appendChild(el);
+      const f = document.createElement('div'); f.className = 'fr'; f.style.left = (a.label.x + 50 - 98) + 'px'; f.style.top = (a.label.y + 18) + 'px';
+      f.innerHTML = '<div class="prog"><i></i></div>'; fr.appendChild(f);
+    });
+  }
+  if (TD) {
+    const cv = $('#c3d');
+    cv.addEventListener('click', (e) => {
+      const r = cv.getBoundingClientRect(); const i = S3.pick((e.clientX - r.left) / r.width * 420, (e.clientY - r.top) / r.height * 760);
+      if (i >= 0) tapStation(i); else if (G && G.sel) select(null);
+    });
+  }
+  function sync3d() {
+    if (!TD) return;
+    document.querySelectorAll('.st').forEach((e, i) => { S3.setCan(i, e.classList.contains('can') && !e.classList.contains('busy')); S3.setBusy(i, e.classList.contains('srv')); });
   }
 
   // ---------- สถานะวัน ----------
@@ -168,6 +202,7 @@
     const el = p.el = document.createElement('div'); el.className = 'person m-happy walk' + (p.vip ? ' vip' : '');
     el.innerHTML = `<div class="bob">${avatar(p.look)}</div><div class="bub"></div><div class="pat"><i></i></div>`;
     el.addEventListener('click', (e) => { e.stopPropagation(); select(p); });
+    if (TD) el.insertAdjacentHTML('beforeend', '<div class="blanket"></div>');
     $('#people').appendChild(el); G.people.push(p); renderBubble(p);
     place(p, DOOR.x - 25, DOOR.y - 35, { dur: 0 });
     requestAnimationFrame(() => requestAnimationFrame(() => toSeat(p, () => { p.state = 'wait'; setWaiting(p, true); if (G.tut) tutor(); })));
@@ -186,7 +221,7 @@
     const g = G; p.el.classList.add('walk'); const dur = place(p, x, y, o);
     setTimeout(() => { if (G !== g) return; p.el.classList.remove('walk'); cb && cb(); }, dur * 1000 + 30);
   }
-  const toSeat = (p, cb) => { p.el.classList.remove('lie', 'hide'); p.el.style.zIndex = 5; moveThen(p, SEATS[p.seat] - 25, SEAT_Y, {}, cb); };
+  const toSeat = (p, cb) => { p.el.classList.remove('lie', 'hide'); p.el.style.zIndex = 5; const q = seatXY(p.seat); moveThen(p, q.x, q.y, {}, cb); };
   function mood(p) { const m = p.pat > .6 ? 'm-happy' : p.pat > .3 ? 'm-ok' : 'm-sad'; if (!p.el.classList.contains(m)) { p.el.classList.remove('m-happy', 'm-ok', 'm-sad'); p.el.classList.add(m); } }
   function setMood(p, m) { p.el.classList.remove('m-happy', 'm-ok', 'm-sad'); p.el.classList.add(m); }
 
@@ -225,7 +260,12 @@
     document.querySelectorAll('.st')[i].classList.add('busy');
     const pos = stPos(i); p.el.style.zIndex = 3;
     let x, y, o = {};
-    if (sv.pose === 'lie') { x = pos.x + 98 - 25; y = pos.y + 54 - 35; o = { rot: -90, sc: 1.02 }; }
+    if (TD) {
+      const a = ANC.rooms[i];
+      if (sv.pose === 'lie') { x = a.lie.x - 25; y = a.lie.y - 35; o = { rot: -90 + a.lieRot, sc: 1.05 }; }
+      else if (sv.pose === 'sit') { x = a.sit.x - 25; y = a.sit.y - 58; o = { sc: .95 }; }
+      else { x = a.hide.x - 25; y = a.hide.y - 35; o = { sc: .8 }; }
+    } else if (sv.pose === 'lie') { x = pos.x + 98 - 25; y = pos.y + 54 - 35; o = { rot: -90, sc: 1.02 }; }
     else if (st.s === 'foot') { x = pos.x + 77 - 25; y = pos.y + 4; o = { sc: .9 }; }
     else if (sv.pose === 'sit') { x = pos.x + 52 - 25; y = pos.y + 4; o = { sc: .9 }; }
     else { x = pos.x + 98 - 25; y = pos.y + 40 - 35; o = { sc: .8 }; }
@@ -246,9 +286,9 @@
   }
 
   function finish(p) {
-    const i = p.st, s = p.svc, pos = stPos(i); freeStation(i); p.st = -1;
+    const i = p.st, s = p.svc, pos = roomC(i); freeStation(i); p.st = -1;
     const k = p.syms.findIndex((sym, j) => !p.done.includes(j) && SYM[sym].ok.includes(s));
-    const cx = pos.x + 98, cy = pos.y + 30;
+    const cx = pos.x, cy = pos.y - 10;
     if (k >= 0) {
       p.done.push(k); renderBubble(p);
       G.combo++; G.bestCombo = Math.max(G.bestCombo, G.combo);
@@ -333,8 +373,8 @@
     if (G.tut === 1 || (G.tut === 4 && !G.sel)) {
       if (waiting) { pointAt(waiting.x + 25, waiting.y - 6); toast(G.tut === 1 ? 'แตะลูกค้าเพื่ออ่านอาการ' : 'ลูกค้าคนที่สองมาแล้ว แตะเลือกได้เลย', 2200); } else coach.classList.remove('on');
     } else if (G.tut === 2 || G.tut === 4) {
-      const want = SYM[G.sel.syms[0]].ok[0]; const i = STATIONS.findIndex((s) => s.s === want); const q = stPos(i);
-      pointAt(q.x + 98, q.y + 40); toast(`<b>${SYM[G.sel.syms[0]].n}</b> → แตะ <b>${SERV[want].n}</b>`, 3000);
+      const want = SYM[G.sel.syms[0]].ok[0]; const i = STATIONS.findIndex((s) => s.s === want); const q = roomC(i);
+      pointAt(q.x, q.y); toast(`<b>${SYM[G.sel.syms[0]].n}</b> → แตะ <b>${SERV[want].n}</b>`, 3000);
     } else if (G.tut === 3) { coach.classList.remove('on'); if (G.hold) { G.hold = false; toast('เยี่ยมมาก! เวลาเปิดร้านเริ่มเดินแล้ว ✨', 2400); } }
     else if (G.tut === 5) { coach.classList.remove('on'); G.tut = 0; save.seen.tut = 1; persist(); toast('เก่งมาก! ทำแบบนี้ไปเรื่อย ๆ ให้ได้เหรียญถึงเป้า 🌸', 2800); }
     renderPanel();
@@ -389,7 +429,7 @@
   }
 
   let last = 0, SPEED = 1;
-  function frame(ts) { requestAnimationFrame(frame); const dt = Math.min(.05, (ts - last) / 1000 || 0) * SPEED; last = ts; if (G && !G.paused && !G.over && !$('#title').classList.contains('on')) update(dt); }
+  function frame(ts) { requestAnimationFrame(frame); if (TD) { sync3d(); S3.render(ts); } const dt = Math.min(.05, (ts - last) / 1000 || 0) * SPEED; last = ts; if (G && !G.paused && !G.over && !$('#title').classList.contains('on')) update(dt); }
   requestAnimationFrame(frame);
   document.addEventListener('visibilitychange', () => { if (document.hidden && G && !G.over && !G.paused && !$('#title').classList.contains('on')) pause(); });
 
