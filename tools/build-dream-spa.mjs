@@ -14,14 +14,18 @@ const ga4 = /^G-[A-Z0-9]{4,}$/.test(config.ga4 || '') ? config.ga4 : '';
 const analytics = () => !ga4 ? '' :
   `<script async src="https://www.googletagmanager.com/gtag/js?id=${ga4}"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga4}');</script>\n`;
 
-const html = read('src/dream-spa/index.html')
+// เว็บโหลด three.js r128 จาก CDN (แคชร่วมกับเว็บอื่น) ไฟล์ออฟไลน์ฝังไว้ในไฟล์เดียว
+const three = (offline) => offline ? `<script>${read('vendor/three/three.min.js')}</script>\n` : '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>\n';
+const build = (offline) => read('src/dream-spa/index.html')
+  .replace(/<!-- @three -->\n?/, () => three(offline))
   .replace(/<!-- @inline-css (\S+) -->\n?/, (_, f) => read(f))
   .replace(/<!-- @inline-js (\S+) -->\n?/g, (_, f) => read(f))
   .replace(/<!-- @analytics -->\n?/, analytics)
   .replace(/<!-- @version -->/g, () => versionText);
-if (html.includes('<!-- @')) throw new Error('ยังมี placeholder ค้างใน dream-spa');
 mkdirSync(join(root, 'dist', 'dream-spa'), { recursive: true });
-for (const name of ['index.html', 'offline.html']) {
+for (const [name, offline] of [['index.html', false], ['offline.html', true]]) {
+  const html = build(offline);
+  if (html.includes('<!-- @')) throw new Error('ยังมี placeholder ค้างใน dream-spa/' + name);
   writeFileSync(join(root, 'dist', 'dream-spa', name), html);
   console.log(`dist/dream-spa/${name}  ${(html.length / 1024).toFixed(1)} KB  (${versionText})`);
 }

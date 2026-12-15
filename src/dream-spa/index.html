@@ -8,6 +8,7 @@
 <meta name="claude:search" content="เกมบริหารร้านสปาไทยแนวไทม์แมเนจเมนต์ รับลูกค้าที่มีอาการต่างกัน อ่านอาการแล้วส่งไปนวดไทย ประคบสมุนไพร อโรมา ชาขิง ชาเก๊กฮวย อบไอน้ำสมุนไพร แช่เท้า คัดกรองลูกค้าที่มีข้อห้าม เก็บเหรียญ อัปเกรดร้าน 10 วัน เล่นบนมือถือ">
 <meta name="description" content="เกมบริหารสปาไทย รับลูกค้า เลือกบริการให้ตรงอาการ คัดกรองข้อห้ามนวด เก็บเหรียญ อัปเกรดร้านให้เป็นสปาในฝัน">
 <!-- @analytics -->
+<!-- @three -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -45,6 +46,7 @@
 <div id="wrap">
   <div id="stage">
     <div id="bgArt"></div>
+    <canvas id="c3d" width="420" height="760"></canvas>
     <div id="stations"></div>
     <div id="people"></div>
     <div id="fronts"></div>
@@ -94,6 +96,7 @@
 const VERSION_TEXT = '<!-- @version -->';
 <!-- @inline-js src/dream-spa/data.js -->
 <!-- @inline-js src/dream-spa/art.js -->
+<!-- @inline-js src/dream-spa/scene3d.js -->
 <!-- @inline-js src/dream-spa/game.js -->
 </script>
 </body>
