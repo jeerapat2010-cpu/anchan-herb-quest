@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#3a1d2e">
+<title>สปาในฝัน · เรือนบัวหอม</title>
+<meta name="claude:search" content="เกมบริหารร้านสปาไทยแนวไทม์แมเนจเมนต์ รับลูกค้าที่มีอาการต่างกัน อ่านอาการแล้วส่งไปนวดไทย ประคบสมุนไพร อโรมา ชาขิง ชาเก๊กฮวย อบไอน้ำสมุนไพร แช่เท้า คัดกรองลูกค้าที่มีข้อห้าม เก็บเหรียญ อัปเกรดร้าน 10 วัน เล่นบนมือถือ">
+<meta name="description" content="เกมบริหารสปาไทย รับลูกค้า เลือกบริการให้ตรงอาการ คัดกรองข้อห้ามนวด เก็บเหรียญ อัปเกรดร้านให้เป็นสปาในฝัน">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DT9E54XRZZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DT9E54XRZZ');</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f0bf4f;--gold2:#ffe7a3;--plum:#3a1d2e;--ink:#4a2a18;--paper:#fff6e6;--ok:#3fae6a;--no:#e0574c;--s:1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#7a3b4e 0%,#3a1d2e 55%,#1e0f1a 100%);color:var(--paper);font-family:Mitr,'Noto Sans Thai','Leelawadee UI',Tahoma,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+svg.ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+#wrap{position:fixed;inset:0}
+#stage{position:absolute;left:50%;top:50%;width:420px;height:760px;transform:translate(-50%,-50%) scale(var(--s));transform-origin:50% 50%;overflow:hidden;border-radius:calc(18px / var(--s));box-shadow:0 30px 90px rgba(0,0,0,.55)}
+#bgArt,#bgArt svg{position:absolute;inset:0;width:100%;height:100%}
+.lant{animation:sway 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes sway{50%{transform:rotate(4deg)}}
+
+/* สถานี */
+#stations,#people,#fronts,#fx{position:absolute;inset:0}
+#people,#fronts,#fx{pointer-events:none}
+.st{position:absolute;width:196px;height:92px;border-radius:14px;filter:drop-shadow(0 6px 8px rgba(40,10,0,.35));transition:transform .15s,filter .2s}
+.st svg.art{position:absolute;inset:0;width:100%;height:100%}
+.st .lbl{position:absolute;left:8px;top:3px;font-size:11.5px;font-weight:500;color:#5a2e14;text-shadow:0 1px 0 rgba(255,255,255,.6);display:flex;align-items:center;gap:3px}
+.st .lbl .ic{width:15px;height:15px}
+.st.lock .lbl{color:#fff;text-shadow:none;opacity:.85}
+.st .lockmsg{position:absolute;inset:24px 0 0;display:grid;place-items:center;font-size:12.5px;color:#fff;opacity:.85;text-align:center;line-height:1.3}
+.st.can{cursor:pointer}
+.st.can::after{content:'';position:absolute;inset:-3px;border-radius:16px;border:2.5px solid #fff7c2;box-shadow:0 0 16px #ffe27a,inset 0 0 12px rgba(255,231,122,.5);animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.st.busy::after{display:none}
+.st:active{transform:scale(.97)}
+.st.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.st .staff{position:absolute;width:44px;height:52px;left:118px;top:4px;opacity:0;transition:opacity .3s}
+.st.srv .staff{opacity:1}
+.st.srv .staff .arm{animation:press .7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+.st.srv .staff .arm.r{animation-delay:-.35s}
+@keyframes press{50%{transform:translateY(4px)}}
+.steam path{animation:steam 2.2s linear infinite;opacity:0}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}30%{opacity:.75}100%{opacity:0;transform:translateY(-10px)}}
+.mist circle{animation:mist 3s ease-in-out infinite}
+@keyframes mist{50%{transform:translateY(-4px);opacity:.25}}
+.flame{animation:flick .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flick{to{transform:scaleY(1.25) scaleX(.85)}}
+.st .win{transition:fill .4s}
+.st.srv .win{fill:#ffb35a}
+.st.srv .steam path{animation-duration:1.4s}
+
+/* ด้านหน้าสถานี (ผ้าห่ม เคาน์เตอร์) */
+.fr{position:absolute;width:196px;height:92px}
+.fr svg{position:absolute;inset:0;width:100%;height:100%}
+.fr .prog{position:absolute;left:50%;top:-7px;width:96px;height:12px;margin-left:-48px;border-radius:8px;background:rgba(30,10,20,.7);border:1.5px solid #fff3c8;overflow:hidden;opacity:0;transition:opacity .2s}
+.fr .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7ee0a1,#3fae6a);border-radius:6px}
+.fr.on .prog{opacity:1}
+.fr .cover{opacity:0;transition:opacity .4s}
+.fr.on .cover{opacity:1}
+
+/* ลูกค้า */
+.person{position:absolute;left:0;top:0;width:50px;height:70px;transition:transform .7s cubic-bezier(.45,.05,.3,1);will-change:transform;pointer-events:none}
+.person.tap{pointer-events:auto;cursor:pointer}
+.person .av{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.person .bob{position:absolute;inset:0}
+.person.walk .bob{animation:walk .35s ease-in-out infinite}
+@keyframes walk{50%{transform:translateY(-3px) rotate(2deg)}}
+.person .mo{display:none}
+.person.m-happy .m-happy,.person.m-ok .m-ok,.person.m-sad .m-sad{display:inline}
+.person.m-sad .b1{transform:rotate(12deg);transform-box:fill-box;transform-origin:center}
+.person.m-sad .b2{transform:rotate(-12deg);transform-box:fill-box;transform-origin:center}
+.person.lie .eyes ellipse{ry:.6}
+.person .bub{position:absolute;bottom:68px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:3px 5px;border-radius:14px;background:#fffaf0;box-shadow:0 3px 8px rgba(0,0,0,.3);transition:opacity .2s,transform .2s;white-space:nowrap}
+.person .bub::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#fffaf0}
+.person .bub .ic{width:27px;height:27px}
+.person .bub .ic.done{opacity:.25}
+.person:not(.waiting) .bub{opacity:0;transform:translateX(-50%) scale(.6)}
+.person .pat{position:absolute;left:3px;right:3px;bottom:-7px;height:6px;border-radius:4px;background:rgba(0,0,0,.35);overflow:hidden}
+.person .pat i{display:block;height:100%;width:100%;background:#7ee08a;border-radius:4px;transition:width .3s linear,background .3s}
+.person:not(.waiting) .pat{opacity:0}
+.person.sel .av{filter:drop-shadow(0 0 6px #fff59a) drop-shadow(0 0 3px #fff)}
+.person.sel::before{content:'';position:absolute;left:-4px;right:-4px;bottom:-6px;height:12px;border-radius:50%;background:radial-gradient(#fff6a8,transparent 70%)}
+.person.hide{opacity:0;transition:transform .7s cubic-bezier(.45,.05,.3,1),opacity .3s}
+.person.vip .bub{background:linear-gradient(#fff6d0,#ffe08a)}
+
+/* HUD */
+#hud{position:absolute;left:8px;right:8px;top:8px;height:62px;display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:18px;background:linear-gradient(180deg,rgba(60,24,40,.86),rgba(40,14,28,.86));border:1.5px solid rgba(240,191,79,.65);box-shadow:0 8px 20px rgba(0,0,0,.35);backdrop-filter:blur(4px)}
+.dayb{width:46px;height:46px;border-radius:14px;background:linear-gradient(160deg,#f7d27a,#c98a2c);color:#4a2208;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.dayb small{font-size:10px}.dayb b{font-family:Chonburi,Mitr;font-size:21px;font-weight:400}
+.goal{flex:1;min-width:0}
+.gtop{display:flex;align-items:baseline;gap:4px;font-size:13px}
+#hCoin{font-family:Chonburi,Mitr;font-size:20px;color:var(--gold2);transition:transform .15s}
+#hCoin.pop{transform:scale(1.25)}
+.gof{opacity:.75}
+#hCombo{margin-left:auto;font-size:12px;color:#ffb3d0;font-weight:500}
+.gbar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.15);margin-top:3px}
+.gbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:linear-gradient(90deg,#ffd76a,#f08a3c);transition:width .3s}
+.gbar .mk{position:absolute;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#4a2a3a;border:2px solid #f0bf4f}
+.gbar .mk.on{background:radial-gradient(#fff,#ff8fb1 60%);box-shadow:0 0 8px #ff8fb1}
+.clock{position:relative;width:48px;height:48px;display:grid;place-items:center}
+.clock svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.clock .cbg{fill:rgba(0,0,0,.3);stroke:rgba(255,255,255,.18);stroke-width:4}
+.clock .cfg{fill:none;stroke:#8fe0b0;stroke-width:4;stroke-linecap:round;stroke-dasharray:100.5;stroke-dashoffset:0;transition:stroke .3s}
+.clock span{position:relative;font-size:11.5px;font-weight:500}
+.round{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(240,191,79,.5);font-size:12px}
+
+/* แผงล่าง */
+#panel{position:absolute;left:8px;right:8px;bottom:8px;height:116px;border-radius:18px;padding:9px 10px;background:linear-gradient(180deg,rgba(255,250,240,.97),rgba(250,236,214,.97));color:var(--ink);box-shadow:0 -4px 22px rgba(0,0,0,.35);border:1.5px solid #f0d49a;display:flex;gap:9px}
+#panel .pav{width:60px;flex:none;position:relative}
+#panel .pav svg{width:60px;height:84px}
+#panel .pinfo{flex:1;min-width:0;display:flex;flex-direction:column}
+#panel .pname{font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
+#panel .pname small{font-weight:400;font-size:11px;padding:1px 7px;border-radius:9px;background:#f3e1c3}
+#panel .pname .vipt{background:linear-gradient(#ffe48a,#f0b84a);color:#5a3000}
+#panel .pq{font-size:13px;line-height:1.35;margin:2px 0;flex:1;overflow:hidden}
+#panel .pvit{font-size:11.5px;color:#7a5a3a;display:flex;gap:10px}
+#panel .pact{display:flex;flex-direction:column;justify-content:center;gap:6px;width:92px;flex:none}
+.refer{padding:8px 4px;border-radius:12px;background:linear-gradient(180deg,#ff8a7a,#d8443a);color:#fff;font-size:12.5px;line-height:1.2;box-shadow:0 3px 0 #9a2a22}
+.refer:active{transform:translateY(2px);box-shadow:0 1px 0 #9a2a22}
+.pempty{flex:1;display:flex;flex-direction:column;justify-content:center;font-size:13.5px;line-height:1.45}
+.pempty b{color:#a0522d}
+.pmsg{font-size:13.5px;line-height:1.5;animation:rise .35s}
+.pempty .tipx{font-size:12px;color:#7a5a3a;margin-top:4px}
+
+/* ข้อความลอย */
+.float{position:absolute;font-weight:600;font-size:17px;color:#fff;text-shadow:0 2px 0 #7a3a0a,0 0 8px rgba(0,0,0,.5);animation:up 1.3s ease-out forwards;white-space:nowrap;display:flex;align-items:center;gap:3px}
+.float .ic{width:18px;height:18px}
+.float.bad{color:#ffb0a8;text-shadow:0 2px 0 #6a0a0a}
+.float.good{color:#b8ffcf;text-shadow:0 2px 0 #0a4a2a}
+@keyframes up{0%{opacity:0;transform:translate(-50%,6px) scale(.7)}15%{opacity:1;transform:translate(-50%,-4px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-46px)}}
+.spark{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(#fff,#ffd23f 60%,transparent);animation:spark .8s ease-out forwards}
+@keyframes spark{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+.petal{position:absolute;top:-20px;width:12px;height:9px;border-radius:60% 0;background:linear-gradient(#ffd0e0,#f48fb1);opacity:.85;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),800px) rotate(540deg)}}
+
+/* โค้ช */
+#coach{position:absolute;inset:0;pointer-events:none;display:none}
+#coach.on{display:block}
+#coach .hand{position:absolute;font-size:34px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));animation:tapme 1s ease-in-out infinite;transition:left .3s,top .3s}
+@keyframes tapme{50%{transform:translateY(10px) scale(.9)}}
+
+/* overlay / modal */
+.overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.overlay.on{display:flex}
+#title{background:radial-gradient(circle at 50% 40%,rgba(58,29,46,.35),rgba(20,8,16,.8));backdrop-filter:blur(3px)}
+.tcard,.mcard{width:min(420px,100%);max-height:100%;overflow:auto;text-align:center;padding:20px 20px 18px;border-radius:26px;background:linear-gradient(165deg,rgba(255,250,240,.98),rgba(250,232,206,.98));color:var(--ink);border:2px solid #f0d49a;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 5px rgba(240,191,79,.15);animation:rise .55s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.logo svg{width:130px;height:96px;filter:drop-shadow(0 6px 14px rgba(240,98,146,.45));animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
+.sub{color:#b0622a;font-size:13.5px;letter-spacing:.04em}
+h1{font-family:Chonburi,Mitr,serif;font-weight:400;font-size:46px;line-height:1.15;margin:2px 0;background:linear-gradient(180deg,#e0457b,#a8325e 60%,#6a1f40);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #ffd9e6)}
+.tag{margin:2px 0 6px;color:#7a5a3a;font-size:14px}
+.rank{font-size:13px;color:#8a4a2a;margin-bottom:12px;min-height:18px}
+.rank b{color:#c0306a}
+.tbtns{display:flex;flex-direction:column;gap:9px}
+.tbtns .row{display:flex;gap:8px}
+.tbtns .row button{flex:1;font-size:13.5px;padding:10px 4px}
+.btn,.tbtns button{padding:11px 16px;border-radius:14px;background:#fff;border:1.5px solid #e8c98a;color:var(--ink);box-shadow:0 3px 0 #e0c08a;transition:transform .12s}
+.btn:active,.tbtns button:active{transform:translateY(2px);box-shadow:0 1px 0 #e0c08a}
+.pri,.btn.pri,.tbtns .pri{background:linear-gradient(180deg,#ff8fb1,#d8457a);color:#fff;font-weight:600;font-size:18px;border:0;box-shadow:0 5px 0 #8a1f48,0 10px 22px rgba(160,40,90,.35)}
+.pri:active,.btn.pri:active{box-shadow:0 2px 0 #8a1f48}
+.btn.gold{background:linear-gradient(180deg,#ffe08a,#e8a83a);border:0;color:#4a2208;font-weight:600;box-shadow:0 4px 0 #9a5a14}
+.note{font-size:11.5px;color:#8a6a4a;margin:14px 0 0;line-height:1.5}
+.credit{position:fixed;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#ffe9cc;text-shadow:0 1px 3px #000;pointer-events:none}
+.credit .ver{display:block;font-size:11px;opacity:.75}
+#modal{background:rgba(20,8,16,.55);backdrop-filter:blur(2px)}
+.mcard{text-align:left}
+.mcard h2{font-family:Chonburi,Mitr;font-weight:400;font-size:25px;margin:0 0 4px;color:#a8325e;text-align:center}
+.mcard h3{margin:12px 0 4px;font-size:15px;color:#a0522d}
+.mcard p{margin:6px 0;font-size:14px;line-height:1.55}
+.mcard .btns{display:flex;gap:8px;margin-top:14px}
+.mcard .btns .btn{flex:1}
+.mentor{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:16px;padding:10px;border:1px solid #f0d49a;margin:8px 0}
+.mentor svg{width:62px;height:70px;flex:none}
+.mentor div{font-size:14px;line-height:1.5}
+.mentor b{color:#2f7d6d}
+.svc{display:flex;gap:10px;background:#fff;border-radius:16px;padding:10px;border:1px solid #f0d49a;margin:8px 0}
+.svc .ic{width:40px;height:40px;flex:none}
+.svc .t{font-weight:600;font-size:15.5px}
+.svc .u{font-size:13px;line-height:1.45;margin-top:2px}
+.svc .c{font-size:12.5px;line-height:1.45;margin-top:4px;color:#a8322a}
+.svc .sy{display:flex;gap:4px;align-items:center;font-size:12px;color:#7a5a3a;margin-top:4px;flex-wrap:wrap}
+.svc .sy .ic{width:20px;height:20px}
+.warn{border:2px solid #e0574c;background:#fff4f2}
+.stars{display:flex;justify-content:center;gap:8px;margin:6px 0 4px}
+.stars .ic{width:54px;height:54px;opacity:.18;filter:grayscale(1);transform:scale(.6);transition:all .45s cubic-bezier(.3,1.6,.5,1)}
+.stars .ic.on{opacity:1;filter:none;transform:none}
+.res{display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:14px;background:#fff;border-radius:14px;padding:10px 14px;border:1px solid #f0d49a}
+.res b{text-align:right}
+.tipbox{background:#eef8f2;border:1px solid #a8d8b8;border-radius:14px;padding:9px 12px;font-size:13px;line-height:1.5;margin-top:10px;color:#24523a}
+.wallet{display:flex;align-items:center;justify-content:center;gap:6px;font-size:18px;font-weight:600;color:#8a4a12;margin:4px 0 8px}
+.wallet .ic{width:24px;height:24px}
+.shop{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:9px 10px;border:1px solid #f0d49a}
+.item .ic{width:38px;height:38px;flex:none}
+.item .t{font-weight:600;font-size:14.5px}
+.item .d{font-size:12px;color:#7a5a3a;line-height:1.35}
+.item .lv{font-size:11px;color:#c0306a}
+.item button{margin-left:auto;flex:none;min-width:78px;padding:8px 6px;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:3px}
+.item button .ic{width:16px;height:16px}
+.item button:disabled{opacity:.45;filter:grayscale(.6)}
+.item.max button{background:#e8f6ec;color:#2a7a4a;box-shadow:none}
+.daygrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dcell{text-align:left;padding:10px 12px;border-radius:14px;background:#fff;border:1.5px solid #f0d49a;color:var(--ink);box-shadow:0 3px 0 #e8cf9a}
+.dcell b{display:block;font-size:13.5px}.dcell small{font-size:11.5px;color:#8a6a4a}
+.dcell .ds{font-size:14px;letter-spacing:1px}
+.dcell:disabled{opacity:.45}
+.tabs{display:flex;gap:6px;margin:6px 0}
+.tabs button{flex:1;padding:8px 4px;border-radius:12px;background:#f6e6c8;font-size:13.5px}
+.tabs button.on{background:linear-gradient(180deg,#ff8fb1,#d8457a);color:#fff}
+.safety{display:flex;flex-direction:column;gap:6px}
+.safety div{background:#fff;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.45;border-left:5px solid #e0574c}
+.safety div b{color:#c0392b;margin-right:6px}
+.small{font-size:12px;color:#8a6a4a;line-height:1.5}
+#toast{position:fixed;left:50%;top:auto;bottom:calc(50% - 380px * var(--s,1) + 132px * var(--s,1));transform:translate(-50%,20px);padding:10px 16px;border-radius:14px;background:rgba(40,14,28,.92);color:#fff;font-size:14px;line-height:1.4;max-width:min(360px,90vw);text-align:center;opacity:0;pointer-events:none;transition:all .3s;z-index:30;border:1px solid rgba(240,191,79,.6)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== ฉาก 3 มิติ ===== */
+#c3d{position:absolute;inset:0;width:100%;height:100%;display:none}
+.td #c3d{display:block}
+.td{background:radial-gradient(120% 60% at 50% 100%,#f6b26b 0%,#c4605a 35%,#5a3060 70%,#2a1430 100%)}
+.td #bgArt{display:none}
+.td #stations{pointer-events:none}
+.td .st{position:absolute;left:0;top:0;width:0;height:0;filter:none;border-radius:0}
+.td .st::after{display:none}
+.td .st .lbl{position:absolute;transform:translate(-4px,-50%);white-space:nowrap;padding:2px 8px 2px 4px;border-radius:10px;background:rgba(255,248,236,.92);box-shadow:0 2px 6px rgba(0,0,0,.3);font-size:11px;color:#5a2e14;text-shadow:none;transition:transform .2s,box-shadow .2s}
+.td .st .lbl span{display:flex;flex-direction:column;line-height:1.15}
+.td .st .lbl small{font-size:9.5px;color:#8a3a5a}
+.td .st.lock .lbl{background:rgba(60,30,60,.85);color:#fff}
+.td .st.lock .lbl small{color:#ffd0e0}
+.td .st.can .lbl{background:linear-gradient(#fff7c2,#ffe27a);box-shadow:0 0 12px #ffe27a,0 2px 6px rgba(0,0,0,.3);animation:pulse 1.1s ease-in-out infinite}
+.td .st.shake .lbl{animation:shake .35s}
+.td .st .stf{position:absolute;width:44px;height:52px;opacity:0;transition:opacity .3s}
+.td .st.srv .stf{opacity:1}
+.td .st .stf .staff{position:static;width:100%;height:100%;opacity:1}
+.td .st.srv .stf .arm{animation:press .7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+.td .st.srv .stf .arm.r{animation-delay:-.35s}
+.person .blanket{display:none;position:absolute;left:8px;right:8px;top:44px;bottom:4px;border-radius:8px;background:linear-gradient(90deg,#f7efe2,#e8dcc8);box-shadow:inset 0 3px 0 #fff,0 1px 3px rgba(0,0,0,.25)}
+.person.lie .blanket{display:block}
+</style>
+</head>
+<body>
+<svg id="defs" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <linearGradient id="gShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+    <radialGradient id="gFace" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#a0502a" stop-opacity=".22"/></radialGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#f0bf4f"/><stop offset="1" stop-color="#b9781c"/></linearGradient>
+    <linearGradient id="gSkinA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0c2"/><stop offset="1" stop-color="#e3a274"/></linearGradient>
+    <radialGradient id="gCloth" cx=".35" cy=".3"><stop offset="0" stop-color="#fffbe8"/><stop offset=".7" stop-color="#e6d6a6"/><stop offset="1" stop-color="#bfa86a"/></radialGradient>
+    <linearGradient id="gLav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7c4ff"/><stop offset="1" stop-color="#7d5bd0"/></linearGradient>
+    <linearGradient id="gCupG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e9d9c8"/></linearGradient>
+    <linearGradient id="gCupC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f1e6c0"/></linearGradient>
+    <linearGradient id="gSteam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bcd8ea"/></linearGradient>
+    <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a6e"/><stop offset="1" stop-color="#c8302a"/></linearGradient>
+    <linearGradient id="gPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0ec"/><stop offset="1" stop-color="#f06292"/></linearGradient>
+    <radialGradient id="gLamp" cx=".5" cy=".4"><stop offset="0" stop-color="#fff6d0"/><stop offset=".5" stop-color="#ffb347"/><stop offset="1" stop-color="#c4561e"/></radialGradient>
+    <linearGradient id="gPot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a8f98"/><stop offset=".4" stop-color="#e6e8ec"/><stop offset="1" stop-color="#6a6f78"/></linearGradient>
+    <linearGradient id="gClay" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3a1a"/><stop offset=".45" stop-color="#c8703e"/><stop offset="1" stop-color="#6a2e14"/></linearGradient>
+    <linearGradient id="gCabin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d09a62"/><stop offset="1" stop-color="#9a6232"/></linearGradient>
+    <linearGradient id="gWater" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gDoor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6a3418"/><stop offset=".5" stop-color="#9a5a30"/><stop offset="1" stop-color="#6a3418"/></linearGradient>
+    <linearGradient id="gPlank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+    <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9774a"/><stop offset=".6" stop-color="#9c5c34"/><stop offset="1" stop-color="#7a4222"/></linearGradient>
+    <radialGradient id="gVignette" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#ffd9a0" stop-opacity=".12"/><stop offset="1" stop-color="#1a0a10" stop-opacity=".45"/></radialGradient>
+    <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcb8"/><stop offset="1" stop-color="#e2bf92"/></linearGradient>
+    <linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4a8a"/><stop offset=".5" stop-color="#e98a6a"/><stop offset="1" stop-color="#ffd08a"/></linearGradient>
+  </defs>
+</svg>
+
+<div id="wrap">
+  <div id="stage">
+    <div id="bgArt"></div>
+    <canvas id="c3d" width="420" height="760"></canvas>
+    <div id="stations"></div>
+    <div id="people"></div>
+    <div id="fronts"></div>
+    <div id="hud">
+      <div class="dayb"><small>วันที่</small><b id="hDay">1</b></div>
+      <div class="goal">
+        <div class="gtop"><span id="hCoin">0</span><span class="gof">/ <span id="hGoal">0</span></span><span id="hCombo"></span></div>
+        <div class="gbar"><i id="hFill"></i><b class="mk m1"></b><b class="mk m2"></b><b class="mk m3"></b></div>
+      </div>
+      <div class="clock"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" class="cbg"/><circle id="hRing" cx="20" cy="20" r="16" class="cfg"/></svg><span id="hTime">10:00</span></div>
+      <button id="pauseBtn" class="round" aria-label="พัก">❚❚</button>
+    </div>
+    <div id="panel"></div>
+    <div id="fx"></div>
+    <div id="coach"><div class="hand">👆</div></div>
+  </div>
+</div>
+
+<section id="title" class="overlay on">
+  <div class="tcard">
+    <div class="logo">
+      <svg viewBox="0 0 120 90" aria-hidden="true"><g transform="translate(60 62)">
+        <path d="M0-54q16 22 0 50-16-28 0-50z" fill="url(#gPink)"/>
+        <path d="M0-4Q-30-6-40-36q26 4 40 32zM0-4q30-2 40-32-26 4-40 32z" fill="url(#gPink)"/>
+        <path d="M0-4q-34 12-50-6 28-10 50 6zM0-4q34 12 50-6-28-10-50 6z" fill="#f48fb1"/>
+        <path d="M-44 6q44 18 88 0" stroke="url(#gGold)" stroke-width="3" fill="none"/>
+      </g></svg>
+    </div>
+    <div class="sub">เรือนบัวหอม · เกมบริหารสปาไทย</div>
+    <h1>สปาในฝัน</h1>
+    <p class="tag">อ่านอาการ · เลือกบริการให้ตรง · คัดกรองให้ปลอดภัย</p>
+    <div id="rankLine" class="rank"></div>
+    <div class="tbtns">
+      <button id="playBtn" class="pri">เริ่มเปิดร้าน</button>
+      <div class="row"><button id="daysBtn">📅 เลือกวัน</button><button id="bookBtn">📖 ตำราสปา</button></div>
+      <div class="row"><button id="sndBtn">🔊 เสียง: เปิด</button><button id="resetBtn">↺ เริ่มใหม่</button></div>
+    </div>
+    <p class="note">เนื้อหาความรู้เพื่อการเรียนรู้เบื้องต้น บริการสปาช่วยให้ผ่อนคลาย ไม่ใช่การรักษาโรค หากอาการรุนแรงควรพบแพทย์</p>
+  </div>
+  <div class="credit">ริเริ่มโดย ภก.จีรภัทร พลายงาม · สสจ.สมุทรปราการ<span class="ver">เวอร์ชัน 2.0 · อัปเดต 15 ธ.ค. 2569 14:05 น.</span></div>
+</section>
+
+<section id="modal" class="overlay"><div class="mcard" id="mcard"></div></section>
+<div id="toast"></div>
+
+<script>
+const VERSION_TEXT = 'เวอร์ชัน 2.0 · อัปเดต 15 ธ.ค. 2569 14:05 น.';
+// ข้อมูลเกม "สปาในฝัน" — บริการ อาการ ลูกค้าที่ต้องงดบริการ วัน และของอัปเกรด
+// เนื้อหาความรู้เขียนแบบไม่เกินจริง เพื่อการเรียนรู้เบื้องต้นเท่านั้น
+
+const SERV = {
+  massage: { n: 'นวดไทย', t: 9, pay: 60, pose: 'lie', staff: true,
+    use: 'ปวดเมื่อยกล้ามเนื้อ บ่า ไหล่ หลัง จากท่าทางการทำงานซ้ำ ๆ',
+    care: 'ห้ามนวดเมื่อมีไข้เกิน 38.5 °C บริเวณที่บวมแดงร้อนหรือบาดเจ็บเฉียบพลัน ความดันสูงมากร่วมกับมีอาการ แผลเปิด ผิวหนังติดเชื้อ กระดูกหัก หรือกินยาละลายลิ่มเลือด' },
+  compress: { n: 'ประคบสมุนไพร', t: 8, pay: 70, pose: 'lie', staff: true,
+    use: 'ข้อตึง ปวดเมื่อยเรื้อรัง ความร้อนจากลูกประคบ (ไพล ขมิ้นชัน ตะไคร้ ผิวมะกรูด) ช่วยให้กล้ามเนื้อคลายตัว',
+    care: 'ห้ามประคบร้อนบริเวณที่บวมแดงร้อนใน 24-48 ชั่วโมงแรก ให้ประคบเย็นก่อน ระวังผิวไหม้ในผู้สูงอายุและผู้เป็นเบาหวานที่ผิวรับความรู้สึกน้อย หลังประคบไม่ควรอาบน้ำทันที' },
+  aroma: { n: 'อโรมาบำบัด', t: 8, pay: 65, pose: 'lie', staff: true,
+    use: 'เครียด อยากผ่อนคลาย กลิ่นหอมอย่างลาเวนเดอร์หรือตะไคร้ช่วยให้รู้สึกสงบลง',
+    care: 'น้ำมันหอมระเหยต้องเจือจางก่อนทาผิว ห้ามกิน ระวังในหญิงตั้งครรภ์ เด็กเล็ก ผู้แพ้ง่าย และผู้ที่เป็นหอบหืด' },
+  ginger: { n: 'ชาขิง', t: 4, pay: 25, pose: 'sit',
+    use: 'ท้องอืด แน่นท้อง คลื่นไส้เล็กน้อย ขิงมีรสเผ็ดร้อน ช่วยขับลม',
+    care: 'ผู้ที่กินยาละลายลิ่มเลือดไม่ควรกินขิงปริมาณมาก ถ้าปวดท้องรุนแรงหรืออาเจียนมากควรพบแพทย์' },
+  chrys: { n: 'ชาเก๊กฮวย', t: 4, pay: 25, pose: 'sit',
+    use: 'ร้อนใน กระหายน้ำ ตำรับพื้นบ้านดื่มเก๊กฮวยเพื่อให้สดชื่นและแก้ร้อนใน',
+    care: 'ผู้เป็นเบาหวานควรลดน้ำตาล และดื่มน้ำเปล่าให้เพียงพอด้วย' },
+  sauna: { n: 'อบไอน้ำสมุนไพร', t: 7, pay: 55, pose: 'hide',
+    use: 'คัดจมูกเล็กน้อยโดยไม่มีไข้ เมื่อยตัว ไอน้ำจากไพล ตะไคร้ ใบมะขาม ช่วยให้รู้สึกโล่งและผ่อนคลาย',
+    care: 'ห้ามอบเมื่อมีไข้ ความดันสูงมาก โรคหัวใจ ตั้งครรภ์ เพิ่งกินอาหารอิ่ม หรือดื่มสุรา อบเป็นรอบสั้น ๆ สลับพัก และดื่มน้ำชดเชย' },
+  foot: { n: 'แช่เท้าสมุนไพร', t: 6, pay: 45, pose: 'sit',
+    use: 'เท้าล้า ยืนหรือเดินนาน แช่น้ำอุ่นผสมตะไคร้ มะกรูด ไพล ช่วยให้เท้าผ่อนคลาย',
+    care: 'ผู้เป็นเบาหวานที่เท้าชาต้องทดสอบน้ำไม่ให้ร้อนเกิน งดแช่เมื่อมีแผลที่เท้า' },
+};
+
+// อาการที่ลูกค้าบอก -> บริการที่ถูกต้อง (ok) ; day = วันแรกที่เริ่มมีลูกค้าอาการนี้
+const SYM = {
+  ache: { n: 'ปวดเมื่อยบ่าไหล่หลัง', ok: ['massage', 'compress'], day: 1, lines: [
+    'นั่งทำงานหน้าคอมทั้งวัน ปวดบ่าไหล่ ต้นคอตึงมาก',
+    'ยกกล่องของทั้งอาทิตย์ หลังตึงไปหมด',
+    'ขับรถทางไกลมา ปวดเมื่อยหลังกับไหล่',
+    'ก้มเล่นมือถือนาน คอบ่าแข็งเป๊ก',
+    'ทำสวนมาทั้งวัน ปวดเมื่อยหลังไปหมด'] },
+  belly: { n: 'ท้องอืด แน่นท้อง', ok: ['ginger'], day: 1, lines: [
+    'กินข้าวเที่ยงเยอะไป ท้องอืดแน่นท้อง',
+    'ท้องเฟ้อ เรอบ่อย รู้สึกแน่น ๆ',
+    'เมารถมานิดหน่อย คลื่นไส้ ๆ'] },
+  stiff: { n: 'ข้อตึง เมื่อยเรื้อรัง', ok: ['compress', 'massage'], day: 2, lines: [
+    'ข้อเข่าตึง ๆ เมื่อยเรื้อรังมาหลายเดือน ไม่บวมนะ',
+    'ไหล่ติดขัด เมื่อยเรื้อรัง อยากได้อะไรอุ่น ๆ',
+    'น่องตึงตั้งแต่วิ่งเมื่อสัปดาห์ก่อน ตอนนี้ไม่บวมแล้ว'] },
+  stress: { n: 'เครียด นอนไม่ค่อยหลับ', ok: ['aroma'], day: 3, lines: [
+    'งานเยอะ เครียดมาก นอนไม่ค่อยหลับ',
+    'สอบเสร็จแล้ว อยากผ่อนคลายสมองสุด ๆ',
+    'ช่วงนี้ใจไม่สงบ อยากได้กลิ่นหอม ๆ ผ่อนคลาย'] },
+  heat: { n: 'ร้อนใน กระหายน้ำ', ok: ['chrys'], day: 3, lines: [
+    'ร้อนใน ปากเป็นแผลร้อนใน คอแห้ง',
+    'อากาศร้อนมาก กระหายน้ำสุด ๆ',
+    'กินของทอดเยอะ รู้สึกร้อนใน'] },
+  nose: { n: 'คัดจมูก ไม่มีไข้', ok: ['sauna'], day: 5, lines: [
+    'คัดจมูกนิดหน่อย วัดไข้แล้วไม่มีไข้',
+    'จมูกตัน ๆ จากแอร์ อยากโล่ง ๆ',
+    'เมื่อยตัว คัดจมูกเล็กน้อย ไม่มีไข้'] },
+  feet: { n: 'เท้าล้า ขาเมื่อย', ok: ['foot', 'massage'], day: 6, lines: [
+    'ยืนขายของทั้งวัน เท้าล้ามาก',
+    'เดินเที่ยวตลาดน้ำมาทั้งวัน ขาเมื่อยเท้าล้า',
+    'ใส่ส้นสูงไปงานแต่ง เท้าระบมไปหมด'] },
+};
+
+// ลูกค้าที่ "ต้องงดบริการและให้คำแนะนำ" (ข้อห้าม) — sym = อาการที่ลูกค้าคิดว่าตัวเองเป็น, vit = สัญญาณชีพที่แสดง
+const FLAGS = {
+  fever: { day: 2, sym: 'ache', q: 'ปวดเมื่อยทั้งตัว หนาว ๆ ร้อน ๆ อยากนวดให้หายเมื่อย', vit: { t: 38.9 },
+    tag: 'ไข้สูง', why: 'ไข้เกิน 38.5 °C เป็นข้อห้ามนวดและห้ามอบไอน้ำ อาการปวดเมื่อยอาจมาจากการติดเชื้อ แนะนำให้พักผ่อน ดื่มน้ำมาก ๆ เช็ดตัวลดไข้ และพบแพทย์ถ้าไข้ไม่ลด' },
+  sprain: { day: 2, sym: 'stiff', q: 'ข้อเท้าพลิกเมื่อเช้านี้เอง บวม แดง ร้อน ขอประคบร้อนหน่อย',
+    tag: 'บาดเจ็บเฉียบพลัน', why: 'บวมแดงร้อนภายใน 24-48 ชั่วโมงแรก ห้ามนวดและห้ามประคบร้อน เพราะจะบวมมากขึ้น แนะนำ พัก ประคบเย็น พันผ้ายืด ยกเท้าสูง ถ้าปวดมากหรือลงน้ำหนักไม่ได้ควรพบแพทย์' },
+  bp: { day: 3, sym: 'stress', q: 'ปวดหัวตุบ ๆ ตาพร่ามัว อยากนวดผ่อนคลายหน่อย', vit: { bp: '184/112' },
+    tag: 'ความดันสูงมาก', why: 'ความดันสูงมากร่วมกับปวดศีรษะ ตาพร่า เป็นสัญญาณอันตราย ห้ามนวดและห้ามอบ แนะนำให้นั่งพักและพบแพทย์โดยเร็ว' },
+  shingles: { day: 4, sym: 'ache', q: 'มีผื่นแดงเป็นตุ่มใสเรียงเป็นแนวที่หลัง แสบ ๆ ร้อน ๆ อยากนวดหลัง',
+    tag: 'ผิวหนังติดเชื้อ', why: 'ผื่นตุ่มใสเรียงเป็นแนวและแสบร้อนเข้าได้กับงูสวัด เป็นโรคผิวหนังติดเชื้อ ห้ามนวด แนะนำพบแพทย์เพื่อรับยาโดยเร็ว' },
+  warfarin: { day: 4, sym: 'ache', q: 'กินยาละลายลิ่มเลือดอยู่ แต่ปวดหลังมาก อยากนวดแรง ๆ',
+    tag: 'ยาละลายลิ่มเลือด', why: 'ผู้ที่กินยาละลายลิ่มเลือดเสี่ยงเลือดออกใต้ผิวหนังเมื่อถูกนวดกดแรง ควรงดนวดแบบกดและปรึกษาแพทย์ผู้รักษาก่อน' },
+  beer: { day: 5, sym: 'nose', q: 'เพิ่งดื่มเบียร์มาสองขวด ขอเข้าห้องอบไอน้ำให้สร่างหน่อย',
+    tag: 'ดื่มสุรา', why: 'ดื่มสุราแล้วอบไอน้ำเสี่ยงขาดน้ำ ความดันตก หน้ามืดล้มได้ ห้ามอบ แนะนำดื่มน้ำเปล่า พักให้สร่างก่อน' },
+  pregnant: { day: 5, sym: 'nose', q: 'ตั้งครรภ์ห้าเดือนค่ะ คัดจมูก อยากเข้าห้องอบสมุนไพร', female: true,
+    tag: 'ตั้งครรภ์', why: 'หญิงตั้งครรภ์ห้ามอบไอน้ำสมุนไพร เพราะความร้อนสูงอาจเป็นอันตรายต่อแม่และทารก แนะนำล้างจมูกด้วยน้ำเกลือ และปรึกษาแพทย์ที่ฝากครรภ์' },
+  dvt: { day: 6, sym: 'feet', q: 'เพิ่งนั่งเครื่องบินมาสิบสองชั่วโมง น่องขวาบวมแดง ร้อน ปวดข้างเดียว',
+    tag: 'สงสัยลิ่มเลือด', why: 'ขาบวมแดงร้อนข้างเดียวหลังนั่งนาน สงสัยลิ่มเลือดอุดตันหลอดเลือดดำ ห้ามนวดและห้ามแช่ร้อนเด็ดขาด ต้องรีบพบแพทย์ทันที' },
+  diabetic: { day: 6, sym: 'feet', q: 'เป็นเบาหวาน มีแผลที่ฝ่าเท้ายังไม่หาย อยากแช่เท้าสมุนไพร',
+    tag: 'แผลเปิดที่เท้า', why: 'งดแช่เท้าเมื่อมีแผลเปิด เสี่ยงติดเชื้อ ผู้เป็นเบาหวานควรให้แพทย์หรือพยาบาลดูแลแผลที่เท้า' },
+};
+
+// สถานีในร้าน 8 ช่อง (2 คอลัมน์ x 4 แถว)
+const STATIONS = [
+  { id: 'm1', s: 'massage', day: 1, label: 'เตียงนวดไทย' },
+  { id: 'm2', s: 'massage', day: 2, buy: 'bed2', label: 'เตียงนวดไทย 2' },
+  { id: 'cp', s: 'compress', day: 2, label: 'มุมประคบสมุนไพร' },
+  { id: 'ar', s: 'aroma', day: 3, label: 'ห้องอโรมา' },
+  { id: 'gi', s: 'ginger', day: 1, label: 'บาร์ชาขิง' },
+  { id: 'ch', s: 'chrys', day: 3, label: 'บาร์ชาเก๊กฮวย' },
+  { id: 'sa', s: 'sauna', day: 5, label: 'ห้องอบสมุนไพร' },
+  { id: 'ft', s: 'foot', day: 6, label: 'มุมแช่เท้า' },
+];
+
+// วัน: len = วินาที, gap = ช่วงลูกค้ามา (วินาที), pat = ความอดทน (วินาที), flag/combo/vip = โอกาส
+const DAYS = [
+  { t: 'วันเปิดร้าน', sub: 'คุณยายฝากเรือนบัวหอมไว้ให้ดูแล', len: 75, gap: [6, 8], pat: 38, flag: 0, combo: 0, vip: 0, goal: 200 },
+  { t: 'ลูกประคบหอมฟุ้ง', sub: 'บริการใหม่: ประคบสมุนไพร · ต้องคัดกรองลูกค้าแล้ว', len: 80, gap: [5.5, 7.5], pat: 36, flag: .14, combo: .1, vip: 0, goal: 270, intro: ['compress', 'refer'] },
+  { t: 'กลิ่นหอมผ่อนคลาย', sub: 'บริการใหม่: อโรมาบำบัด และชาเก๊กฮวย', len: 85, gap: [5, 7], pat: 34, flag: .15, combo: .2, vip: 0, goal: 340, intro: ['aroma', 'chrys'] },
+  { t: 'คิวยาวหน้าร้าน', sub: 'ร้านเริ่มดัง ลูกค้า VIP เริ่มมา', len: 90, gap: [4.6, 6.4], pat: 32, flag: .16, combo: .25, vip: .08, goal: 420 },
+  { t: 'ไอน้ำสมุนไพร', sub: 'บริการใหม่: ห้องอบไอน้ำสมุนไพร', len: 90, gap: [4.4, 6], pat: 31, flag: .18, combo: .25, vip: .08, goal: 540, intro: ['sauna'] },
+  { t: 'เท้าเบาสบาย', sub: 'บริการใหม่: แช่เท้าสมุนไพร', len: 95, gap: [4.2, 5.8], pat: 30, flag: .18, combo: .3, vip: .1, goal: 660, intro: ['foot'] },
+  { t: 'เทศกาลสงกรานต์', sub: 'นักท่องเที่ยวแน่นร้าน', len: 95, gap: [3.8, 5.2], pat: 29, flag: .18, combo: .3, vip: .1, goal: 760 },
+  { t: 'คืนวันศุกร์', sub: 'คนทำงานเลิกงานมาพักผ่อน', len: 100, gap: [3.7, 5], pat: 28, flag: .2, combo: .35, vip: .12, goal: 860 },
+  { t: 'รีวิวออนไลน์', sub: 'มีนักรีวิวแฝงตัวมาเป็นลูกค้า', len: 100, gap: [3.5, 4.8], pat: 27, flag: .2, combo: .35, vip: .14, goal: 950 },
+  { t: 'วันตรวจมาตรฐานสปา', sub: 'ผู้ตรวจมาประเมิน ทั้งบริการและความปลอดภัย', len: 110, gap: [3.4, 4.6], pat: 27, flag: .22, combo: .35, vip: .16, goal: 1080 },
+];
+
+// ของอัปเกรด (ซื้อได้ระหว่างวัน)
+const SHOP = [
+  { id: 'bed2', n: 'เตียงนวดไทยเตียงที่ 2', d: 'รับลูกค้านวดพร้อมกันได้ 2 คน', cost: [220], day: 2, icon: 'massage' },
+  { id: 'seat', n: 'ม้านั่งรอเพิ่ม', d: 'ที่นั่งรอจาก 4 เป็น 5 ที่ ลูกค้ามามากขึ้น', cost: [160], day: 2, icon: 'seat' },
+  { id: 'speed', n: 'อบรมทีมหมอนวด', d: 'บริการเร็วขึ้นระดับละ 12%', cost: [150, 300, 520], day: 2, icon: 'speed' },
+  { id: 'music', n: 'วงดนตรีไทยบรรเลง', d: 'ลูกค้ารอได้นานขึ้นระดับละ 18%', cost: [130, 300], day: 2, icon: 'music' },
+  { id: 'decor', n: 'ตกแต่งดอกไม้และโคมไฟ', d: 'ทิปเพิ่มระดับละ 20% และร้านสวยขึ้น', cost: [110, 240, 420], day: 2, icon: 'decor' },
+  { id: 'kettle', n: 'กาต้มชาทองเหลืองใบใหญ่', d: 'ชาเสิร์ฟเร็วขึ้นเท่าตัว', cost: [140], day: 3, icon: 'kettle' },
+];
+
+const RANKS = [
+  [0, 'เรือนบัวในซอยเล็ก'], [5, 'สปาประจำชุมชน'], [11, 'สปายอดนิยม'], [17, 'สปาระดับสี่ดอกบัว'], [23, 'สปาระดับห้าดอกบัว'], [28, 'สปาในฝัน'],
+];
+
+const NAMES_F = ['คุณแอน', 'พี่ฝน', 'น้องมิว', 'คุณเจน', 'พี่ปลา', 'คุณต่าย', 'พี่หมิว', 'คุณนก', 'น้องใบเตย', 'พี่แพร', 'คุณจอย', 'พี่ขวัญ'];
+const NAMES_FE = ['ป้าศรี', 'ยายพร', 'ป้าจันทร์', 'ป้าบุญ'];
+const NAMES_M = ['พี่ต้น', 'พี่โอ๋', 'พี่เก่ง', 'พี่บอล', 'คุณบี', 'น้องภูมิ', 'พี่ก้อง', 'คุณเอก', 'พี่หมู', 'คุณนัท'];
+const NAMES_ME = ['ลุงชัย', 'เฮียเล้ง', 'ลุงสมศักดิ์', 'ตาแสง'];
+
+const TIPS = [
+  'ลูกประคบสมุนไพรควรนึ่งให้ร้อนพอดี และทดสอบที่ท้องแขนก่อนประคบทุกครั้ง',
+  'ข้อห้ามนวดสำคัญข้อหนึ่งคือไข้สูงเกิน 38.5 °C ควรวัดไข้ก่อนให้บริการ',
+  'บาดเจ็บที่ยังบวมแดงร้อนใน 24-48 ชั่วโมงแรก ให้ประคบเย็น ไม่ใช่ประคบร้อน',
+  'หลังอบไอน้ำสมุนไพรควรดื่มน้ำชดเชย และไม่ควรอบหลังกินอาหารอิ่มใหม่ ๆ',
+  'น้ำมันหอมระเหยเข้มข้นมาก ต้องเจือจางก่อนใช้กับผิว และห้ามกิน',
+  'ขิงช่วยขับลม บรรเทาท้องอืด แต่ผู้ที่กินยาละลายลิ่มเลือดไม่ควรกินปริมาณมาก',
+  'ผู้เป็นเบาหวานที่เท้าชาอาจไม่รู้ตัวว่าน้ำร้อนเกิน ต้องทดสอบอุณหภูมิน้ำให้ทุกครั้ง',
+  'สมุนไพรและบริการสปาช่วยให้ผ่อนคลาย แต่ไม่ใช่ยารักษาโรค ถ้าอาการรุนแรงควรพบแพทย์',
+  'ขาบวมแดงร้อนข้างเดียวหลังนั่งนานเป็นสัญญาณอันตราย ห้ามนวด ต้องพบแพทย์ทันที',
+  'ความดันสูงมากร่วมกับปวดหัว ตาพร่า ห้ามนวดและอบ ให้นั่งพักและพบแพทย์',
+];
+
+const SAFETY = [
+  ['ห้ามนวด', 'ไข้สูงเกิน 38.5 °C'],
+  ['ห้ามนวด', 'บริเวณที่อักเสบ บวม แดง ร้อน หรือบาดเจ็บเฉียบพลันภายใน 24-48 ชั่วโมง'],
+  ['ห้ามนวด', 'โรคผิวหนังติดเชื้อ บาดแผลเปิด กระดูกหักที่ยังไม่ติด'],
+  ['ห้ามนวด', 'สงสัยลิ่มเลือดอุดตันหลอดเลือดดำ (ขาบวมแดงร้อนข้างเดียว)'],
+  ['งดนวด ส่งแพทย์', 'ความดันโลหิตสูงมากร่วมกับปวดศีรษะ ตาพร่า'],
+  ['ปรึกษาแพทย์', 'กินยาละลายลิ่มเลือด หรือภาวะเลือดออกง่าย'],
+  ['ห้ามอบไอน้ำ', 'มีไข้ ความดันสูงมาก โรคหัวใจ ตั้งครรภ์ หลังกินอิ่ม หรือดื่มสุรา'],
+  ['งดแช่เท้า', 'มีแผลที่เท้า ผู้เป็นเบาหวานต้องทดสอบน้ำไม่ให้ร้อนเกิน'],
+];
+// ภาพทั้งหมดของเกมเป็น SVG เวกเตอร์ (คมทุกขนาดจอ) ใช้ gradient ร่วมจาก <svg id="defs"> ใน index.html
+
+const ICON = {
+  massage: `<path d="M9 27c-2-4-3-9-1-13l2-6c.5-1.5 2.6-1.1 2.5.5L12 14l1-9c.2-1.7 2.7-1.6 2.7.1V13l.8-9.2c.2-1.6 2.6-1.5 2.6.1L19 13l1.2-7c.3-1.6 2.6-1.2 2.5.4L22 15c1.5-2 3-3.6 4.2-3 1 .5.6 1.8 0 2.8L22 22c-1.2 2.2-2 4-2.4 5z" fill="url(#gSkinA)" stroke="#9a5a33" stroke-width="1"/><path d="M4 10q2 2 0 4M28 4q2 2 0 4" stroke="#e8a" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+  compress: `<path d="M16 3l-1.6 7" stroke="#8a5a2b" stroke-width="2.2" stroke-linecap="round"/><path d="M11 11q5-4 10 0l-1 2h-8z" fill="#cdb98a"/><circle cx="16" cy="20" r="9" fill="url(#gCloth)" stroke="#8a7a4a" stroke-width="1"/><path d="M9 18q7 4 14 0M10 23q6 3 12 0" stroke="#9c8c5a" stroke-width="1" fill="none"/><circle cx="13" cy="17" r="1.3" fill="#7fae4e"/><circle cx="19" cy="22" r="1.3" fill="#e0a52a"/><path d="M24 6q2 2 0 4M27 9q2 2 0 4" stroke="#fff" stroke-width="1.5" opacity=".9" fill="none" stroke-linecap="round"/>`,
+  aroma: `<path d="M16 3C11 11 8 15 8 19a8 8 0 0016 0c0-4-3-8-8-16z" fill="url(#gLav)"/><path d="M12 18q0 4 4 5" stroke="#fff" stroke-width="2" opacity=".7" fill="none" stroke-linecap="round"/><path d="M25 5l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#ffe7a3"/>`,
+  ginger: `<path d="M6 13h17v6a8 8 0 01-8 8h-1a8 8 0 01-8-8z" fill="url(#gCupG)" stroke="#8a4a1a" stroke-width="1"/><path d="M23 15h2a3 3 0 010 6h-2" stroke="#8a4a1a" stroke-width="1.8" fill="none"/><ellipse cx="14.5" cy="13.3" rx="8.4" ry="1.8" fill="#e8b44a"/><path d="M11 9q-2-3 0-5M16 9q-2-3 0-6" stroke="#fff" stroke-width="1.4" opacity=".8" fill="none" stroke-linecap="round"/><path d="M19 4q4-1 6 1t5 0q-1 3-4 2t-5 1z" fill="#e2b36a" stroke="#a0702a" stroke-width=".8"/>`,
+  chrys: `<path d="M6 13h17v6a8 8 0 01-8 8h-1a8 8 0 01-8-8z" fill="url(#gCupC)" stroke="#9a7a1a" stroke-width="1"/><path d="M23 15h2a3 3 0 010 6h-2" stroke="#9a7a1a" stroke-width="1.8" fill="none"/><ellipse cx="14.5" cy="13.3" rx="8.4" ry="1.8" fill="#f3d96a"/><g transform="translate(24 7)"><g fill="#ffd23f">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<ellipse rx="1.6" ry="4" transform="rotate(${a}) translate(0 -3)"/>`).join('')}</g><circle r="2" fill="#e89a1a"/></g>`,
+  sauna: `<path d="M5 22a5 5 0 015-5 7 7 0 0113-1 4.5 4.5 0 01.5 9H9a4 4 0 01-4-3z" fill="url(#gSteam)"/><path d="M11 12q-2-3 0-6t0-5M17 11q-2-3 0-6M23 12q-2-3 0-6" stroke="#cfe" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M14 27q4-6 10-5-3 5-10 5z" fill="#6ab04c"/>`,
+  foot: `<path d="M12 4c3 0 5 3 5 8 0 4 2 6 2 10 0 4-3 6-6 6s-5-2-5-6c0-5-1-8-1-12 0-3 2-6 5-6z" fill="url(#gSkinA)" stroke="#9a5a33" stroke-width="1"/><g fill="url(#gSkinA)" stroke="#9a5a33" stroke-width=".8"><circle cx="20" cy="5" r="2"/><circle cx="23" cy="8" r="1.7"/><circle cx="24.6" cy="11.6" r="1.5"/></g><path d="M2 25q4-3 8 0t8 0 8 0 6 0v5H2z" fill="#58b6d8" opacity=".85"/>`,
+  refer: `<circle cx="16" cy="16" r="13" fill="url(#gRed)"/><path d="M13 8h6v5h5v6h-5v5h-6v-5H8v-6h5z" fill="#fff"/>`,
+  ache: `<circle cx="16" cy="9" r="5" fill="url(#gSkinA)"/><path d="M5 30q0-13 11-13t11 13z" fill="#7aa6d8"/><path d="M21 15l3 3-2 1 3 3" stroke="#ff4d4d" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 15l-3 3 2 1-3 3" stroke="#ff4d4d" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+  stiff: `<path d="M11 3l3 12M21 29l-4-12" stroke="url(#gSkinA)" stroke-width="7" stroke-linecap="round"/><circle cx="15.5" cy="16" r="5" fill="#f6c99a" stroke="#c07a4a"/><circle cx="15.5" cy="16" r="8.5" fill="none" stroke="#ff8a3d" stroke-width="1.6" stroke-dasharray="3 2.4"/>`,
+  stress: `<path d="M6 18a6 6 0 015-6 7 7 0 0113 1 5 5 0 011 10H10a4.5 4.5 0 01-4-5z" fill="#8c86b8"/><path d="M12 18q2-3 4 0t4 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M11 27l-1 3M16 27v4M21 27l1 3" stroke="#9fd0ff" stroke-width="1.6" stroke-linecap="round"/>`,
+  belly: `<ellipse cx="16" cy="18" rx="11" ry="10" fill="url(#gSkinA)" stroke="#b07040"/><circle cx="16" cy="19" r="1.4" fill="#b07040"/><circle cx="8" cy="6" r="2.4" fill="none" stroke="#9fd0ff" stroke-width="1.4"/><circle cx="13" cy="3.5" r="1.6" fill="none" stroke="#9fd0ff" stroke-width="1.2"/><circle cx="24" cy="6" r="2" fill="none" stroke="#9fd0ff" stroke-width="1.3"/>`,
+  heat: `<circle cx="13" cy="14" r="6" fill="#ffb02e"/><g stroke="#ffb02e" stroke-width="2" stroke-linecap="round"><path d="M13 3v2M13 23v2M2 14h2M22 14h2M5 6l1.5 1.5M19.5 20.5L21 22M5 22l1.5-1.5M19.5 7.5L21 6"/></g><path d="M24 15c-2 3-3 5-3 7a3 3 0 006 0c0-2-1-4-3-7z" fill="#5fb7ff"/>`,
+  nose: `<path d="M14 4q-2 10-5 15 0 4 5 4h3" stroke="#b07040" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M18 15a4 4 0 014-4 5 5 0 019 1 3 3 0 010 6h-10a3 3 0 01-3-3z" fill="#b8d8f0"/><path d="M6 27h20" stroke="#9fd0ff" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3"/>`,
+  feet: `<path d="M10 5c3 0 5 3 5 8 0 3 2 5 2 9 0 4-3 6-6 6s-5-2-5-6c0-4-1-7-1-11 0-3 2-6 5-6z" fill="url(#gSkinA)" stroke="#9a5a33"/><path d="M21 8q3 3 0 6M24 6q4 5 0 10" stroke="#ff8a3d" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
+  coin: `<circle cx="16" cy="16" r="13" fill="url(#gGold)" stroke="#a86a12" stroke-width="1.4"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#fff3c2" stroke-width="1" opacity=".7"/><path d="M16 9q3 4 0 9-3-5 0-9zM16 18q-5 0-7-4 4 0 7 4zM16 18q5 0 7-4-4 0-7 4z" fill="#a86a12"/>`,
+  lotus: `<path d="M16 6q5 7 0 16-5-9 0-16z" fill="url(#gPink)"/><path d="M16 22Q7 21 4 12q8 1 12 10zM16 22q9-1 12-10-8 1-12 10z" fill="url(#gPink)"/><path d="M16 22q-9 3-13-2 7-3 13 2zM16 22q9 3 13-2-7-3-13 2z" fill="#f48fb1"/>`,
+  seat: `<rect x="3" y="12" width="26" height="7" rx="3" fill="#c9653c"/><rect x="3" y="18" width="26" height="4" rx="1.5" fill="#7a4a24"/><path d="M6 22v7M26 22v7" stroke="#5a3418" stroke-width="2.6" stroke-linecap="round"/><path d="M7 12q3-5 6 0M14 12q3-5 6 0M21 12q3-5 6 0" fill="#f3c06a"/>`,
+  speed: `<circle cx="16" cy="16" r="12" fill="#5b8def"/><path d="M16 16l6-6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M8 18a8 8 0 0116 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><circle cx="16" cy="16" r="2.2" fill="#fff"/>`,
+  music: `<rect x="3" y="18" width="26" height="6" rx="2" fill="#8a4a24"/><g fill="url(#gGold)">${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${5 + i * 4}" y="${11 + i * .6}" width="3" height="${7 - i * .4}" rx="1"/>`).join('')}</g><path d="M22 4v8" stroke="#3a2a6a" stroke-width="1.6"/><circle cx="20.5" cy="12" r="2.2" fill="#3a2a6a"/><path d="M22 4l5 2" stroke="#3a2a6a" stroke-width="1.6"/>`,
+  decor: `<path d="M4 6q12 12 24 0" stroke="#3c8d4a" stroke-width="1.4" fill="none"/>${[[8, 10], [13, 13], [19, 13], [24, 10]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="3" fill="${['#fff4dc', '#ffd23f', '#ff8fb1', '#fff4dc'][i]}"/>`).join('')}<path d="M16 14v8" stroke="#3c8d4a" stroke-width="1.4"/><circle cx="16" cy="25" r="3.4" fill="#ff6f91"/><path d="M14 27l-1 4M18 27l1 4" stroke="#ffd23f" stroke-width="1.2"/>`,
+  kettle: `<path d="M8 13q8-6 16 0l1 11q-9 5-18 0z" fill="url(#gGold)" stroke="#8a5a12"/><path d="M24 15q5 0 5-5" stroke="#b88a2a" stroke-width="2.4" fill="none"/><path d="M8 16q-4-1-3 5" stroke="#8a5a12" stroke-width="2" fill="none"/><ellipse cx="16" cy="10" rx="3" ry="1.4" fill="#8a5a12"/>`,
+  clock: `<circle cx="16" cy="16" r="12" fill="#fff8e8" stroke="#c98a2c" stroke-width="2"/><path d="M16 9v7l5 3" stroke="#6a3a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
+  crown: `<path d="M5 23l-2-13 7 6 6-9 6 9 7-6-2 13z" fill="url(#gGold)" stroke="#8a5a12"/><circle cx="16" cy="18" r="2" fill="#e0457b"/>`,
+};
+const icon = (k, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 32 32" aria-hidden="true">${ICON[k] || ''}</svg>`;
+
+// ---------- ลูกค้า (ตัวละครออริจินัล สไตล์น่ารัก มีแสงเงา) ----------
+const SKIN = ['#f6d3b3', '#eec09a', '#e0a77e', '#c98b62', '#f3c7a5'];
+const HAIR = ['#2b1b14', '#3d2618', '#5a3a22', '#1d1b26', '#6b3e26', '#3a2a40'];
+const SHIRT = ['#5b8def', '#e86f8a', '#4fb38a', '#f2a541', '#8c6be0', '#3aa6c4', '#e0574c', '#6c7a89', '#d17fc0', '#79b04a'];
+
+function avatar(c) {
+  const sk = c.skin, hr = c.hair, sh = c.shirt;
+  const back = {
+    long: `<path d="M13 22q-2 22 4 30h26q6-8 4-30z" fill="${hr}"/>`,
+    pony: `<path d="M44 20q10 6 6 22-3-6-7-8z" fill="${hr}"/>`,
+    bun: `<circle cx="30" cy="8" r="7" fill="${hr}"/><circle cx="28" cy="6" r="2.5" fill="#fff" opacity=".15"/>`,
+  }[c.style] || '';
+  const front = {
+    short: `<path d="M15 26q-2-17 15-17t15 17q-2-8-9-10-4 4-12 3-6 1-9 7z" fill="${hr}"/>`,
+    bob: `<path d="M14 34q-4-25 16-25t16 25l-4-1q1-9-3-14-6 4-17 3-5 3-4 12z" fill="${hr}"/>`,
+    long: `<path d="M15 28q-1-19 15-19t15 19q-3-8-8-11-9 5-16 3-4 3-6 8z" fill="${hr}"/>`,
+    pony: `<path d="M15 26q-1-17 15-17t15 17q-4-9-15-9t-15 9z" fill="${hr}"/>`,
+    bun: `<path d="M15 26q-1-16 15-16t15 16q-4-9-15-9t-15 9z" fill="${hr}"/>`,
+    elder: `<path d="M15 27q-2-17 15-17t15 17q-1-7-6-8-5 2-9 1-6-1-10 2-4 1-5 5z" fill="${hr}"/>`,
+    bald: `<path d="M15 29q-1-6 2-8M45 29q1-6-2-8" stroke="${hr}" stroke-width="4" stroke-linecap="round"/>`,
+  }[c.style] || '';
+  const glasses = c.glasses ? `<g fill="none" stroke="#3a2a2a" stroke-width="1.3"><circle cx="24" cy="28" r="4"/><circle cx="36" cy="28" r="4"/><path d="M28 28h4"/></g>` : '';
+  const crown = c.vip ? `<g transform="translate(19 -6) scale(.7)">${ICON.crown}</g>` : '';
+  const belly = c.pregnant ? `<ellipse cx="30" cy="62" rx="12" ry="9" fill="${sh}"/><ellipse cx="30" cy="62" rx="12" ry="9" fill="url(#gShade)"/>` : '';
+  return `<svg class="av" viewBox="0 -8 60 84" aria-hidden="true">
+  <ellipse cx="30" cy="74" rx="17" ry="4" fill="#000" opacity=".18"/>
+  ${back}
+  <path d="M10 76q0-26 20-28t20 28z" fill="${sh}"/><path d="M10 76q0-26 20-28t20 28z" fill="url(#gShade)"/>
+  <path d="M24 48q6 6 12 0" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
+  ${belly}
+  <rect x="26" y="40" width="8" height="9" rx="3" fill="${sk}"/>
+  <circle cx="30" cy="28" r="15" fill="${sk}"/><circle cx="30" cy="28" r="15" fill="url(#gFace)"/>
+  <ellipse cx="22" cy="33" rx="3" ry="1.8" fill="#ff8f8f" opacity=".45"/><ellipse cx="38" cy="33" rx="3" ry="1.8" fill="#ff8f8f" opacity=".45"/>
+  <g class="eyes" fill="#2a1a14"><ellipse cx="24.5" cy="28.5" rx="1.9" ry="2.4"/><ellipse cx="35.5" cy="28.5" rx="1.9" ry="2.4"/></g>
+  <g fill="#fff"><circle cx="25.2" cy="27.6" r=".7"/><circle cx="36.2" cy="27.6" r=".7"/></g>
+  <g class="brow" stroke="${hr === '#d9d6dc' ? '#9a9aa2' : '#2a1a14'}" stroke-width="1.2" stroke-linecap="round" fill="none"><path class="b1" d="M22 23.5q2.5-1.2 5 0"/><path class="b2" d="M33 23.5q2.5-1.2 5 0"/></g>
+  <path class="mo m-happy" d="M26.5 34q3.5 3.5 7 0" stroke="#8a3a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path class="mo m-ok" d="M27 35h6" stroke="#8a3a2a" stroke-width="1.5" stroke-linecap="round"/>
+  <path class="mo m-sad" d="M26.5 36q3.5-3 7 0" stroke="#8a3a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  ${front}${glasses}${crown}
+</svg>`;
+}
+
+// ---------- หมอนวด/พนักงาน ----------
+const STAFF = `<svg class="staff" viewBox="0 -4 60 70" aria-hidden="true">
+  <circle cx="30" cy="2" r="6" fill="#2b1b14"/>
+  <path d="M8 66q0-24 22-26t22 26z" fill="#6b3f8e"/><path d="M8 66q0-24 22-26t22 26z" fill="url(#gShade)"/>
+  <path d="M22 41l8 9 8-9" fill="none" stroke="url(#gGold)" stroke-width="2.4"/>
+  <g class="arm l"><path d="M14 50q-6 8 2 14" stroke="#6b3f8e" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="17" cy="64" r="3.6" fill="#eec09a"/></g>
+  <g class="arm r"><path d="M46 50q6 8-2 14" stroke="#6b3f8e" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="43" cy="64" r="3.6" fill="#eec09a"/></g>
+  <rect x="26" y="32" width="8" height="9" rx="3" fill="#eec09a"/>
+  <circle cx="30" cy="21" r="13" fill="#eec09a"/><circle cx="30" cy="21" r="13" fill="url(#gFace)"/>
+  <path d="M17 21q-1-15 13-15t13 15q-3-8-13-8t-13 8z" fill="#2b1b14"/>
+  <path d="M25 23q1.5 1.2 3 0M32 23q1.5 1.2 3 0" stroke="#2a1a14" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  <path d="M27.5 27q2.5 2 5 0" stroke="#8a3a2a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  <circle cx="40" cy="12" r="2.6" fill="#ff8fb1"/><circle cx="42.5" cy="10" r="1.8" fill="#fff4dc"/>
+</svg>`;
+
+// ครูแม่บัว (ผู้สอน) ภาพใหญ่ในการ์ด
+const MENTOR = `<svg viewBox="0 0 80 90" aria-hidden="true">
+  <circle cx="40" cy="12" r="9" fill="#d9d6dc"/><circle cx="40" cy="12" r="9" fill="url(#gShade)"/>
+  <path d="M8 90q0-34 32-36t32 36z" fill="#2f7d6d"/><path d="M8 90q0-34 32-36t32 36z" fill="url(#gShade)"/>
+  <path d="M28 56l12 14 12-14" fill="none" stroke="url(#gGold)" stroke-width="3"/>
+  <rect x="35" y="44" width="10" height="11" rx="4" fill="#eec09a"/>
+  <circle cx="40" cy="32" r="17" fill="#eec09a"/><circle cx="40" cy="32" r="17" fill="url(#gFace)"/>
+  <path d="M23 32q-2-19 17-19t17 19q-4-10-17-10t-17 10z" fill="#d9d6dc"/>
+  <g fill="none" stroke="#5a4a3a" stroke-width="1.3"><circle cx="33" cy="33" r="4.4"/><circle cx="47" cy="33" r="4.4"/><path d="M37.4 33h5.2"/></g>
+  <path d="M31 34q2 1.5 4 0M45 34q2 1.5 4 0" stroke="#2a1a14" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  <path d="M35 40q5 4 10 0" stroke="#8a3a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <ellipse cx="29" cy="39" rx="3.4" ry="2" fill="#ff8f8f" opacity=".4"/><ellipse cx="51" cy="39" rx="3.4" ry="2" fill="#ff8f8f" opacity=".4"/>
+  <circle cx="54" cy="16" r="3.4" fill="#ff8fb1"/><circle cx="57" cy="13" r="2.4" fill="#fff4dc"/>
+</svg>`;
+
+// ---------- ฉากของแต่ละสถานี (viewBox 196x92) ----------
+const room = (wall, floor) => `<rect width="196" height="92" rx="14" fill="${floor}"/><rect width="196" height="92" rx="14" fill="url(#gPlank)" opacity=".5"/>
+  <path d="M14 0h168a14 14 0 0114 14v10H0V14A14 14 0 0114 0z" fill="${wall}"/><path d="M0 24h196" stroke="url(#gGold)" stroke-width="2"/>
+  <path d="M0 27h196" stroke="#000" stroke-width="3" opacity=".08"/>
+  <g fill="url(#gGold)" opacity=".55">${[20, 50, 80, 110, 140, 170].map((x) => `<path d="M${x} 17l4-6 4 6-4 4z"/>`).join('')}</g>`;
+const mat = (c1, c2) => `<ellipse cx="98" cy="76" rx="72" ry="8" fill="#000" opacity=".16"/>
+  <rect x="28" y="40" width="140" height="34" rx="8" fill="${c2}"/><rect x="28" y="38" width="140" height="32" rx="8" fill="${c1}"/>
+  <rect x="32" y="41" width="132" height="26" rx="6" fill="none" stroke="url(#gGold)" stroke-width="1.6"/>
+  <rect x="28" y="38" width="140" height="32" rx="8" fill="url(#gShade)" opacity=".6"/>
+  <path d="M34 44l10-4 6 10-10 6z" fill="#f2e3c2" stroke="#c9a46a" stroke-width=".8"/>`;
+const plant = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-7 0h14l-2 12h-10z" fill="#b8643a"/><path d="M-7 0h14" stroke="#8a4424" stroke-width="2"/>
+  <path d="M0 0q-14-8-12-22 8 6 12 22zM0 0q12-10 14-24-10 6-14 24zM0 0q-3-14 2-28 4 14-2 28z" fill="#3f9a5a"/><path d="M0 0q-14-8-12-22M0 0q12-10 14-24" stroke="#2c6e3e" stroke-width=".8" fill="none"/></g>`;
+const towel = (x, y, c = '#fff') => `<g transform="translate(${x} ${y})"><rect width="22" height="7" rx="3" fill="${c}"/><rect y="5" width="22" height="7" rx="3" fill="#f0e6d6"/><rect y="10" width="22" height="7" rx="3" fill="${c}"/><path d="M2 3h18M2 13h18" stroke="#000" opacity=".06"/></g>`;
+const steam = (x, y, n = 3) => `<g class="steam" transform="translate(${x} ${y})">${Array.from({ length: n }, (_, i) => `<path d="M${i * 6} 0q-4-6 0-12t0-12" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" style="animation-delay:${-i * .7}s"/>`).join('')}</g>`;
+const counter = (top) => `<ellipse cx="98" cy="84" rx="80" ry="6" fill="#000" opacity=".15"/><rect x="18" y="58" width="160" height="26" rx="6" fill="#7a4424"/><rect x="18" y="58" width="160" height="26" rx="6" fill="url(#gShade)"/>
+  <rect x="14" y="52" width="168" height="10" rx="4" fill="${top}"/><path d="M14 56h168" stroke="#fff" opacity=".25"/>
+  <g stroke="#5a3018" opacity=".5">${[50, 98, 146].map((x) => `<path d="M${x} 64v16"/>`).join('')}</g>`;
+
+const STATION_ART = {
+  massage: room('#e9d1b0', '#b97a4e') + mat('#9c3550', '#6e1f36') + towel(140, 28, '#fff8ec') + plant(182, 76, .7)
+    + `<circle cx="14" cy="34" r="6" fill="url(#gLamp)"/><circle cx="14" cy="34" r="14" fill="#ffd27a" opacity=".18"/>`,
+  compress: room('#e6d6b4', '#b07a4c') + mat('#3f7a58', '#28553c')
+    + `<g transform="translate(150 22)"><rect x="4" y="30" width="34" height="10" rx="3" fill="#4a3a32"/><path d="M6 12h30l-3 18H9z" fill="url(#gPot)"/><ellipse cx="21" cy="12" rx="15" ry="4" fill="#d8d0c0"/>
+      <circle cx="14" cy="9" r="6" fill="url(#gCloth)" stroke="#8a7a4a" stroke-width=".8"/><circle cx="27" cy="9" r="6" fill="url(#gCloth)" stroke="#8a7a4a" stroke-width=".8"/>
+      <path d="M14 3v-5M27 3v-5" stroke="#8a5a2b" stroke-width="2"/></g>` + steam(166, 24),
+  aroma: room('#e4d4ee', '#9c7aa8') + mat('#7b5ca8', '#553d7c')
+    + `<g transform="translate(160 36)"><path d="M0 24q8-20 16 0z" fill="#efe6f6"/><ellipse cx="8" cy="24" rx="9" ry="3" fill="#c8b6dc"/></g>`
+    + `<g class="mist"><circle cx="168" cy="30" r="7" fill="#e8dcff" opacity=".55"/><circle cx="176" cy="22" r="5" fill="#e8dcff" opacity=".45"/><circle cx="170" cy="14" r="4" fill="#e8dcff" opacity=".35"/></g>`
+    + `<g transform="translate(10 52)"><rect width="8" height="14" rx="2" fill="#fff4dc"/><path d="M4 -5q3 3 0 5-3-2 0-5z" fill="#ffb347" class="flame"/><rect x="11" y="4" width="7" height="10" rx="2" fill="#fff4dc"/><path d="M14.5 -1q3 3 0 5-3-2 0-5z" fill="#ffb347" class="flame"/></g>`
+    + `<g transform="translate(176 66)">${[0, 60, 120, 180, 240, 300].map((a) => `<ellipse rx="2.4" ry="5" fill="#b89ad8" transform="rotate(${a}) translate(0 -4)"/>`).join('')}<circle r="2.4" fill="#ffd23f"/></g>`,
+  ginger: room('#f0dcb8', '#b88a5a') + counter('#d9a066')
+    + `<g transform="translate(120 30)"><path d="M4 22q0-14 14-14t14 14q0 6-14 6T4 22z" fill="url(#gClay)"/><path d="M30 16q8-2 10-8" stroke="#8a4424" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="18" cy="9" rx="6" ry="2" fill="#6a3418"/><circle cx="18" cy="6" r="2" fill="#6a3418"/></g>`
+    + `<g transform="translate(160 44)"><path d="M0 4q6-4 12 0t10 0q-2 6-10 4T0 8z" fill="#e2b36a" stroke="#a0702a" stroke-width=".8"/></g>`
+    + `<g transform="translate(96 44)"><path d="M0 0h12v6a6 6 0 01-12 0z" fill="#fff"/><ellipse cx="6" cy="1" rx="5.4" ry="1.3" fill="#e8b44a"/></g>` + steam(124, 30, 2),
+  chrys: room('#f4e6b8', '#b8925a') + counter('#e0b070')
+    + `<g transform="translate(120 22)"><path d="M6 14h22v14a11 6 0 01-22 0z" fill="#f6dc6a" opacity=".85"/><path d="M6 14h22v14a11 6 0 01-22 0z" fill="none" stroke="#fff" stroke-width="1.4" opacity=".8"/><path d="M28 18q8 0 8 8" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/><rect x="10" y="9" width="14" height="5" rx="2" fill="#c9a24a"/></g>`
+    + `<g transform="translate(166 36)"><rect x="-6" y="6" width="12" height="12" rx="3" fill="#cfe8f6" opacity=".8"/>${[[-3, 0], [3, -2], [0, 4]].map(([x, y]) => `<g transform="translate(${x} ${y})">${[0, 60, 120, 180, 240, 300].map((a) => `<ellipse rx="1.6" ry="3.4" fill="#ffd23f" transform="rotate(${a}) translate(0 -2.6)"/>`).join('')}<circle r="1.6" fill="#e89a1a"/></g>`).join('')}</g>`
+    + `<g transform="translate(96 44)"><path d="M0 0h12v6a6 6 0 01-12 0z" fill="#fff"/><ellipse cx="6" cy="1" rx="5.4" ry="1.3" fill="#f3d96a"/></g>`,
+  sauna: room('#d8c4a4', '#8e6a48')
+    + `<ellipse cx="98" cy="84" rx="66" ry="6" fill="#000" opacity=".18"/><rect x="40" y="18" width="116" height="66" rx="10" fill="url(#gCabin)"/>
+      <g stroke="#6a3e1e" opacity=".45">${[30, 42, 54, 66, 78].map((y) => `<path d="M42 ${y}h112"/>`).join('')}</g>
+      <rect x="80" y="30" width="36" height="54" rx="6" fill="#8a5430" stroke="#5a3018" stroke-width="1.6"/><rect class="win" x="86" y="36" width="24" height="18" rx="4" fill="#ffe3a8"/>
+      <circle cx="110" cy="60" r="2" fill="url(#gGold)"/><path d="M40 28q58-16 116 0" stroke="url(#gGold)" stroke-width="2" fill="none"/>`
+    + plant(26, 80, .65) + `<g transform="translate(160 66)"><ellipse cx="10" cy="10" rx="12" ry="5" fill="#a0703a"/><path d="M2 8q8-12 18 0" fill="#6ab04c"/><path d="M6 8q4-8 10 0" fill="#e2c45a"/></g>` + steam(60, 18, 3) + steam(130, 18, 3),
+  foot: room('#d6e6dc', '#9a8058')
+    + `<g transform="translate(46 22)"><path d="M6 10q0-10 22-10t22 10v26H6z" fill="#c99a5a"/><g stroke="#8a6232" opacity=".6">${[4, 10, 16, 22, 28, 34, 40, 46].map((x) => `<path d="M${x + 6} 4v32"/>`).join('')}</g><rect x="0" y="30" width="62" height="16" rx="6" fill="#b8844a"/><rect x="4" y="26" width="54" height="10" rx="5" fill="#f3ead8"/></g>`
+    + `<g transform="translate(118 56)"><ellipse cx="22" cy="20" rx="26" ry="8" fill="#000" opacity=".15"/><path d="M0 6h44l-4 14H4z" fill="url(#gClay)"/><ellipse cx="22" cy="6" rx="22" ry="6" fill="#7cc6dc"/><ellipse cx="22" cy="6" rx="22" ry="6" fill="url(#gWater)"/>
+      <circle cx="14" cy="5" r="2.4" fill="#ff8fb1"/><circle cx="28" cy="7" r="2" fill="#fff4dc"/><path d="M20 3q4-3 6 1" stroke="#6ab04c" stroke-width="2" fill="none"/></g>` + steam(132, 52, 2) + plant(182, 78, .6),
+};
+
+// ภาพสถานีที่ยังล็อกอยู่
+const LOCKED_ART = `<rect width="196" height="92" rx="14" fill="#3a2a3e" opacity=".55"/><rect x="1" y="1" width="194" height="90" rx="13" fill="none" stroke="#fff" stroke-dasharray="6 6" opacity=".35"/>`;
+
+// ---------- ฉากหลังทั้งร้าน (420x760) ----------
+function backgroundSVG(decor) {
+  const lanterns = decor >= 2 ? [70, 210, 350].map((x, i) => `<g class="lant" style="animation-delay:${-i * 1.3}s"><path d="M${x} 0v18" stroke="#8a6232"/><ellipse cx="${x}" cy="28" rx="9" ry="12" fill="url(#gLamp)"/><circle cx="${x}" cy="28" r="26" fill="#ffcf7a" opacity=".22"/></g>`).join('') : '';
+  const garland = decor >= 1 ? `<path d="M0 66q105 20 210 0t210 0" stroke="#3c8d4a" stroke-width="2" fill="none"/>${Array.from({ length: 21 }, (_, i) => { const x = i * 21; const y = 66 + Math.sin((x / 210) * Math.PI) * 10 * (x < 210 ? 1 : -1) * -1 + 6; return `<circle cx="${x}" cy="${y.toFixed(1)}" r="3.4" fill="${['#fff4dc', '#ffd23f', '#ff8fb1'][i % 3]}"/>`; }).join('')}` : '';
+  const orchids = decor >= 3 ? [[18, 700], [402, 700], [14, 470]].map(([x, y]) => `<g transform="translate(${x} ${y})"><path d="M-8 0h16l-2 14h-12z" fill="#e8e0d0"/><path d="M0 0q-2-20 6-34" stroke="#3c8d4a" stroke-width="1.6" fill="none"/>${[[6, -34], [2, -26], [-2, -18]].map(([a, b]) => `<g transform="translate(${a} ${b})">${[0, 72, 144, 216, 288].map((r) => `<ellipse rx="2.6" ry="4.4" fill="#d872c8" transform="rotate(${r}) translate(0 -3)"/>`).join('')}<circle r="1.6" fill="#ffe7a3"/></g>`).join('')}</g>`).join('') : '';
+  return `<svg viewBox="0 0 420 760" preserveAspectRatio="none" aria-hidden="true">
+  <rect width="420" height="760" fill="url(#gFloor)"/>
+  <g opacity=".22" stroke="#5a2e14">${Array.from({ length: 26 }, (_, i) => `<path d="M0 ${80 + i * 27}h420"/>`).join('')}${Array.from({ length: 26 }, (_, i) => `<path d="M${(i % 2 ? 60 : 160) + (i * 37) % 200} ${80 + i * 27}v27M${(i % 2 ? 260 : 330) + (i * 13) % 60} ${80 + i * 27}v27"/>`).join('')}</g>
+  <rect width="420" height="760" fill="url(#gVignette)"/>
+  <rect width="420" height="78" fill="url(#gWall)"/>
+  ${[60, 210, 360].map((x) => `<g><path d="M${x - 34} 78V34q34-34 68 0v44z" fill="url(#gDusk)"/><path d="M${x - 34} 78V34q34-34 68 0v44" stroke="url(#gGold)" stroke-width="3" fill="none"/>
+    <path d="M${x - 30} 78q6-26 16-22t12 22M${x + 4} 78q8-30 20-22t6 22" fill="#2f4a3a" opacity=".85"/><circle cx="${x + 14}" cy="30" r="5" fill="#fff2c4" opacity=".8"/><path d="M${x} 8v70M${x - 34} 50h68" stroke="#6a3e1e" stroke-width="2"/></g>`).join('')}
+  <rect y="74" width="420" height="8" fill="#6a3e1e"/><path d="M0 74h420" stroke="url(#gGold)" stroke-width="2"/>
+  ${garland}${lanterns}${orchids}
+  <g transform="translate(0 486)"><rect width="420" height="150" fill="#000" opacity=".08"/><path d="M0 0h420" stroke="url(#gGold)" stroke-width="2" opacity=".6"/>
+    <rect x="12" y="72" width="344" height="16" rx="6" fill="#6a3418"/><rect x="8" y="58" width="352" height="18" rx="8" fill="#a85a30"/><rect x="8" y="58" width="352" height="18" rx="8" fill="url(#gShade)"/>
+    <path d="M24 88v26M344 88v26M184 88v26" stroke="#4a240e" stroke-width="7" stroke-linecap="round"/>
+    <g transform="translate(386 18)"><rect x="-26" y="0" width="52" height="112" rx="26" fill="#3a1c0e"/><path d="M-22 108V26q22-24 44 0v82z" fill="url(#gDoor)"/><path d="M0 4v104" stroke="#2a140a" stroke-width="2"/><circle cx="-5" cy="64" r="2.4" fill="url(#gGold)"/><circle cx="5" cy="64" r="2.4" fill="url(#gGold)"/>
+      <path d="M-26 26q26-30 52 0" stroke="url(#gGold)" stroke-width="2.4" fill="none"/></g>
+    ${plant(386, 146, .9)}
+  </g>
+</svg>`;
+}
+// ร้าน "เรือนบัวหอม" แบบโมเดลจิ๋ว 3 มิติ ผ่าห้องให้เห็นทุกห้อง (three.js r128 กล้องมุมเฉียงแบบ isometric)
+// ตัวละครยังเป็นภาพ SVG วางทับตามตำแหน่งที่ฉายจากฉาก 3 มิติ
+const S3 = (() => {
+  const W = 420, H = 760;
+  const RW = 5, RD = 4.2, ROWS = 4, LD = 5; // ขนาดห้อง (กว้าง x ลึก) จำนวนแถว และความลึกโถงรอ
+  const Z0 = -ROWS * RD; // ผนังหลัง
+  let R, scene, cam, ok = false, t0 = performance.now();
+  const rooms = []; const anim = []; const decorG = []; let sunL;
+  const T = window.THREE;
+
+  // ---------- วัสดุและพื้นผิว ----------
+  const tex = (w, h, draw, rep = [1, 1]) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep[0], rep[1]); t.anisotropy = 4; return t;
+  };
+  const noise = (g, w, h, n, a) => { for (let i = 0; i < n; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '0,0,0' : '255,255,255'},${Math.random() * a})`; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 3, 1); } };
+  const planks = (c1, c2, rep) => tex(256, 256, (g, w, h) => {
+    for (let i = 0; i < 8; i++) {
+      const y = i * 32; g.fillStyle = i % 2 ? c1 : c2; g.fillRect(0, y, w, 32);
+      g.globalAlpha = .18; for (let k = 0; k < 6; k++) { g.strokeStyle = '#3a1a08'; g.beginPath(); g.moveTo(0, y + 5 + k * 4 + Math.random() * 3); g.bezierCurveTo(80, y + Math.random() * 30, 170, y + Math.random() * 30, w, y + 5 + k * 4); g.stroke(); }
+      g.globalAlpha = 1; g.fillStyle = 'rgba(40,15,0,.45)'; g.fillRect(0, y + 31, w, 1.5); const sx = (i * 97) % w; g.fillRect(sx, y, 1.5, 32);
+    }
+    noise(g, w, h, 900, .08);
+  }, rep);
+  const tiles = (c1, c2, rep) => tex(256, 256, (g, w, h) => {
+    g.fillStyle = c1; g.fillRect(0, 0, w, h);
+    for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { g.fillStyle = (x + y) % 2 ? c1 : c2; g.fillRect(x * 64 + 1, y * 64 + 1, 62, 62); }
+    g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke(); }
+    noise(g, w, h, 1400, .1);
+  }, rep);
+  const weave = (c1, c2, rep) => tex(128, 128, (g, w, h) => {
+    g.fillStyle = c1; g.fillRect(0, 0, w, h); g.fillStyle = c2;
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if ((x + y) % 2) g.fillRect(x * 8, y * 8 + 1, 8, 6); else g.fillRect(x * 8 + 1, y * 8, 6, 8);
+    noise(g, w, h, 500, .12);
+  }, rep);
+  const grass = () => tex(256, 256, (g, w, h) => {
+    g.fillStyle = '#4e6b3a'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) { g.fillStyle = `hsl(${85 + Math.random() * 30},${30 + Math.random() * 25}%,${22 + Math.random() * 22}%)`; g.fillRect(Math.random() * w, Math.random() * h, 1.5, 3 + Math.random() * 3); }
+  }, [10, 10]);
+  const plaster = () => tex(256, 256, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#f6e4c6'); gr.addColorStop(1, '#e6c79c'); g.fillStyle = gr; g.fillRect(0, 0, w, h); noise(g, w, h, 2500, .05);
+    g.fillStyle = '#c9963c'; g.fillRect(0, h * .62, w, 4); g.fillStyle = '#8a4a24'; g.fillRect(0, h * .66, w, h * .34);
+    g.fillStyle = 'rgba(0,0,0,.18)'; for (let x = 0; x < w; x += 32) g.fillRect(x, h * .66, 2, h * .34);
+  }, [3, 1]);
+  const dusk = () => tex(128, 128, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#5a4a8a'); gr.addColorStop(.55, '#ef8f6a'); gr.addColorStop(1, '#ffd08a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(40,60,45,.9)'; g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w; x += 8) g.lineTo(x, h * .78 - Math.sin(x * .09) * 8 - Math.random() * 6); g.lineTo(w, h); g.fill();
+    g.fillStyle = '#fff3c4'; g.beginPath(); g.arc(w * .7, h * .35, 7, 0, 7); g.fill();
+  });
+  const soft = () => tex(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
+
+  const lin = (c) => new T.Color(c).convertSRGBToLinear();
+  const M = (c, o = {}) => { if (o.emissive) o.emissive = lin(o.emissive); return new T.MeshStandardMaterial(Object.assign({ roughness: .8, metalness: 0 }, o, { color: lin(c) })); };
+  const add = (m, p, sh = true) => { m.castShadow = sh; m.receiveShadow = true; p.add(m); return m; };
+  const box = (p, w, h, d, mat, x, y, z) => { const m = add(new T.Mesh(new T.BoxGeometry(w, h, d), mat), p); m.position.set(x, y + h / 2, z); return m; };
+  const cyl = (p, rt, rb, h, mat, x, y, z, seg = 24) => { const m = add(new T.Mesh(new T.CylinderGeometry(rt, rb, h, seg), mat), p); m.position.set(x, y + h / 2, z); return m; };
+  const sph = (p, r, mat, x, y, z, s = [1, 1, 1]) => { const m = add(new T.Mesh(new T.SphereGeometry(r, 24, 16), mat), p); m.position.set(x, y, z); m.scale.set(...s); return m; };
+  // กล่องขอบมน (ฟูก เบาะ เคาน์เตอร์)
+  function rbox(p, w, h, d, r, mat, x, y, z) {
+    const s = new T.Shape(), a = w / 2 - r, b = d / 2 - r;
+    s.moveTo(-a, -d / 2); s.lineTo(a, -d / 2); s.quadraticCurveTo(w / 2, -d / 2, w / 2, -b); s.lineTo(w / 2, b); s.quadraticCurveTo(w / 2, d / 2, a, d / 2);
+    s.lineTo(-a, d / 2); s.quadraticCurveTo(-w / 2, d / 2, -w / 2, b); s.lineTo(-w / 2, -b); s.quadraticCurveTo(-w / 2, -d / 2, -a, -d / 2);
+    const bv = Math.min(r * .6, h * .4);
+    const g = new T.ExtrudeGeometry(s, { depth: h - bv * 2, bevelEnabled: true, bevelThickness: bv, bevelSize: bv * .8, bevelSegments: 3, curveSegments: 6 });
+    g.rotateX(-Math.PI / 2); g.translate(0, bv, 0);
+    const m = add(new T.Mesh(g, mat), p); m.position.set(x, y, z); return m;
+  }
+  function plant(p, x, z, s = 1, leaf = '#3f9a5a', pot = '#b8643a') {
+    const g = new T.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); p.add(g);
+    cyl(g, .28, .2, .4, M(pot, { roughness: .6 }), 0, 0, 0); cyl(g, .3, .3, .06, M('#8a4424'), 0, .38, 0);
+    const lm = M(leaf, { roughness: .55 });
+    for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; const l = sph(g, .22, lm, Math.cos(a) * .2, .75 + (i % 3) * .12, Math.sin(a) * .2, [.55, 1.6, .55]); l.rotation.set(Math.sin(a) * .6, 0, -Math.cos(a) * .6); }
+    sph(g, .2, lm, 0, 1.05, 0, [.6, 1.4, .6]);
+    return g;
+  }
+  function steamAt(p, x, y, z, n = 3, size = .55) {
+    const mat = new T.SpriteMaterial({ map: SOFT, color: 0xffffff, transparent: true, opacity: .5, depthWrite: false });
+    for (let i = 0; i < n; i++) { const s = new T.Sprite(mat.clone()); s.position.set(x, y, z); s.scale.setScalar(size); p.add(s); anim.push({ k: 'steam', o: s, x, y, z, ph: i / n, size }); }
+  }
+  function flame(p, x, y, z) {
+    const f = new T.Mesh(new T.ConeGeometry(.05, .16, 10), new T.MeshBasicMaterial({ color: 0xffc04a })); f.position.set(x, y + .08, z); p.add(f);
+    const gl = new T.Sprite(new T.SpriteMaterial({ map: SOFT, color: 0xffb347, transparent: true, opacity: .7, depthWrite: false, blending: T.AdditiveBlending })); gl.position.set(x, y + .1, z); gl.scale.setScalar(.6); p.add(gl);
+    anim.push({ k: 'flame', o: f, g: gl, ph: Math.random() * 6 });
+  }
+  function mattress(p, col, dark, x, z) {
+    rbox(p, 2.9, .22, 1.35, .12, M(dark), x, 0, z);
+    rbox(p, 2.8, .2, 1.25, .14, M(col, { roughness: .9 }), x, .2, z);
+    box(p, 2.62, .02, 1.07, M('#e7b75a', { roughness: .4, metalness: .3 }), x, .39, z).material.transparent = false;
+    rbox(p, 2.55, .04, 1.02, .1, M(col, { roughness: .95 }), x, .4, z);
+    // หมอนขวาน
+    const pr = new T.Mesh(new T.CylinderGeometry(.3, .3, 1, 3), M('#f2e3c2', { roughness: .9 })); pr.rotation.z = Math.PI / 2; pr.rotation.x = Math.PI / 6; pr.position.set(x - 1.15, .62, z); add(pr, p);
+  }
+  function towels(p, x, z, c = '#fff8ec') { for (let i = 0; i < 3; i++) rbox(p, .55, .1, .38, .05, M(i % 2 ? '#f0e2cc' : c), x, .05 + i * .1, z); }
+
+  // ---------- ห้องแต่ละแบบ (พิกัดในห้อง: x -2.5..2.5, z -2.1..2.1, หลังห้อง = -z) ----------
+  const FLOOR = {};
+  const BUILD = {
+    massage(g, A) {
+      mattress(g, '#9c3550', '#5e1a30', -.2, -.2);
+      towels(g, 1.9, -1.5); plant(g, 2.05, 1.6, .9);
+      cyl(g, .06, .1, 1.3, M('#6a3e1e'), -2.05, 0, -1.7); const l = sph(g, .22, M('#ffcf7a', { emissive: '#ffb347', emissiveIntensity: 1.2 }), -2.05, 1.45, -1.7);
+      sph(g, .42, new T.MeshBasicMaterial({ color: 0xffcf7a, transparent: true, opacity: .15, depthWrite: false }), -2.05, 1.45, -1.7); l.castShadow = false;
+      A.lie = [-.2, .5, -.2]; A.staff = [.3, .2, -1.25];
+    },
+    compress(g, A) {
+      mattress(g, '#3f7a58', '#234a34', -.4, -.2);
+      box(g, .9, .5, .7, M('#6a3e1e'), 1.75, 0, -1.3);
+      cyl(g, .32, .26, .45, M('#c9ced6', { metalness: .7, roughness: .3 }), 1.75, .5, -1.3); cyl(g, .34, .34, .05, M('#e6e8ec', { metalness: .7, roughness: .3 }), 1.75, .95, -1.3);
+      const cm = M('#e6d6a6', { roughness: 1 }); sph(g, .18, cm, 1.62, 1.1, -1.3); sph(g, .18, cm, 1.9, 1.1, -1.25);
+      cyl(g, .03, .03, .35, M('#8a5a2b'), 1.62, 1.18, -1.3); cyl(g, .03, .03, .35, M('#8a5a2b'), 1.9, 1.18, -1.25);
+      steamAt(g, 1.75, 1.3, -1.3, 4); plant(g, -2.1, 1.6, .8);
+      A.lie = [-.4, .5, -.2]; A.staff = [.1, .2, -1.25];
+    },
+    aroma(g, A) {
+      const rug = new T.Mesh(new T.CircleGeometry(1.9, 40), M('#b89ad8', { roughness: 1 })); rug.rotation.x = -Math.PI / 2; rug.position.set(-.2, .015, -.1); add(rug, g, false);
+      mattress(g, '#7b5ca8', '#4a3270', -.2, -.2);
+      box(g, .7, .45, .55, M('#efe6f6'), 1.9, 0, -1.5); const df = cyl(g, .12, .2, .35, M('#f6f0fa', { roughness: .3 }), 1.9, .45, -1.5); df.castShadow = false;
+      steamAt(g, 1.9, 1, -1.5, 3, .7);
+      for (const [x, z] of [[-2.1, -1.6], [-1.85, -1.75], [-2.15, -1.3]]) { cyl(g, .07, .07, .22, M('#fff4dc'), x, 0, z); flame(g, x, .22, z); }
+      plant(g, 2.05, 1.55, .85, '#7aa86a', '#d8c8e8');
+      A.lie = [-.2, .5, -.2]; A.staff = [.3, .2, -1.25];
+    },
+    ginger(g, A) { teaBar(g, A, '#c8703e', 'ginger'); },
+    chrys(g, A) { teaBar(g, A, '#f3d96a', 'chrys'); },
+    sauna(g, A) {
+      const wood = planks('#c98f58', '#b77d48', [2, 1]); const wm = M('#ffffff', { map: wood, roughness: .7 });
+      box(g, 3.2, 2.1, 2.4, wm, -.2, 0, -.7); box(g, 3.4, .14, 2.6, M('#8a5430'), -.2, 2.1, -.7);
+      box(g, .9, 1.6, .06, M('#8a5430'), -.2, 0, .52); const win = box(g, .5, .4, .03, M('#ffd38a', { emissive: '#ffb35a', emissiveIntensity: .7 }), -.2, 1.05, .56); win.castShadow = false;
+      sph(g, .05, M('#f0bf4f', { metalness: .8, roughness: .3 }), .1, .8, .57);
+      steamAt(g, -1.3, 2.3, -.7, 3, .8); steamAt(g, .9, 2.3, -.7, 3, .8);
+      const bk = cyl(g, .45, .35, .3, M('#a0703a'), 1.95, 0, 1.3); bk.castShadow = true; sph(g, .3, M('#6ab04c'), 1.95, .35, 1.3, [1, .5, 1]);
+      plant(g, -2.1, 1.5, .8); A.win = win;
+      A.hide = [-.2, .9, .9]; A.staff = null;
+    },
+    foot(g, A) {
+      const rat = M('#ffffff', { map: weave('#c99a5a', '#a87a3e', [3, 3]), roughness: .9 });
+      rbox(g, 1.3, .5, 1, .12, rat, -.8, 0, -.6); rbox(g, 1.3, .9, .2, .1, rat, -.8, .5, -1.05); rbox(g, 1.1, .14, .8, .08, M('#f3ead8'), -.8, .5, -.55);
+      cyl(g, .55, .45, .35, M('#b8643a', { roughness: .5 }), -.8, 0, .55); const wt = cyl(g, .5, .5, .02, M('#7cc6dc', { roughness: .1, metalness: .2, transparent: true, opacity: .9 }), -.8, .33, .55); wt.castShadow = false;
+      for (let i = 0; i < 4; i++) sph(g, .06, M(i % 2 ? '#ff8fb1' : '#fff4dc'), -.8 + Math.cos(i * 1.7) * .3, .36, .55 + Math.sin(i * 1.7) * .3, [1, .3, 1]);
+      steamAt(g, -.8, .6, .55, 2, .5);
+      box(g, .8, .7, .5, M('#e6d6b6'), 1.6, 0, -1.6); towels(g, 1.6, -1.6, '#dff0ea'); plant(g, 2.05, 1.5, .85);
+      A.sit = [-.8, .6, -.45]; A.staff = null;
+    },
+  };
+  function teaBar(g, A, tea, kind) {
+    const top = M('#d9a066', { roughness: .45 });
+    rbox(g, 3.6, .95, .8, .08, M('#7a4424'), 0, 0, -1.2); rbox(g, 3.8, .1, .95, .06, top, 0, .95, -1.2);
+    box(g, 4.4, 1.2, .3, M('#5a3018'), 0, 1.0, -1.95); box(g, 4.4, .06, .4, M('#8a5430'), 0, 1.6, -1.95);
+    for (let i = 0; i < 6; i++) cyl(g, .12, .1, .22, M(['#e0574c', '#f2a541', '#4fb38a', '#5b8def', '#d17fc0', '#79b04a'][i]), -1.8 + i * .7, 1.66, -1.95);
+    if (kind === 'ginger') {
+      sph(g, .3, M('#b8582a', { roughness: .4 }), .3, 1.3, -1.2, [1, .8, 1]); const sp = cyl(g, .04, .06, .4, M('#b8582a'), .65, 1.2, -1.2); sp.rotation.z = -.9;
+      sph(g, .12, M('#e2b36a'), -.9, 1.1, -1.1, [1.6, .6, .8]); sph(g, .1, M('#e2b36a'), -.7, 1.1, -1.25, [1.4, .6, .8]);
+    } else {
+      const gl = sph(g, .3, M('#f6dc6a', { roughness: .05, metalness: .1, transparent: true, opacity: .75 }), .3, 1.32, -1.2, [1, .9, 1]); gl.castShadow = false;
+      cyl(g, .16, .16, .3, M('#cfe8f6', { transparent: true, opacity: .6, roughness: .1 }), -.8, 1.05, -1.15);
+      for (let i = 0; i < 3; i++) sph(g, .09, M('#ffd23f', { emissive: '#ffb000', emissiveIntensity: .25 }), -.85 + i * .06, 1.42 + (i % 2) * .05, -1.15 + (i - 1) * .06);
+    }
+    for (const x of [-.5, -.2]) { cyl(g, .1, .08, .16, M('#ffffff', { roughness: .3 }), x, 1.05, -.95); cyl(g, .09, .09, .01, M(tea), x, 1.2, -.95); }
+    steamAt(g, .3, 1.7, -1.2, 3, .45);
+    for (const x of [-1.1, 1.1]) { cyl(g, .26, .2, .6, M('#8a5430'), x, 0, .1); cyl(g, .3, .3, .08, M('#c9653c'), x, .6, .1); }
+    plant(g, 2.1, 1.6, .8);
+    A.sit = [-1.1, .65, .25]; A.staff = null;
+  }
+
+  // ---------- โถงรอ ----------
+  const LOUNGE = { seats: [], door: null };
+  function lounge(root) {
+    const g = new T.Group(); g.position.set(0, 0, LD / 2); root.add(g);
+    const fl = new T.Mesh(new T.PlaneGeometry(RW * 2, LD), M('#ffffff', { map: tiles('#f1e2c6', '#e5cfa8', [5, 2.5]), roughness: .6 })); fl.rotation.x = -Math.PI / 2; add(fl, g, false);
+    const rug = new T.Mesh(new T.PlaneGeometry(7, 2.2), M('#ffffff', { map: weave('#b84466', '#8a2a4a', [6, 2]), roughness: 1 })); rug.rotation.x = -Math.PI / 2; rug.position.set(-.6, .012, .6); add(rug, g, false);
+    // ม้านั่งยาว
+    const wd = M('#a85a30', { roughness: .55 });
+    rbox(g, 8.2, .16, .8, .08, wd, -.7, .45, -.9); for (const x of [-4.4, -.7, 3]) box(g, .14, .45, .6, M('#5a3018'), x, 0, -.9);
+    rbox(g, 8.2, .7, .14, .07, wd, -.7, .55, -1.3);
+    for (let i = 0; i < 5; i++) rbox(g, 1.3, .12, .65, .06, M(['#f3c06a', '#e9a2b8', '#f3c06a', '#e9a2b8', '#f3c06a'][i]), -4 + i * 1.65, .61, -.88);
+    for (let i = 0; i < 5; i++) LOUNGE.seats.push([-4 + i * 1.65, .72, -.75 + LD / 2]);
+    // ประตูไม้ด้านขวา
+    const dg = new T.Group(); dg.position.set(4.75, 0, 1.2); g.add(dg);
+    box(dg, .3, 2.6, .3, M('#3a1c0e'), 0, 0, -.9); box(dg, .3, 2.6, .3, M('#3a1c0e'), 0, 0, .9); box(dg, .4, .3, 2.2, M('#3a1c0e'), 0, 2.6, 0);
+    box(dg, .1, 2.4, .85, M('#9a5a30', { roughness: .5 }), -.05, 0, -.43).rotation.y = .5; box(dg, .1, 2.4, .85, M('#9a5a30', { roughness: .5 }), -.05, 0, .43).rotation.y = -.5;
+    box(dg, .42, .08, 2.25, M('#f0bf4f', { metalness: .7, roughness: .3 }), 0, 2.9, 0);
+    LOUNGE.door = [4.4, .9, 1.2 + LD / 2];
+    // โต๊ะต้อนรับ
+    rbox(g, 1.6, .9, .7, .1, M('#7a4424'), -3.9, 0, 1.5); rbox(g, 1.8, .08, .85, .05, M('#d9a066', { roughness: .4 }), -3.9, .9, 1.5);
+    sph(g, .12, M('#ff8fb1'), -4.3, 1.05, 1.5); sph(g, .1, M('#fff4dc'), -4.15, 1.05, 1.6); cyl(g, .12, .1, .2, M('#f0bf4f', { metalness: .6, roughness: .3 }), -3.5, .98, 1.45);
+    plant(g, 4.4, -1.8, 1.1); plant(g, -4.6, -.2, 1.05);
+  }
+
+  // ---------- โครงร้านทั้งหลัง ----------
+  function shell(root) {
+    const ground = new T.Mesh(new T.PlaneGeometry(60, 60), M('#ffffff', { map: grass(), roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -.02; add(ground, root, false);
+    // ฐานเรือน
+    box(root, RW * 2 + .6, .25, -Z0 + LD + .6, M('#8a5a3a'), 0, -.25, (Z0 + LD) / 2);
+    // ทางเดินหิน
+    for (let i = 0; i < 6; i++) { const s = cyl(root, .45, .45, .05, M('#d8cdb8', { roughness: 1 }), 6.2 + (i % 2) * .3, -.02, 3.6 + i * 1.1, 10); s.castShadow = false; }
+    const wallM = M('#ffffff', { map: plaster(), roughness: .9 });
+    const trim = M('#e0ad4a', { metalness: .4, roughness: .35 });
+    box(root, RW * 2 + .4, 2.6, .25, wallM, 0, 0, Z0 - .12);
+    box(root, .25, 2.6, -Z0 + .2, M('#ffffff', { map: plaster(), roughness: .9 }), -RW - .12, 0, Z0 / 2);
+    box(root, RW * 2 + .5, .12, .35, trim, 0, 2.6, Z0 - .12); box(root, .35, .12, -Z0 + .3, trim, -RW - .12, 2.6, Z0 / 2);
+    // หน้าต่างโค้ง
+    const dm = new T.MeshBasicMaterial({ map: dusk() });
+    for (const x of [-2.6, 2.4]) {
+      const w = new T.Mesh(new T.PlaneGeometry(1.5, 1.1), dm); w.position.set(x, 1.75, Z0 + .02); root.add(w);
+      box(root, 1.7, .1, .1, trim, x, 1.15, Z0 + .05); box(root, 1.7, .1, .1, trim, x, 2.3, Z0 + .05); box(root, .08, 1.1, .08, M('#6a3e1e'), x, 1.2, Z0 + .06);
+    }
+    for (const z of [-12.5, -6]) { const w = new T.Mesh(new T.PlaneGeometry(1.4, 1.1), dm); w.rotation.y = Math.PI / 2; w.position.set(-RW + .02, 1.75, z); root.add(w); box(root, .1, .1, 1.6, trim, -RW + .05, 1.15, z); box(root, .1, .1, 1.6, trim, -RW + .05, 2.3, z); }
+    // ผนังกั้นห้องเตี้ย + เสา
+    const pm = M('#f3dcb8', { roughness: .85 }), post = M('#6a3418', { roughness: .6 });
+    for (let r = 1; r < ROWS; r++) { box(root, RW * 2, .55, .14, pm, 0, 0, Z0 + r * RD); box(root, RW * 2, .05, .2, trim, 0, .55, Z0 + r * RD); }
+    box(root, .14, .55, -Z0, pm, 0, 0, Z0 / 2); box(root, .2, .05, -Z0, trim, 0, .55, Z0 / 2);
+    box(root, RW * 2, .55, .14, pm, 0, 0, 0); box(root, RW * 2, .05, .2, trim, 0, .55, 0);
+    for (let r = 0; r <= ROWS; r++) for (const x of [-RW, 0, RW]) { if (r === 0 && x !== RW) continue; box(root, .22, r === 0 ? 2.6 : .9, .22, post, x, 0, Z0 + r * RD); }
+    box(root, .22, .9, .22, post, RW, 0, LD); box(root, .22, .9, .22, post, -RW, 0, LD);
+  }
+
+  // ---------- ของตกแต่งตามระดับอัปเกรด ----------
+  function decor(root) {
+    const g1 = new T.Group(), g2 = new T.Group(), g3 = new T.Group(); root.add(g1, g2, g3); decorG.push(g1, g2, g3);
+    const cols = ['#fff4dc', '#ffd23f', '#ff8fb1'];
+    for (let i = 0; i < 30; i++) { const x = -RW + .2 + i * (RW * 2 - .4) / 29; sph(g1, .07, M(cols[i % 3], { emissive: cols[i % 3], emissiveIntensity: .15 }), x, 2.35 - Math.sin(i / 29 * Math.PI * 3) ** 2 * .25, Z0 + .1); }
+    for (let i = 0; i < 20; i++) { const z = Z0 + .2 + i * (-Z0 - .4) / 19; sph(g1, .07, M(cols[i % 3], { emissive: cols[i % 3], emissiveIntensity: .15 }), -RW + .1, 2.35 - Math.sin(i / 19 * Math.PI * 3) ** 2 * .25, z); }
+    for (let r = 0; r < ROWS; r++) for (const x of [-RW / 2, RW / 2]) {
+      const z = Z0 + r * RD + .5; cyl(g2, .01, .01, .5, M('#8a6232'), x + 1.6, 1.9, z);
+      const l = sph(g2, .17, M('#ffcf7a', { emissive: '#ff9a3a', emissiveIntensity: 1.3 }), x + 1.6, 1.85, z, [1, 1.25, 1]); l.castShadow = false;
+      const s = new T.Sprite(new T.SpriteMaterial({ map: SOFT, color: 0xffb347, transparent: true, opacity: .45, depthWrite: false, blending: T.AdditiveBlending })); s.position.set(x + 1.6, 1.85, z); s.scale.setScalar(1.1); g2.add(s);
+    }
+    for (const [x, z] of [[-4.6, 4.4], [3.4, 4.6], [-.4, 4.5]]) {
+      const p = new T.Group(); p.position.set(x, 0, z); g3.add(p); cyl(p, .25, .2, .35, M('#f0ebe0', { roughness: .3 }), 0, 0, 0);
+      for (let i = 0; i < 5; i++) sph(p, .09, M('#d872c8', { emissive: '#a03a9a', emissiveIntensity: .15 }), Math.sin(i) * .15, .6 + i * .1, Math.cos(i) * .12, [1, .7, 1]);
+      cyl(p, .015, .015, .9, M('#3c8d4a'), 0, .3, 0);
+    }
+    plant(g3, 6.2, -4, 1.4, '#2f7a4a'); plant(g3, 6.4, -10, 1.6, '#2f7a4a');
+  }
+
+  // ---------- สร้างฉาก ----------
+  let SOFT;
+  function init(canvas) {
+    if (!T) return false;
+    try {
+      R = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch (e) { return false; }
+    R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.15;
+    R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+    SOFT = soft();
+    scene = new T.Scene();
+    scene.add(new T.HemisphereLight(0xfff1dc, 0x6a4a3a, .75));
+    sunL = new T.DirectionalLight(0xffd9a8, 1.25); sunL.position.set(-9, 16, 8); sunL.target.position.set(0, 0, -6); scene.add(sunL, sunL.target);
+    sunL.castShadow = true; sunL.shadow.mapSize.set(2048, 2048); const sc = sunL.shadow.camera; sc.left = -14; sc.right = 14; sc.top = 16; sc.bottom = -16; sc.near = 1; sc.far = 50; sunL.shadow.bias = -.0006; sunL.shadow.radius = 3;
+    const fill = new T.DirectionalLight(0xc8b0ff, .3); fill.position.set(10, 6, 10); scene.add(fill);
+    const root = new T.Group(); scene.add(root);
+    shell(root); lounge(root); decor(root);
+    STATIONS.forEach((st, i) => {
+      const col = i % 2, row = Math.floor(i / 2);
+      const cx = (col ? RW / 2 : -RW / 2), cz = Z0 + row * RD + RD / 2;
+      const g = new T.Group(); g.position.set(cx, 0, cz); root.add(g);
+      const fm = { massage: planks('#c48a5a', '#b67c4e', [1.5, 1.2]), compress: planks('#b98654', '#a87646', [1.5, 1.2]), aroma: planks('#b9967e', '#a88870', [1.5, 1.2]), ginger: tiles('#f2dfbf', '#e2c99c', [2, 1.6]), chrys: tiles('#f6eac6', '#e9d79e', [2, 1.6]), sauna: planks('#a67a54', '#966a46', [1.5, 1.2]), foot: tiles('#e2efe6', '#cfe2d6', [2, 1.6]) }[st.s];
+      const fl = new T.Mesh(new T.PlaneGeometry(RW - .14, RD - .14), M('#ffffff', { map: fm, roughness: .7 })); fl.rotation.x = -Math.PI / 2; fl.position.y = .005; add(fl, g, false);
+      const A = { i, g };
+      BUILD[st.s](g, A);
+      // แสงเรืองบนพื้นเมื่อเลือกได้
+      const glow = new T.Mesh(new T.PlaneGeometry(RW - .3, RD - .3), new T.MeshBasicMaterial({ color: 0xfff2a0, transparent: true, opacity: 0, depthWrite: false })); glow.rotation.x = -Math.PI / 2; glow.position.y = .03; g.add(glow);
+      const edge = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(RW - .25, .02, RD - .25)), new T.LineBasicMaterial({ color: 0xffe27a, transparent: true, opacity: 0 })); edge.position.y = .05; g.add(edge);
+      // ม่านทึบห้องที่ยังไม่เปิด
+      const cur = new T.Mesh(new T.BoxGeometry(RW - .1, 2.2, RD - .1), new T.MeshBasicMaterial({ color: 0x2a1430, transparent: true, opacity: .62, depthWrite: false })); cur.position.y = 1.1; g.add(cur);
+      const hit = new T.Mesh(new T.BoxGeometry(RW, .3, RD), new T.MeshBasicMaterial({ visible: false })); hit.position.y = .15; hit.userData.i = i; g.add(hit);
+      Object.assign(A, { glow, edge, cur, hit, can: false, cx, cz });
+      rooms.push(A);
+    });
+    frame(); ok = true; return true;
+  }
+
+  // ---------- กล้อง: จัดให้ร้านทั้งหลังพอดีพื้นที่บนจอ ----------
+  let pxScale = 1;
+  function frame() {
+    cam = new T.OrthographicCamera(-1, 1, 1, -1, .1, 200);
+    const yaw = 11 * Math.PI / 180, pitch = 50 * Math.PI / 180, tg = new T.Vector3(0, 0, (Z0 + LD) / 2);
+    cam.position.set(tg.x + Math.sin(yaw) * Math.cos(pitch) * 60, Math.sin(pitch) * 60, tg.z + Math.cos(yaw) * Math.cos(pitch) * 60); cam.lookAt(tg); cam.updateMatrixWorld();
+    const inv = cam.matrixWorldInverse; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const x of [-RW - .3, RW + .3]) for (const y of [0, 2.7]) for (const z of [Z0 - .3, LD + .3]) { const v = new T.Vector3(x, y, z).applyMatrix4(inv); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
+    const box = { l: 4, r: 416, t: 76, b: 640 };
+    const s = pxScale = Math.min((box.r - box.l) / (x1 - x0), (box.b - box.t) / (y1 - y0));
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, sx = (box.l + box.r) / 2, sy = (box.t + box.b) / 2;
+    cam.left = cx - sx / s; cam.right = cam.left + W / s; cam.top = cy + sy / s; cam.bottom = cam.top - H / s; cam.updateProjectionMatrix();
+  }
+  function resize(dpr) { if (!ok) return; R.setPixelRatio(Math.min(2.2, dpr)); R.setSize(W, H, false); }
+
+  // ฉายพิกัด 3 มิติ -> พิกัดบนฉาก 420x760
+  const pj = (x, y, z) => { const v = new T.Vector3(x, y, z).project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H }; };
+  function anchors() {
+    const out = { rooms: [], seats: LOUNGE.seats.map(([x, y, z]) => pj(x, y, z)), door: pj(...LOUNGE.door), scale: pxScale };
+    for (const A of rooms) {
+      const w = (p) => p && pj(A.cx + p[0], p[1], A.cz + p[2]);
+      const head = pj(A.cx - 1.3, .5, A.cz - .2), foot = pj(A.cx + .9, .5, A.cz - .2);
+      out.rooms.push({ lie: w(A.lie), sit: w(A.sit), hide: w(A.hide), staff: w(A.staff), label: pj(A.cx - RW / 2 + .35, .75, A.cz - RD / 2 + .45), prog: pj(A.cx, 2.4, A.cz), center: pj(A.cx, .2, A.cz), lieRot: Math.atan2(foot.y - head.y, foot.x - head.x) * 180 / Math.PI });
+    }
+    return out;
+  }
+  function setRooms(open) { rooms.forEach((A, i) => { A.cur.visible = !open[i]; }); }
+  function setCan(i, on) { rooms[i].can = on; }
+  function setBusy(i, on) { const A = rooms[i]; if (A.win) A.win.material.emissiveIntensity = on ? 1.8 : .7; A.busy = on; }
+  function setDecor(lv) { decorG.forEach((g, i) => { g.visible = lv > i; }); }
+  let ray;
+  function pick(x, y) {
+    ray = ray || new T.Raycaster(); ray.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), cam);
+    const h = ray.intersectObjects(rooms.map((A) => A.hit)); return h.length ? h[0].object.userData.i : -1;
+  }
+  let last = 0;
+  function render(now) {
+    if (!ok) return;
+    if (now - last < 30) return; last = now; const t = (now - t0) / 1000;
+    for (const a of anim) {
+      if (a.k === 'steam') { const p = (t * .35 + a.ph) % 1; a.o.position.set(a.x + Math.sin(t + a.ph * 6) * .1, a.y + p * 1.1, a.z); a.o.material.opacity = Math.sin(p * Math.PI) * .45; a.o.scale.setScalar(a.size * (.6 + p)); }
+      else if (a.k === 'flame') { const f = 1 + Math.sin(t * 13 + a.ph) * .12 + Math.sin(t * 7.3 + a.ph) * .08; a.o.scale.set(1, f, 1); a.g.material.opacity = .55 + (f - 1) * 1.5; }
+    }
+    for (const A of rooms) { const v = A.can ? .18 + Math.sin(t * 6) * .1 : 0; A.glow.material.opacity = v; A.edge.material.opacity = A.can ? .9 : 0; }
+    R.render(scene, cam);
+  }
+  return { init, resize, anchors, setRooms, setCan, setBusy, setDecor, pick, render, get ok() { return ok; } };
+})();
+// ตัวเกม "สปาในฝัน" — time-management: แตะลูกค้า > อ่านอาการ > แตะบริการที่เหมาะ หรือ งดบริการเมื่อมีข้อห้าม
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const stage = $('#stage');
+  const SAVE_KEY = 'dream-spa-v1';
+  const track = (name, p) => { try { if (window.gtag) window.gtag('event', name, p); } catch (e) { /* ไม่มี GA ก็เล่นได้ */ } };
+
+  // ---------- บันทึก ----------
+  const fresh = () => ({ v: 1, day: 0, stars: [], wallet: 0, up: {}, sound: true, seen: {} });
+  let save = (() => { try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s && s.v === 1) return Object.assign(fresh(), s); } catch (e) { /* ไฟล์เสีย เริ่มใหม่ */ } return fresh(); })();
+  const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* โหมดส่วนตัว */ } };
+  const lv = (id) => save.up[id] || 0;
+  const totalStars = () => save.stars.reduce((a, b) => a + (b || 0), 0);
+  const rankOf = (n) => RANKS.filter(([k]) => n >= k).pop()[1];
+
+  // ---------- ขยายฉากให้พอดีจอ ----------
+  // ฉาก 3 มิติ (ถ้าเครื่องไม่รองรับ WebGL จะใช้ฉาก 2 มิติแทนอัตโนมัติ)
+  const TD = typeof S3 !== 'undefined' && !/[?#&]2d/.test(location.href) && S3.init($('#c3d'));
+  const ANC = TD ? S3.anchors() : null;
+  if (TD) stage.classList.add('td');
+  function fit() { const k = Math.min(innerWidth / 420, innerHeight / 760); stage.style.setProperty('--s', k); document.documentElement.style.setProperty('--s', k); if (TD) S3.resize(k * (window.devicePixelRatio || 1)); }
+  addEventListener('resize', fit); fit();
+
+  // ---------- เสียง (สังเคราะห์สด ไม่ต้องโหลดไฟล์) ----------
+  const AU = {
+    ctx: null, out: null, timer: null, step: 0,
+    init() {
+      if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+      try {
+        const C = window.AudioContext || window.webkitAudioContext; const c = this.ctx = new C();
+        this.out = c.createGain(); this.out.gain.value = save.sound ? .55 : 0; this.out.connect(c.destination);
+        const d = c.createDelay(); d.delayTime.value = .26; const fb = c.createGain(); fb.gain.value = .32; const wet = c.createGain(); wet.gain.value = .3;
+        this.out.connect(d); d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(c.destination); this.wet = wet;
+      } catch (e) { this.ctx = null; }
+    },
+    set(on) { save.sound = on; persist(); if (this.out) this.out.gain.value = on ? .55 : 0; if (this.wet) this.wet.gain.value = on ? .3 : 0; },
+    note(f, t = 0, dur = .5, type = 'triangle', vol = .18) {
+      const c = this.ctx; if (!c || !save.sound) return;
+      const o = c.createOscillator(), g = c.createGain(), at = c.currentTime + t;
+      o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol, at + .008); g.gain.exponentialRampToValueAtTime(.0008, at + dur);
+      o.connect(g); g.connect(this.out); o.start(at); o.stop(at + dur + .05);
+    },
+    ranat(f, t = 0, vol = .14) { this.note(f, t, .55, 'triangle', vol); this.note(f * 2.01, t, .25, 'sine', vol * .35); },
+    coin() { this.ranat(1318, 0, .12); this.ranat(1760, .07, .12); },
+    good() { [784, 988, 1175].forEach((f, i) => this.ranat(f, i * .08, .12)); },
+    bad() { this.note(220, 0, .3, 'sawtooth', .07); this.note(207, .12, .35, 'sawtooth', .07); },
+    bell() { this.note(1568, 0, 1.1, 'sine', .08); this.note(2350, 0, .7, 'sine', .04); },
+    tap() { this.note(880, 0, .08, 'sine', .08); },
+    gong() { this.note(98, 0, 2.2, 'sine', .3); this.note(196, 0, 1.4, 'sine', .1); this.note(147, 0, 1.8, 'triangle', .06); },
+    star(i) { this.ranat([1047, 1319, 1568][i] || 1568, 0, .16); this.ranat(([1047, 1319, 1568][i] || 1568) * 1.5, .1, .1); },
+    // เพลงคลอเบา ๆ บันไดเสียงห้าเสียงแบบไทย
+    music(on) {
+      clearInterval(this.timer); if (!on) return;
+      const sc = [392, 440, 523, 587, 659, 784, 880], bass = [196, 220, 262, 196];
+      const pat = [0, 2, 4, 3, 2, -1, 1, 2, 4, 5, 4, -1, 3, 2, 1, -1];
+      this.timer = setInterval(() => {
+        if (!this.ctx || !save.sound || !G || G.paused || G.over) return;
+        const s = this.step++; const k = pat[s % pat.length];
+        if (k >= 0 && Math.random() < .85) this.ranat(sc[(k + (s >> 4) % 2) % sc.length], 0, .045);
+        if (s % 8 === 0) this.note(bass[(s >> 3) % 4], 0, 1.6, 'sine', .07);
+      }, 300);
+    },
+  };
+
+  // ---------- ตัวช่วย UI ----------
+  const toastEl = $('#toast'); let toastT = 0;
+  function toast(html, ms = 2600) { toastEl.innerHTML = html; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), ms); }
+  const fx = $('#fx');
+  function floatText(x, y, html, cls = '') {
+    const e = document.createElement('div'); e.className = 'float ' + cls; e.innerHTML = html; e.style.left = x + 'px'; e.style.top = y + 'px';
+    fx.appendChild(e); setTimeout(() => e.remove(), 1400);
+  }
+  function sparks(x, y, n = 10) {
+    for (let i = 0; i < n; i++) {
+      const e = document.createElement('div'); e.className = 'spark'; const a = Math.random() * 6.28, r = rnd(20, 50);
+      e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.setProperty('--dx', Math.cos(a) * r + 'px'); e.style.setProperty('--dy', Math.sin(a) * r + 'px');
+      fx.appendChild(e); setTimeout(() => e.remove(), 900);
+    }
+  }
+  function petals(n = 24) {
+    for (let i = 0; i < n; i++) {
+      const e = document.createElement('div'); e.className = 'petal'; e.style.left = rnd(0, 420) + 'px'; e.style.animationDuration = rnd(3, 6) + 's'; e.style.animationDelay = rnd(0, 1.5) + 's';
+      e.style.setProperty('--dx', rnd(-80, 80) + 'px'); fx.appendChild(e); setTimeout(() => e.remove(), 8000);
+    }
+  }
+  const overlay = (id, on) => $(id).classList.toggle('on', on);
+  function modal(html, bind) { $('#mcard').innerHTML = html; overlay('#modal', true); $('#mcard').scrollTop = 0; if (bind) bind($('#mcard')); }
+  const closeModal = () => overlay('#modal', false);
+  const coinTxt = (n) => `${icon('coin')}${n}`;
+
+  // ---------- ฉาก ----------
+  const SEATS = [46, 114, 182, 250, 318];
+  const SEAT_Y = 482;
+  const DOOR = TD ? { x: ANC.door.x, y: ANC.door.y - 25 } : { x: 361, y: 540 };
+  const seatXY = (i) => TD ? { x: ANC.seats[i].x - 25, y: ANC.seats[i].y - 60 } : { x: SEATS[i] - 25, y: SEAT_Y };
+  const stPos = (i) => ({ x: i % 2 ? 216 : 8, y: 90 + Math.floor(i / 2) * 98 });
+  const roomC = (i) => TD ? { x: ANC.rooms[i].center.x, y: ANC.rooms[i].center.y - 40 } : { x: stPos(i).x + 98, y: stPos(i).y + 40 };
+  const seatCount = () => 4 + lv('seat');
+  const stOpen = (st, d) => d + 1 >= st.day && (!st.buy || lv(st.buy) > 0);
+  const serviceOpen = (s, d) => STATIONS.some((st) => st.s === s && stOpen(st, d));
+
+  const FRONT = {
+    lie: (c) => `<g class="cover"><path d="M88 41h72a8 8 0 018 8v16a8 8 0 01-8 8H88z" fill="${c}"/><path d="M88 41h72a8 8 0 018 8v16a8 8 0 01-8 8H88z" fill="url(#gShade)"/><path d="M88 41v32" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M100 46h56M100 68h56" stroke="#fff" opacity=".35"/></g>`,
+    counter: () => `<rect x="18" y="58" width="160" height="26" rx="6" fill="#7a4424"/><rect x="18" y="58" width="160" height="26" rx="6" fill="url(#gShade)"/><rect x="14" y="52" width="168" height="10" rx="4" fill="#d9a066"/><path d="M14 56h168" stroke="#fff" opacity=".25"/>`,
+    foot: () => `<g transform="translate(46 22)"><rect x="0" y="30" width="62" height="16" rx="6" fill="#b8844a"/><rect x="4" y="26" width="54" height="10" rx="5" fill="#f3ead8"/></g>`,
+  };
+  const COVER = { massage: '#f6efe2', compress: '#e8f2e6', aroma: '#efe6fa' };
+  let lastDecor = -1;
+  function drawBackground() { if (TD) return; if (lastDecor === lv('decor')) return; lastDecor = lv('decor'); $('#bgArt').innerHTML = backgroundSVG(lastDecor); }
+
+  function buildStations(d) {
+    if (TD) return buildRooms3D(d);
+    const box = $('#stations'), fr = $('#fronts'); box.innerHTML = ''; fr.innerHTML = '';
+    STATIONS.forEach((st, i) => {
+      const p = stPos(i), open = stOpen(st, d), sv = SERV[st.s];
+      const el = document.createElement('div'); el.className = 'st' + (open ? '' : ' lock'); el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; el.dataset.i = i;
+      let lockMsg = '';
+      if (!open) lockMsg = d + 1 < st.day ? `🔒 เปิดบริการวันที่ ${st.day}` : '🛒 ซื้อได้ในร้านค้าหลังปิดร้าน';
+      el.innerHTML = `<svg class="art" viewBox="0 0 196 92">${open ? STATION_ART[st.s] : STATION_ART[st.s] + LOCKED_ART}</svg>${sv.staff ? STAFF : ''}<div class="lbl">${icon(st.s)}${st.label}</div>${lockMsg ? `<div class="lockmsg">${lockMsg}</div>` : ''}`;
+      if (!open) el.querySelector('.art').style.filter = 'grayscale(.7) brightness(.8)';
+      el.addEventListener('click', () => tapStation(i));
+      box.appendChild(el);
+      const f = document.createElement('div'); f.className = 'fr'; f.style.left = p.x + 'px'; f.style.top = p.y + 'px';
+      const front = !open ? '' : sv.pose === 'lie' ? FRONT.lie(COVER[st.s]) : st.s === 'foot' ? FRONT.foot() : sv.pose === 'sit' ? FRONT.counter() : '';
+      f.innerHTML = `<svg viewBox="0 0 196 92">${front}</svg><div class="prog"><i></i></div>`;
+      fr.appendChild(f);
+    });
+  }
+
+  // ห้องในฉาก 3 มิติ: ป้ายชื่อ หมอนวด แถบเวลา วางตามตำแหน่งที่ฉายจากฉาก
+  function buildRooms3D(d) {
+    const box = $('#stations'), fr = $('#fronts'); box.innerHTML = ''; fr.innerHTML = '';
+    S3.setRooms(STATIONS.map((st) => stOpen(st, d))); S3.setDecor(lv('decor'));
+    STATIONS.forEach((st, i) => {
+      const a = ANC.rooms[i], open = stOpen(st, d), sv = SERV[st.s];
+      const el = document.createElement('div'); el.className = 'st' + (open ? '' : ' lock');
+      const lock = open ? '' : `<small>${d + 1 < st.day ? `🔒 เปิดวันที่ ${st.day}` : '🛒 ซื้อได้ในร้านค้า'}</small>`;
+      el.innerHTML = `<div class="lbl" style="left:${a.label.x}px;top:${a.label.y}px">${icon(st.s)}<span>${st.label}${lock}</span></div>${sv.staff && a.staff ? `<div class="stf" style="left:${a.staff.x - 22}px;top:${a.staff.y - 50}px">${STAFF}</div>` : ''}`;
+      box.appendChild(el);
+      const f = document.createElement('div'); f.className = 'fr'; f.style.left = (a.label.x + 50 - 98) + 'px'; f.style.top = (a.label.y + 18) + 'px';
+      f.innerHTML = '<div class="prog"><i></i></div>'; fr.appendChild(f);
+    });
+  }
+  if (TD) {
+    const cv = $('#c3d');
+    cv.addEventListener('click', (e) => {
+      const r = cv.getBoundingClientRect(); const i = S3.pick((e.clientX - r.left) / r.width * 420, (e.clientY - r.top) / r.height * 760);
+      if (i >= 0) tapStation(i); else if (G && G.sel) select(null);
+    });
+  }
+  function sync3d() {
+    if (!TD) return;
+    document.querySelectorAll('.st').forEach((e, i) => { S3.setCan(i, e.classList.contains('can') && !e.classList.contains('busy')); S3.setBusy(i, e.classList.contains('srv')); });
+  }
+
+  // ---------- สถานะวัน ----------
+  let G = null;
+  function newDay(d) {
+    const cfg = DAYS[d];
+    G = { d, cfg, t: 0, coins: 0, tips: 0, served: 0, left: 0, saves: 0, mistakes: 0, wrong: 0, combo: 0, bestCombo: 0, people: [], nextSpawn: 1, sel: null,
+      paused: false, over: false, closing: false, busy: STATIONS.map(() => null), tut: 0, hold: false, forced: [], id: 0 };
+    if (d === 0 && !save.seen.tut) { G.tut = 1; G.hold = true; G.forced = ['ache', 'belly']; G.nextSpawn = .6; }
+    $('#people').innerHTML = ''; fx.innerHTML = '';
+    drawBackground(); buildStations(d);
+    $('#hDay').textContent = d + 1; $('#hGoal').textContent = cfg.goal;
+    const max = cfg.goal * 1.85;[1, 1.35, 1.7].forEach((k, i) => { const m = $('.gbar .m' + (i + 1)); m.style.left = (k * cfg.goal / max * 100) + '%'; m.classList.remove('on'); });
+    renderPanel(); hud();
+  }
+
+  // ---------- สร้างลูกค้า ----------
+  function makeCustomer() {
+    const d = G.d, cfg = G.cfg, day = d + 1;
+    const avail = Object.keys(SYM).filter((k) => SYM[k].day <= day && SYM[k].ok.some((s) => serviceOpen(s, d)));
+    let syms, flag = null, q;
+    if (G.forced.length) syms = [G.forced.shift()];
+    else if (Math.random() < cfg.flag) {
+      const fl = Object.keys(FLAGS).filter((k) => FLAGS[k].day <= day && avail.includes(FLAGS[k].sym));
+      if (fl.length) { flag = pick(fl); syms = [FLAGS[flag].sym]; }
+    }
+    if (!syms) {
+      syms = [pick(avail)];
+      if (Math.random() < cfg.combo && avail.length > 1) { let b = pick(avail); while (b === syms[0]) b = pick(avail); syms.push(b); }
+    }
+    q = flag ? FLAGS[flag].q : syms.map((k) => pick(SYM[k].lines)).join(' แล้วก็');
+    const fd = flag && FLAGS[flag];
+    const female = fd && fd.female ? true : Math.random() < .55;
+    const elder = !(fd && fd.female) && Math.random() < .25;
+    const style = elder ? (female ? pick(['bun', 'elder', 'bob']) : pick(['elder', 'bald'])) : female ? pick(['bob', 'long', 'pony', 'bun']) : pick(['short', 'short', 'elder']);
+    const look = { skin: pick(SKIN), hair: elder ? '#d9d6dc' : pick(HAIR), shirt: pick(SHIRT), style, glasses: Math.random() < (elder ? .5 : .18), vip: !flag && Math.random() < cfg.vip, pregnant: flag === 'pregnant' };
+    const name = flag === 'pregnant' ? pick(NAMES_F) : elder ? pick(female ? NAMES_FE : NAMES_ME) : pick(female ? NAMES_F : NAMES_M);
+    const vit = { t: (fd && fd.vit && fd.vit.t) || +rnd(36.2, 37.2).toFixed(1), bp: (fd && fd.vit && fd.vit.bp) || `${Math.round(rnd(108, 136))}/${Math.round(rnd(68, 86))}` };
+    return { id: ++G.id, name, elder, look, syms, done: [], flag, q, vit, vip: look.vip, pat: 1, seat: -1, state: 'enter', st: -1, svc: null, sT: 0, sLen: 1 };
+  }
+
+  function spawn() {
+    const used = G.people.filter((p) => p.seat >= 0).map((p) => p.seat);
+    const free = SEATS.slice(0, seatCount()).map((_, i) => i).filter((i) => !used.includes(i));
+    if (!free.length) return false;
+    const p = makeCustomer(); p.seat = pick(free);
+    const el = p.el = document.createElement('div'); el.className = 'person m-happy walk' + (p.vip ? ' vip' : '');
+    el.innerHTML = `<div class="bob">${avatar(p.look)}</div><div class="bub"></div><div class="pat"><i></i></div>`;
+    el.addEventListener('click', (e) => { e.stopPropagation(); select(p); });
+    if (TD) el.insertAdjacentHTML('beforeend', '<div class="blanket"></div>');
+    $('#people').appendChild(el); G.people.push(p); renderBubble(p);
+    place(p, DOOR.x - 25, DOOR.y - 35, { dur: 0 });
+    requestAnimationFrame(() => requestAnimationFrame(() => toSeat(p, () => { p.state = 'wait'; setWaiting(p, true); if (G.tut) tutor(); })));
+    AU.bell();
+    return true;
+  }
+
+  function renderBubble(p) { p.el.querySelector('.bub').innerHTML = p.syms.map((k, i) => icon(k, p.done.includes(i) ? 'done' : '')).join(''); }
+  function setWaiting(p, on) { p.el.classList.toggle('waiting', on); p.el.classList.toggle('tap', on); }
+  function place(p, x, y, o = {}) {
+    const el = p.el, dur = o.dur ?? Math.min(.9, Math.max(.35, Math.hypot(x - (p.x || x), y - (p.y || y)) / 380));
+    el.style.transitionDuration = dur + 's'; el.style.transform = `translate(${x}px,${y}px) rotate(${o.rot || 0}deg) scale(${o.sc || 1})`;
+    p.x = x; p.y = y; return dur;
+  }
+  function moveThen(p, x, y, o, cb) {
+    const g = G; p.el.classList.add('walk'); const dur = place(p, x, y, o);
+    setTimeout(() => { if (G !== g) return; p.el.classList.remove('walk'); cb && cb(); }, dur * 1000 + 30);
+  }
+  const toSeat = (p, cb) => { p.el.classList.remove('lie', 'hide'); p.el.style.zIndex = 5; const q = seatXY(p.seat); moveThen(p, q.x, q.y, {}, cb); };
+  function mood(p) { const m = p.pat > .6 ? 'm-happy' : p.pat > .3 ? 'm-ok' : 'm-sad'; if (!p.el.classList.contains(m)) { p.el.classList.remove('m-happy', 'm-ok', 'm-sad'); p.el.classList.add(m); } }
+  function setMood(p, m) { p.el.classList.remove('m-happy', 'm-ok', 'm-sad'); p.el.classList.add(m); }
+
+  function leave(p, m = 'm-happy') {
+    if (G.sel === p) select(null);
+    p.state = 'leave'; setWaiting(p, false); setMood(p, m); p.seat = -1; p.el.classList.remove('lie', 'hide'); p.el.style.zIndex = 6;
+    moveThen(p, DOOR.x - 25, DOOR.y - 35, {}, () => { p.el.style.transition = 'opacity .3s'; p.el.style.opacity = 0; setTimeout(() => p.el.remove(), 320); G.people = G.people.filter((q) => q !== p); });
+  }
+
+  // ---------- การเลือกและส่งบริการ ----------
+  function select(p) {
+    if (!G || G.over) return;
+    if (p && p.state !== 'wait') return;
+    if (G.sel) G.sel.el.classList.remove('sel');
+    G.sel = p && G.sel !== p ? p : null;
+    if (G.sel) { G.sel.el.classList.add('sel'); AU.tap(); }
+    document.querySelectorAll('.st').forEach((e, i) => e.classList.toggle('can', !!G.sel && stOpen(STATIONS[i], G.d) && !G.busy[i]));
+    renderPanel(); if (G.tut) tutor();
+  }
+
+  function tapStation(i) {
+    if (!G || G.over || G.paused) return;
+    const st = STATIONS[i], el = document.querySelectorAll('.st')[i];
+    if (!stOpen(st, G.d)) { toast(G.d + 1 < st.day ? `${st.label} จะเปิดในวันที่ ${st.day}` : `ซื้อ${st.label}ได้ในร้านค้าหลังปิดร้านวันนี้`); return; }
+    const p = G.sel;
+    if (!p) { toast('แตะลูกค้าที่นั่งรอก่อน แล้วค่อยแตะบริการนะ'); return; }
+    if (G.busy[i]) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); toast(`${st.label} ไม่ว่าง รอสักครู่`); return; }
+    if (G.tut === 2 || G.tut === 4) { const ok = SYM[p.syms[0]].ok; if (!ok.includes(st.s)) { toast(`ลองแตะ <b>${SERV[ok[0]].n}</b> ดูนะ`); return; } }
+    assign(p, i);
+  }
+
+  function assign(p, i) {
+    const st = STATIONS[i], sv = SERV[st.s];
+    if (p.flag) { danger(p, st.s); return; }
+    const tutStep = G.tut; G.tut = 0; select(null); G.tut = tutStep; setWaiting(p, false); p.state = 'go'; p.st = i; G.busy[i] = p; p.svc = st.s;
+    document.querySelectorAll('.st')[i].classList.add('busy');
+    const pos = stPos(i); p.el.style.zIndex = 3;
+    let x, y, o = {};
+    if (TD) {
+      const a = ANC.rooms[i];
+      if (sv.pose === 'lie') { x = a.lie.x - 25; y = a.lie.y - 35; o = { rot: -90 + a.lieRot, sc: 1.05 }; }
+      else if (sv.pose === 'sit') { x = a.sit.x - 25; y = a.sit.y - 58; o = { sc: .95 }; }
+      else { x = a.hide.x - 25; y = a.hide.y - 35; o = { sc: .8 }; }
+    } else if (sv.pose === 'lie') { x = pos.x + 98 - 25; y = pos.y + 54 - 35; o = { rot: -90, sc: 1.02 }; }
+    else if (st.s === 'foot') { x = pos.x + 77 - 25; y = pos.y + 4; o = { sc: .9 }; }
+    else if (sv.pose === 'sit') { x = pos.x + 52 - 25; y = pos.y + 4; o = { sc: .9 }; }
+    else { x = pos.x + 98 - 25; y = pos.y + 40 - 35; o = { sc: .8 }; }
+    AU.tap();
+    moveThen(p, x, y, o, () => {
+      p.state = 'serve'; p.sT = 0; p.sLen = sv.t * (1 - .12 * lv('speed')) * ((st.s === 'ginger' || st.s === 'chrys') && lv('kettle') ? .5 : 1);
+      if (sv.pose === 'lie') p.el.classList.add('lie');
+      if (sv.pose === 'hide') p.el.classList.add('hide');
+      document.querySelectorAll('.st')[i].classList.add('srv'); $('#fronts').children[i].classList.add('on');
+    });
+    if (tutStep === 2 || tutStep === 4) { G.tut = tutStep === 2 ? 3 : 5; tutor(); }
+  }
+
+  function freeStation(i) {
+    G.busy[i] = null; const el = document.querySelectorAll('.st')[i]; el.classList.remove('busy', 'srv');
+    const f = $('#fronts').children[i]; f.classList.remove('on'); f.querySelector('.prog i').style.width = '0';
+    if (G.sel) el.classList.toggle('can', true);
+  }
+
+  function finish(p) {
+    const i = p.st, s = p.svc, pos = roomC(i); freeStation(i); p.st = -1;
+    const k = p.syms.findIndex((sym, j) => !p.done.includes(j) && SYM[sym].ok.includes(s));
+    const cx = pos.x, cy = pos.y - 10;
+    if (k >= 0) {
+      p.done.push(k); renderBubble(p);
+      G.combo++; G.bestCombo = Math.max(G.bestCombo, G.combo);
+      const pay = SERV[s].pay * (p.vip ? 2 : 1);
+      const tip = Math.round(pay * (.05 + .3 * p.pat) * (1 + .15 * lv('decor')) * (1 + .05 * Math.min(G.combo - 1, 6)));
+      gain(pay + tip, tip); floatText(cx, cy, `+${coinTxt(pay + tip)}`); sparks(cx, cy + 10); AU.coin();
+      if (G.combo >= 3) floatText(cx, cy + 22, `คอมโบ ×${G.combo}`, 'good');
+      if (p.done.length >= p.syms.length) { G.served++; setMood(p, 'm-happy'); leave(p); }
+      else { p.pat = Math.min(1, p.pat + .25); p.state = 'back'; toSeat(p, () => { p.state = 'wait'; setWaiting(p, true); mood(p); }); }
+    } else {
+      const pay = Math.round(SERV[s].pay * .3); gain(pay, 0); G.combo = 0; G.wrong++;
+      floatText(cx, cy, 'ไม่ตรงอาการ…', 'bad'); AU.bad();
+      const sym = p.syms.find((x, j) => !p.done.includes(j));
+      note(`❌ <b>${SYM[sym].n}</b> ควรใช้ <b>${SYM[sym].ok.map((x) => SERV[x].n).join(' หรือ ')}</b>`);
+      p.pat = Math.max(.05, p.pat - .25); p.state = 'back'; setMood(p, 'm-sad');
+      toSeat(p, () => { p.state = 'wait'; setWaiting(p, true); mood(p); });
+    }
+  }
+
+  function gain(n, tip) {
+    G.coins += n; G.tips += tip; const c = $('#hCoin'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); hud();
+  }
+
+  // ส่งลูกค้าที่มีข้อห้ามเข้ารับบริการ -> ครูแม่บัวเบรกไว้
+  function danger(p, s) {
+    const f = FLAGS[p.flag]; G.mistakes++; G.combo = 0; AU.bad();
+    floatText(p.x + 25, p.y - 10, '⚠ ข้อห้าม!', 'bad');
+    const key = 'f_' + p.flag;
+    leave(p, 'm-sad');
+    if (!save.seen[key]) {
+      save.seen[key] = 1; persist(); G.paused = true;
+      modal(`<h2>หยุดก่อน!</h2><div class="mentor">${MENTOR}<div><b>ครูแม่บัว</b> เบรกไว้ทัน<br>ลูกค้าคนนี้มีข้อห้าม <b style="color:#c0392b">${f.tag}</b> ห้ามส่งไป${SERV[s].n}</div></div>
+        <div class="svc warn">${icon('refer')}<div><div class="t">${f.tag}</div><div class="u">${f.why}</div></div></div>
+        <p class="small">ครั้งหน้าอ่านอาการและสัญญาณชีพให้ดี ถ้าพบข้อห้ามให้กด <b>งดบริการ</b> แล้วให้คำแนะนำแทน</p>
+        <div class="btns"><button class="btn pri" id="mOk">เข้าใจแล้ว</button></div>`, (m) => m.querySelector('#mOk').onclick = () => { closeModal(); G.paused = false; });
+    } else note(`⚠ <b style="color:#c0392b">${f.tag}</b> ห้ามให้บริการ! ${f.why}`, 7000);
+  }
+
+  function refer() {
+    const p = G && G.sel; if (!p) return;
+    if (p.flag) {
+      const f = FLAGS[p.flag]; G.saves++; gain(30, 0); AU.good();
+      floatText(p.x + 25, p.y - 14, `ปลอดภัยไว้ก่อน +${coinTxt(30)}`, 'good');
+      note(`✅ <b style="color:#2a7a4a">${f.tag}</b> งดบริการถูกต้อง! ${f.why}`, 7000);
+      leave(p, 'm-ok');
+    } else {
+      G.combo = 0; G.left++; AU.bad();
+      floatText(p.x + 25, p.y - 14, 'ไม่มีข้อห้ามนี่นา!', 'bad');
+      note(`🙁 ${p.name} ไม่มีข้อห้าม ไข้และความดันปกติ ให้บริการได้เลย`);
+      leave(p, 'm-sad');
+    }
+  }
+
+  // ---------- แผงข้อมูลด้านล่าง ----------
+  // ข้อความความรู้หลังตัดสินใจ แสดงในแผงล่างแทนป๊อปอัปบังจอ
+  function note(html, ms = 4500) { G.msg = html; G.msgReal = Date.now() + ms; renderPanel(); }
+  function renderPanel() {
+    const box = $('#panel'), p = G && G.sel;
+    if (!p && G && G.msg && Date.now() < G.msgReal) { box.innerHTML = `<div class="pempty pmsg"><div>${G.msg}</div></div>`; return; }
+    if (!p) {
+      const tut = G && G.tut ? '<div><b>วันแรก:</b> ทำตามนิ้วชี้ได้เลย ลูกค้าจะรอเราเสมอในช่วงสอน</div>' : '';
+      box.innerHTML = `<div class="pempty">${tut || `<div><b>แตะลูกค้าที่นั่งรอ</b> เพื่ออ่านอาการ แล้วแตะบริการที่เหมาะ</div><div class="tipx">💡 ${pick(TIPS)}</div>`}</div>`;
+      return;
+    }
+    const left = p.syms.filter((k, j) => !p.done.includes(j));
+    box.innerHTML = `<div class="pav">${avatar(p.look)}</div>
+      <div class="pinfo"><div class="pname">${p.name}${p.vip ? `<small class="vipt">${G.d === 9 ? 'ผู้ตรวจมาตรฐาน' : 'VIP จ่าย 2 เท่า'}</small>` : p.elder ? '<small>ผู้สูงอายุ</small>' : ''}</div>
+      <div class="pq">“${p.q}”</div>
+      <div class="pvit"><span>🌡 ${p.vit.t.toFixed(1)} °C</span><span>💓 ความดัน ${p.vit.bp}</span></div></div>
+      <div class="pact"><div class="small" style="text-align:center">${left.map((k) => SYM[k].n).join(' + ')}<br>แตะบริการ ↑</div><button class="refer" id="referBtn">✋ งดบริการ<br><small>มีข้อห้าม</small></button></div>`;
+    box.querySelector('#referBtn').onclick = refer;
+  }
+
+  // ---------- สอนเล่นวันแรก ----------
+  const coach = $('#coach'), hand = coach.querySelector('.hand');
+  function pointAt(x, y) { coach.classList.add('on'); hand.style.left = (x - 12) + 'px'; hand.style.top = y + 'px'; }
+  function tutor() {
+    if (G.tut === 1 && G.sel) G.tut = 2;
+    else if (G.tut === 2 && !G.sel) G.tut = 1;
+    const waiting = G.people.find((p) => p.state === 'wait');
+    if (G.tut === 3 && waiting) G.tut = 4;
+    if (G.tut === 1 || (G.tut === 4 && !G.sel)) {
+      if (waiting) { pointAt(waiting.x + 25, waiting.y - 6); toast(G.tut === 1 ? 'แตะลูกค้าเพื่ออ่านอาการ' : 'ลูกค้าคนที่สองมาแล้ว แตะเลือกได้เลย', 2200); } else coach.classList.remove('on');
+    } else if (G.tut === 2 || G.tut === 4) {
+      const want = SYM[G.sel.syms[0]].ok[0]; const i = STATIONS.findIndex((s) => s.s === want); const q = roomC(i);
+      pointAt(q.x, q.y); toast(`<b>${SYM[G.sel.syms[0]].n}</b> → แตะ <b>${SERV[want].n}</b>`, 3000);
+    } else if (G.tut === 3) { coach.classList.remove('on'); if (G.hold) { G.hold = false; toast('เยี่ยมมาก! เวลาเปิดร้านเริ่มเดินแล้ว ✨', 2400); } }
+    else if (G.tut === 5) { coach.classList.remove('on'); G.tut = 0; save.seen.tut = 1; persist(); toast('เก่งมาก! ทำแบบนี้ไปเรื่อย ๆ ให้ได้เหรียญถึงเป้า 🌸', 2800); }
+    renderPanel();
+  }
+
+  // ---------- วนรอบเกม ----------
+  const ring = $('#hRing');
+  function hud() {
+    if (!G) return;
+    $('#hCoin').textContent = G.coins;
+    const max = G.cfg.goal * 1.85; $('#hFill').style.width = Math.min(100, G.coins / max * 100) + '%';
+    [1, 1.35, 1.7].forEach((k, i) => $('.gbar .m' + (i + 1)).classList.toggle('on', G.coins >= k * G.cfg.goal));
+    const f = Math.min(1, G.t / G.cfg.len); ring.style.strokeDashoffset = (100.5 * f).toFixed(1); ring.style.stroke = f > .85 ? '#ff8a7a' : f > .6 ? '#ffd76a' : '#8fe0b0';
+    const mins = Math.floor(f * 600 / 10) * 10; $('#hTime').textContent = `${10 + Math.floor(mins / 60)}:${String(mins % 60).padStart(2, '0')}`;
+    $('#hCombo').textContent = G.combo >= 2 ? `คอมโบ ×${G.combo}` : '';
+  }
+
+  function update(dt) {
+    if (!G.hold) G.t += dt;
+    const decay = (1 / (G.cfg.pat * (1 + .18 * lv('music'))));
+    if (!G.closing) {
+      G.nextSpawn -= dt;
+      // วันแรก: คนแรกมาทันที คนที่สองมาหลังส่งคนแรกเข้าบริการ จากนั้นมาตามปกติ
+      const can = G.tut ? (G.forced.length === 2 && !G.people.length) || (G.forced.length === 1 && G.tut >= 3) : !G.hold;
+      if (G.nextSpawn <= 0 && can) {
+        if (spawn()) { const [a, b] = G.cfg.gap; G.nextSpawn = G.tut ? 1 : rnd(a, b) * (seatCount() === 5 ? .88 : 1); } else G.nextSpawn = .8;
+      }
+    }
+    for (const p of G.people) {
+      if (p.state === 'wait' && !G.tut) {
+        p.pat -= dt * decay * (p.vip ? 1.25 : 1);
+        const bar = p.el.querySelector('.pat i'); bar.style.width = Math.max(0, p.pat * 100) + '%'; bar.style.background = p.pat > .6 ? '#7ee08a' : p.pat > .3 ? '#ffd24a' : '#ff6a5a';
+        mood(p);
+        if (p.pat <= 0) { G.left++; G.combo = 0; floatText(p.x + 25, p.y - 10, 'รอนานเกินไป…', 'bad'); AU.bad(); leave(p, 'm-sad'); }
+      } else if (p.state === 'serve') {
+        p.sT += dt; $('#fronts').children[p.st].querySelector('.prog i').style.width = Math.min(100, p.sT / p.sLen * 100) + '%';
+        if (p.sT >= p.sLen) finish(p);
+      }
+    }
+    if (G.t >= G.cfg.len && !G.closing) closeShop();
+    if (G.msg && Date.now() >= G.msgReal && !G.sel) { G.msg = null; renderPanel(); }
+    if (G.closing && !G.over && !G.people.some((p) => p.state === 'serve' || p.state === 'go')) { G.over = true; setTimeout(results, 900); }
+    hud();
+  }
+
+  function closeShop() {
+    G.closing = true; select(null); AU.gong(); toast('🌙 ร้านปิดแล้ว ปิดยอดวันนี้กัน', 2000);
+    for (const p of G.people) {
+      if (p.state === 'serve') p.sT = p.sLen; // ทำให้เสร็จทันที
+      else if (p.state === 'wait' || p.state === 'enter' || p.state === 'back') leave(p, 'm-ok');
+    }
+  }
+
+  let last = 0, SPEED = 1;
+  function frame(ts) { requestAnimationFrame(frame); if (TD) { sync3d(); S3.render(ts); } const dt = Math.min(.05, (ts - last) / 1000 || 0) * SPEED; last = ts; if (G && !G.paused && !G.over && !$('#title').classList.contains('on')) update(dt); }
+  requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && G && !G.over && !G.paused && !$('#title').classList.contains('on')) pause(); });
+
+  // ---------- หน้าจอต่าง ๆ ----------
+  function svcCard(s) {
+    const sv = SERV[s]; const syms = Object.keys(SYM).filter((k) => SYM[k].ok.includes(s));
+    return `<div class="svc">${icon(s)}<div><div class="t">${sv.n}</div><div class="u">ใช้เมื่อ: ${sv.use}</div><div class="sy">อาการที่เหมาะ: ${syms.map((k) => `${icon(k)}${SYM[k].n}`).join(' · ')}</div><div class="c">ระวัง: ${sv.care}</div></div></div>`;
+  }
+  const referCard = () => `<div class="svc warn">${icon('refer')}<div><div class="t">งดบริการเมื่อมีข้อห้าม</div><div class="u">ก่อนให้บริการให้อ่านอาการ อุณหภูมิ และความดันเสมอ ถ้าพบข้อห้าม เช่น ไข้เกิน 38.5 °C บวมแดงร้อนที่เพิ่งเกิด ให้กดปุ่ม <b>งดบริการ</b> แล้วแนะนำลูกค้าแทน ได้โบนัสความปลอดภัย</div><div class="c">ถ้าส่งลูกค้าที่มีข้อห้ามเข้ารับบริการ จะเสียโอกาสได้ 3 ดอกบัว</div></div></div>`;
+
+  function startDay(d) {
+    AU.init(); overlay('#title', false); closeModal(); newDay(d); G.paused = true;
+    const cfg = DAYS[d];
+    let body = `<h2>วันที่ ${d + 1} · ${cfg.t}</h2><p style="text-align:center">${cfg.sub}</p>`;
+    if (d === 0) body += `<div class="mentor">${MENTOR}<div><b>ครูแม่บัว</b><br>หลานจ๋า คุณยายฝาก “เรือนบัวหอม” ไว้ให้ดูแลแล้วนะ มาช่วยกันทำให้เป็นสปาในฝันกัน! แตะลูกค้า อ่านอาการ แล้วแตะบริการที่ตรงอาการ</div></div>` + svcCard('massage') + svcCard('ginger');
+    else if (cfg.intro) body += `<div class="mentor">${MENTOR}<div><b>ครูแม่บัว</b><br>${cfg.intro.includes('refer') ? 'วันนี้เริ่มมีลูกค้าที่ <b>ไม่ควรรับบริการ</b> ปนมาด้วย ต้องคัดกรองให้ดีนะ' : 'วันนี้ร้านเรามีบริการใหม่ จำไว้ว่าอาการไหนเหมาะกับอะไร'}</div></div>` + cfg.intro.map((s) => s === 'refer' ? referCard() : svcCard(s)).join('');
+    body += `<div class="res" style="margin-top:10px"><span>เป้าหมายวันนี้</span><b>${coinTxt(cfg.goal)}</b><span>เวลาเปิดร้าน</span><b>10:00 – 20:00 (${cfg.len} วินาที)</b></div>`;
+    body += `<div class="btns"><button class="btn pri" id="go">เปิดร้าน!</button></div>`;
+    modal(body, (m) => m.querySelector('#go').onclick = () => { closeModal(); G.paused = false; AU.gong(); AU.music(true); track('spa_day_start', { day: d + 1 }); });
+  }
+
+  function results() {
+    const d = G.d, cfg = G.cfg; let stars = G.coins >= cfg.goal * 1.7 ? 3 : G.coins >= cfg.goal * 1.35 ? 2 : G.coins >= cfg.goal ? 1 : 0;
+    const capped = G.mistakes > 0 && stars === 3; if (G.mistakes > 0) stars = Math.min(stars, 2);
+    save.wallet += G.coins; save.stars[d] = Math.max(save.stars[d] || 0, stars);
+    if (stars > 0) save.day = Math.max(save.day, Math.min(d + 1, DAYS.length));
+    persist(); AU.music(false); track('spa_day_end', { day: d + 1, stars, coins: G.coins });
+    const pass = stars > 0;
+    modal(`<h2>${pass ? 'ปิดร้านอย่างสวยงาม!' : 'ยังไม่ถึงเป้า'}</h2>
+      <div class="stars">${[0, 1, 2].map(() => icon('lotus')).join('')}</div>
+      <div class="res"><span>รายได้วันนี้</span><b>${coinTxt(G.coins)} / ${cfg.goal}</b><span>ในนั้นเป็นทิป</span><b>${G.tips}</b>
+      <span>ลูกค้าพึงพอใจ</span><b>${G.served} คน</b><span>คัดกรองข้อห้ามถูกต้อง</span><b>${G.saves} คน</b>
+      <span>ให้บริการผิดอาการ</span><b>${G.wrong} ครั้ง</b><span>ลูกค้ารอจนกลับ</span><b>${G.left} คน</b>
+      <span>ส่งลูกค้าที่มีข้อห้ามไปรับบริการ</span><b style="color:${G.mistakes ? '#c0392b' : 'inherit'}">${G.mistakes} ครั้ง</b><span>คอมโบสูงสุด</span><b>×${G.bestCombo}</b></div>
+      ${capped ? '<p class="small" style="color:#c0392b">เกือบได้ 3 ดอกบัวแล้ว แต่มีการให้บริการลูกค้าที่มีข้อห้าม</p>' : ''}
+      ${pass ? '' : '<p class="small">ลองอัปเกรดร้าน แล้วรับลูกค้าให้ไวขึ้น เหรียญที่ได้วันนี้เก็บไว้ใช้ได้นะ</p>'}
+      <div class="tipbox">💡 รู้หรือไม่: ${TIPS[(d * 3 + G.served) % TIPS.length]}</div>
+      <div class="btns"><button class="btn" id="again">เล่นวันนี้อีกครั้ง</button><button class="btn pri" id="shopB">ร้านค้า ›</button></div>`, (m) => {
+      const ics = m.querySelectorAll('.stars .ic');
+      for (let i = 0; i < stars; i++) setTimeout(() => { ics[i].classList.add('on'); AU.star(i); }, 350 + i * 380);
+      if (stars >= 2) setTimeout(() => petals(), 300);
+      m.querySelector('#again').onclick = () => startDay(d);
+      m.querySelector('#shopB').onclick = () => (pass && d === DAYS.length - 1 ? ending() : shop());
+    });
+  }
+
+  function shop() {
+    const nextD = G ? (save.stars[G.d] ? Math.min(G.d + 1, DAYS.length - 1) : G.d) : Math.min(save.day, DAYS.length - 1);
+    const items = SHOP.map((it) => {
+      const l = lv(it.id), max = it.cost.length, cost = it.cost[l], locked = nextD + 1 < it.day;
+      return `<div class="item${l >= max ? ' max' : ''}">${icon(it.icon)}<div><div class="t">${it.n}</div><div class="d">${it.d}</div>${max > 1 ? `<div class="lv">ระดับ ${l}/${max}</div>` : ''}</div>
+        <button class="btn gold" data-id="${it.id}" ${l >= max || locked || save.wallet < cost ? 'disabled' : ''}>${l >= max ? 'ครบแล้ว' : locked ? `วันที่ ${it.day}` : coinTxt(cost)}</button></div>`;
+    }).join('');
+    modal(`<h2>ร้านค้าเรือนบัว</h2><div class="wallet">กระเป๋า ${coinTxt(save.wallet)}</div><div class="shop">${items}</div>
+      <div class="btns"><button class="btn" id="home">หน้าแรก</button><button class="btn pri" id="next">${G && !save.stars[G.d] ? 'ลองวันที่ ' + (nextD + 1) + ' ใหม่' : 'เปิดร้านวันที่ ' + (nextD + 1)}</button></div>`, (m) => {
+      m.querySelectorAll('[data-id]').forEach((b) => b.onclick = () => {
+        const it = SHOP.find((x) => x.id === b.dataset.id), cost = it.cost[lv(it.id)];
+        if (save.wallet < cost) return; save.wallet -= cost; save.up[it.id] = lv(it.id) + 1; persist(); AU.coin(); AU.good();
+        track('spa_buy', { item: it.id, level: save.up[it.id] }); shop();
+      });
+      m.querySelector('#home').onclick = () => { closeModal(); showTitle(); };
+      m.querySelector('#next').onclick = () => startDay(nextD);
+    });
+  }
+
+  function ending() {
+    petals(40); AU.good();
+    modal(`<h2>เรือนบัวหอมเป็นสปาในฝันแล้ว!</h2><div class="mentor">${MENTOR}<div><b>ครูแม่บัว</b><br>ผ่านวันตรวจมาตรฐานได้สำเร็จ ทั้งบริการดีและปลอดภัย คุณยายคงภูมิใจมาก ๆ เลยจ้ะ</div></div>
+      <div class="res"><span>ดอกบัวสะสม</span><b>${totalStars()} / ${DAYS.length * 3}</b><span>ระดับร้าน</span><b>${rankOf(totalStars())}</b></div>
+      <p class="small">กลับไปเล่นวันเดิมเพื่อเก็บดอกบัวให้ครบ 30 ดอกได้ที่ “เลือกวัน”</p>
+      <div class="btns"><button class="btn" id="shopE">ร้านค้า</button><button class="btn pri" id="homeE">หน้าแรก</button></div>`, (m) => {
+      m.querySelector('#shopE').onclick = shop; m.querySelector('#homeE').onclick = () => { closeModal(); showTitle(); };
+    });
+  }
+
+  function handbook(back, tab = 0) {
+    const t0 = Object.keys(SERV).map(svcCard).join('');
+    const t1 = `<div class="safety">${SAFETY.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div>
+      <p class="small">ตัวอย่างลูกค้าที่ต้องงดบริการในเกม: ${Object.values(FLAGS).map((f) => f.tag).join(' · ')}</p>`;
+    const t2 = `<p>เนื้อหาในเกมเรียบเรียงจากแนวทางทั่วไปของการนวดไทย การประคบ และการอบไอน้ำสมุนไพรตามการแพทย์แผนไทย เขียนแบบไม่อ้างสรรพคุณเกินจริง</p>
+      <p>บริการสปาและเครื่องดื่มสมุนไพรช่วยให้ผ่อนคลาย ไม่ใช่การรักษาโรค ผู้มีโรคประจำตัวควรปรึกษาแพทย์ แพทย์แผนไทย หรือเภสัชกรก่อน</p>
+      <p class="small">เกมนี้เป็นสื่อการเรียนรู้เบื้องต้น ตัวละครและร้านในเกมเป็นเรื่องสมมติ</p>`;
+    modal(`<h2>ตำราสปา</h2><div class="tabs">${['บริการ', 'ข้อห้าม', 'เกี่ยวกับเนื้อหา'].map((x, i) => `<button data-t="${i}" class="${i === tab ? 'on' : ''}">${x}</button>`).join('')}</div>
+      ${[t0, t1, t2][tab]}<div class="btns"><button class="btn pri" id="bk">กลับ</button></div>`, (m) => {
+      m.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => handbook(back, +b.dataset.t));
+      m.querySelector('#bk').onclick = back;
+    });
+  }
+
+  function pause() {
+    if (!G || G.over) return; G.paused = true;
+    modal(`<h2>พักสักครู่</h2><p style="text-align:center">วันที่ ${G.d + 1} · ${G.cfg.t}</p>
+      <div class="btns" style="flex-direction:column"><button class="btn pri" id="res">เล่นต่อ</button><button class="btn" id="bk">📖 ตำราสปา</button><button class="btn" id="snd">${save.sound ? '🔊 เสียง: เปิด' : '🔇 เสียง: ปิด'}</button><button class="btn" id="rs">เริ่มวันนี้ใหม่</button><button class="btn" id="hm">ออกไปหน้าแรก</button></div>`, (m) => {
+      m.querySelector('#res').onclick = () => { closeModal(); G.paused = false; };
+      m.querySelector('#bk').onclick = () => handbook(pause);
+      m.querySelector('#snd').onclick = () => { AU.set(!save.sound); pause(); };
+      m.querySelector('#rs').onclick = () => startDay(G.d);
+      m.querySelector('#hm').onclick = () => { closeModal(); AU.music(false); showTitle(); };
+    });
+  }
+  $('#pauseBtn').onclick = pause;
+
+  function dayPicker() {
+    modal(`<h2>เลือกวัน</h2><div class="daygrid">${DAYS.map((c, i) => `<button class="dcell" data-d="${i}" ${i > Math.min(save.day, DAYS.length - 1) ? 'disabled' : ''}><b>วันที่ ${i + 1}</b><small>${c.t}</small><div class="ds">${[0, 1, 2].map((k) => (save.stars[i] || 0) > k ? '🪷' : '·').join(' ')}</div></button>`).join('')}</div>
+      <div class="btns"><button class="btn" id="bk">กลับ</button></div>`, (m) => {
+      m.querySelectorAll('[data-d]').forEach((b) => b.onclick = () => startDay(+b.dataset.d));
+      m.querySelector('#bk').onclick = () => { closeModal(); showTitle(); };
+    });
+  }
+
+  function showTitle() {
+    G = null; overlay('#title', true); coach.classList.remove('on');
+    drawBackground(); buildStations(Math.min(save.day, DAYS.length - 1)); $('#people').innerHTML = ''; renderPanel();
+    const n = totalStars(), d = Math.min(save.day, DAYS.length - 1);
+    $('#rankLine').innerHTML = save.day || n ? `ระดับร้าน: <b>${rankOf(n)}</b> · 🪷 ${n}/${DAYS.length * 3} · ${coinTxt(save.wallet)}`.replace('<svg class="ic ', '<svg style="width:15px;height:15px;vertical-align:-2px" class="ic ') : 'คุณยายฝากเรือนบัวหอมไว้ให้แล้ว…';
+    $('#playBtn').textContent = save.day || save.stars[0] !== undefined ? `เล่นต่อ · วันที่ ${d + 1}` : 'เริ่มเปิดร้าน';
+    $('#sndBtn').textContent = save.sound ? '🔊 เสียง: เปิด' : '🔇 เสียง: ปิด';
+  }
+
+  $('#playBtn').onclick = () => { AU.init(); const d = Math.min(save.day, DAYS.length - 1); if (d > 0 && !save.stars[d] && save.wallet >= 100) { G = { d: d - 1 }; overlay('#title', false); shop(); G = null; } else startDay(d); };
+  $('#daysBtn').onclick = () => { AU.init(); overlay('#title', false); dayPicker(); };
+  $('#bookBtn').onclick = () => { overlay('#title', false); handbook(() => { closeModal(); showTitle(); }); };
+  $('#sndBtn').onclick = () => { AU.init(); AU.set(!save.sound); showTitle(); };
+  $('#resetBtn').onclick = () => {
+    overlay('#title', false);
+    modal(`<h2>เริ่มใหม่ทั้งหมด?</h2><p style="text-align:center">ดอกบัว เหรียญ และของที่ซื้อไว้จะหายทั้งหมด</p><div class="btns"><button class="btn" id="no">ไม่ใช่</button><button class="btn pri" id="yes">เริ่มใหม่</button></div>`, (m) => {
+      m.querySelector('#no').onclick = () => { closeModal(); showTitle(); };
+      m.querySelector('#yes').onclick = () => { const snd = save.sound; save = fresh(); save.sound = snd; persist(); lastDecor = -1; closeModal(); showTitle(); };
+    });
+  };
+
+  showTitle();
+  // สำหรับทดสอบอัตโนมัติ
+  window.SPA = { get G() { return G; }, get save() { return save; }, startDay, select, assign, refer, tapStation, shop, STATIONS, skip(sec) { if (G) G.t += sec; }, speed(x) { SPEED = x; } };
+})();
+</script>
+</body>
+</html>
