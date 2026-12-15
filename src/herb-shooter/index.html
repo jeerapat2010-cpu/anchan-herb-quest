@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#050a14">
+<title>ยานโอสถ ปราบโรคา</title>
+<meta name="description" content="เกมยิงยานอวกาศแนวตั้ง ยานสมุนไพรบุกปราบกองทัพเชื้อโรค เก็บสมุนไพรไทยเป็นพาวเวอร์อัป ฟ้าทะลายโจร ขมิ้นชัน ขิง กระชาย ไพล ปราบบอสไวรัสหวัด ยุงลาย ฝุ่น PM2.5 และเชื้อดื้อยา พร้อมความรู้สุขภาพสั้น ๆ">
+<!-- @analytics -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+<!-- @inline-css src/herb-shooter/style.css -->
+</style>
+</head>
+<body data-state="title">
+<div id="stage">
+  <div id="wrap">
+    <canvas id="cv"></canvas>
+
+    <!-- HUD บนจอเกม -->
+    <div id="hud">
+      <div class="hl">
+        <div class="pill"><span class="ico ship"></span><b class="hLives">×3</b></div>
+        <div class="pill"><span class="ico bomb"></span><b class="hBombs">×2</b></div>
+      </div>
+      <button id="pauseBtn" aria-label="หยุดเกม"><i></i><i></i></button>
+      <div class="hr"><b class="hScore">0</b><small>LV <span class="hLv">1</span></small></div>
+    </div>
+    <div id="hudFx" class="hFx"></div>
+    <div id="bossbar"><span id="bossName"></span><div><i id="bossFill"></i></div></div>
+    <div id="banner"></div>
+    <div id="toast"></div>
+    <button id="bombBtn" aria-label="ใช้หมอกตะไคร้"><span>หมอก<br>ตะไคร้</span><b class="hBombs">×2</b></button>
+  </div>
+
+  <!-- แผงสถานะข้างจอ (จอกว้าง) -->
+  <aside id="panel">
+    <div class="plogo">ยานโอสถ<small>ปราบโรคา</small></div>
+    <div class="pbox"><label>LEVEL</label><b class="hLv">1</b></div>
+    <div class="pbox"><label>คะแนน</label><b class="hScore">0</b></div>
+    <div class="pbox sm"><label>สูงสุด</label><b class="hHi">0</b></div>
+    <div class="prow"><span class="ico ship big"></span><b class="hLives">×3</b></div>
+    <div class="prow"><label>พลังใบไม้</label><span class="hPow pow"></span></div>
+    <div class="prow"><span class="ico bomb big"></span><b class="hBombs">×2</b><small>กด Space</small></div>
+    <div class="pfx hFx"></div>
+    <div class="pkeys">เมาส์ / ลูกศร / WASD เคลื่อนที่ · ยิงอัตโนมัติ<br>Shift ค่อย ๆ ขยับ · P หยุดเกม</div>
+  </aside>
+</div>
+
+<!-- หน้าปก -->
+<section id="title" class="scr on">
+  <div class="tbox">
+    <div class="kicker">เกมยิงยานอวกาศ · สมุนไพรปราบเชื้อโรค</div>
+    <h1><span>ยานโอสถ</span><em>ปราบโรคา</em></h1>
+    <p class="tag">บังคับยาน "โอสถ-01" เก็บสมุนไพรไทยเสริมพลัง บุกปราบกองทัพเชื้อโรคของราชันหมอกเทา</p>
+    <div class="btns">
+      <button id="btnPlay" class="pri">เริ่มภารกิจ</button>
+      <div class="row">
+        <button id="btnSelect">เลือกด่าน</button>
+        <button id="btnBook">📗 สมุดสมุนไพร</button>
+      </div>
+      <div class="row">
+        <button id="btnHow">วิธีเล่น</button>
+        <button class="sndBtn">🔊 เสียง: เปิด</button>
+      </div>
+    </div>
+    <p class="hi">คะแนนสูงสุด <b id="hiTitle">0</b></p>
+    <p class="note">ความรู้ในเกมเป็นข้อมูลเบื้องต้น อิงบัญชียาหลักแห่งชาติด้านสมุนไพร และคำแนะนำของกรมควบคุมโรค ไม่ใช้แทนคำแนะนำของแพทย์หรือเภสัชกร</p>
+  </div>
+  <div class="credit">ริเริ่มโดย ภก.จีรภัทร พลายงาม · สสจ.สมุทรปราการ<span class="ver"><!-- @version --></span></div>
+</section>
+
+<section id="story" class="scr">
+  <div class="card story">
+    <div class="kicker">บันทึกภารกิจ</div>
+    <p id="storyText"></p>
+    <div id="storyDots"></div>
+    <div class="row"><button id="storySkip">ข้าม</button><button id="storyNext" class="pri">ต่อไป ›</button></div>
+  </div>
+</section>
+
+<section id="select" class="scr">
+  <div class="card wide">
+    <h2>เลือกด่าน</h2>
+    <div id="stageList"></div>
+    <button class="toTitle">‹ กลับหน้าหลัก</button>
+  </div>
+</section>
+
+<section id="book" class="scr">
+  <div class="card wide">
+    <h2>📗 สมุดสมุนไพร <small id="bookCount"></small></h2>
+    <p class="sub">เก็บสมุนไพรระหว่างบินเพื่อเปิดอ่านความรู้ ข้อมูลอิงบัญชียาหลักแห่งชาติด้านสมุนไพร</p>
+    <div id="bookList"></div>
+    <button class="toTitle">‹ กลับหน้าหลัก</button>
+  </div>
+</section>
+
+<section id="how" class="scr">
+  <div class="card wide how">
+    <h2>วิธีเล่น</h2>
+    <ul>
+      <li><b>มือถือ:</b> ใช้นิ้วลากตรงไหนก็ได้บนจอ ยานจะเลื่อนตาม (นิ้วไม่บังยาน) ยานยิงเองอัตโนมัติ</li>
+      <li><b>คอมพิวเตอร์:</b> เลื่อนเมาส์ หรือใช้ลูกศร / WASD · กด Space ใช้หมอกตะไคร้ · P หยุดเกม</li>
+      <li><b>จุดเรืองแสงกลางยาน</b> คือจุดที่โดนกระสุน หลบให้พ้นกระสุนแดง</li>
+      <li><b>ใบไม้ P</b> เพิ่มพลังยิงได้ถึง 5 ระดับ โดนยิงจะลดลง 1 ระดับ</li>
+      <li><b>หมอกตะไคร้</b> ล้างกระสุนทั้งจอ และทำความเสียหายศัตรูทุกตัว</li>
+    </ul>
+    <h3>สมุนไพรพาวเวอร์อัป</h3>
+    <div id="howHerbs"></div>
+    <button class="toTitle">‹ กลับหน้าหลัก</button>
+  </div>
+</section>
+
+<section id="pause" class="scr">
+  <div class="card">
+    <h2>หยุดเกม</h2>
+    <div class="btns">
+      <button id="btnResume" class="pri">เล่นต่อ</button>
+      <button class="sndBtn">🔊 เสียง: เปิด</button>
+      <button class="toTitle">ออกไปหน้าหลัก</button>
+    </div>
+  </div>
+</section>
+
+<section id="clear" class="scr">
+  <div class="card wide">
+    <div class="kicker ok">MISSION COMPLETE</div>
+    <h2 id="clrTitle"></h2>
+    <p id="clrSub" class="sub"></p>
+    <div id="clrFact" class="fact"></div>
+    <div id="quiz"></div>
+    <button id="clrNext" class="pri"></button>
+  </div>
+</section>
+
+<section id="over" class="scr">
+  <div class="card">
+    <div class="kicker bad">ยานโอสถ-01 ถูกยิงตก</div>
+    <h2>ภารกิจล้มเหลว</h2>
+    <p class="big">คะแนน <b id="ovScore">0</b><br><small>สูงสุด <span id="ovHi">0</span></small></p>
+    <p id="ovTip" class="fact"></p>
+    <div class="btns"><button id="btnRetry" class="pri">ลองด่านนี้อีกครั้ง</button><button class="toTitle">กลับหน้าหลัก</button></div>
+  </div>
+</section>
+
+<section id="ending" class="scr">
+  <div class="card wide">
+    <div class="kicker ok">ภารกิจทั้งหมดสำเร็จ</div>
+    <h2>กาแล็กซีปลอดภัยแล้ว!</h2>
+    <div id="endText" class="story"></div>
+    <p class="big">คะแนนรวม <b id="endScore">0</b></p>
+    <div class="btns"><button id="btnLoop" class="pri">รอบใหม่ (ยากขึ้น)</button><button class="toTitle">กลับหน้าหลัก</button></div>
+  </div>
+</section>
+
+<script>
+<!-- @inline-js src/herb-shooter/data.js -->
+</script>
+<script>
+<!-- @inline-js src/herb-shooter/sprites.js -->
+</script>
+<script>
+<!-- @inline-js src/herb-shooter/game.js -->
+</script>
+<script>
+document.getElementById('howHerbs').innerHTML = HS_DATA.herbs.map(function (h) { return '<p><b style="color:' + h.color + '">' + h.name + '</b> · ' + h.power + '</p>'; }).join('');
+</script>
+</body>
+</html>
