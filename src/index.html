@@ -88,7 +88,7 @@
 <div class="ov hide" id="mapov"><div class="sheet mapsheet">
   <p class="kick" id="mapKick">บันทึกการเดินทาง</p><h2>แผนที่หมู่เกาะสมุนไพร</h2>
   <div class="nodes" id="nodes"></div>
-  <div class="row"><button class="btn ghost" id="mapBook">สมุดภาพสมุนไพร</button><button class="btn ghost" id="mapWeapon">อาวุธวิเศษ</button><button class="btn ghost" id="mapStory">ชมเรื่องราวล่าสุด</button><button class="btn ghost" id="mapTitle">หน้าปก</button></div>
+  <div class="row"><button class="btn ghost" id="mapBook">สมุดภาพสมุนไพร</button><button class="btn ghost" id="mapWeapon">อาวุธวิเศษ</button><button class="btn ghost" id="mapStory">ชมเรื่องราวล่าสุด</button><button class="btn ghost" id="mapTitle">หน้าปก</button><button class="btn ghost" id="mapCert">ใบประกาศนียบัตร</button></div>
   <div style="text-align:center"><button class="lnk" id="mapReset">ล้างความคืบหน้าแล้วเริ่มใหม่</button></div>
 </div></div>
 
@@ -147,6 +147,14 @@
 <div class="ov hide" id="trophy"><div class="sheet trosheet">
   <p class="kick">ได้รับถ้วยรางวัล</p><div class="trobig" id="troIcon"></div><h2 id="troName"></h2><p id="troDesc"></p>
   <div class="row"><button class="btn" id="troGo">เยี่ยมไปเลย!</button></div>
+</div></div>
+
+<div class="ov hide" id="cert"><div class="sheet">
+  <h2 style="text-align:center">ใบประกาศนียบัตร</h2>
+  <p class="kick" id="certSub" style="text-align:center"></p>
+  <label class="certl">ชื่อของคุณ <input id="certName" maxlength="40" placeholder="พิมพ์ชื่อที่จะแสดงบนใบประกาศ" autocomplete="off"></label>
+  <canvas id="certCv" width="1200" height="850" style="width:100%;border-radius:10px;margin-top:10px;box-shadow:0 4px 14px rgba(0,0,0,.2)"></canvas>
+  <div class="row"><button class="btn" id="certSave">บันทึกเป็นรูปภาพ</button><button class="btn alt" id="certClose">กลับแผนที่</button></div>
 </div></div>
 
 <div class="ov hide" id="end"><div class="sheet">
