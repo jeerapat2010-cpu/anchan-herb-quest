@@ -209,6 +209,10 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
 .cnt{margin:4px 0 0!important;font:500 14px Mitr,sans-serif;color:#a8641a}
 .trosheet{text-align:center}.trobig svg{width:140px;height:140px;filter:drop-shadow(0 0 22px rgba(232,184,74,.9));animation:float 3s ease-in-out infinite}
 #title{grid-template-rows:1fr auto}#title .copy{position:static;padding-bottom:env(safe-area-inset-bottom)}
+
+.certl{display:block;margin-top:10px;font-size:15px;color:var(--pur)}
+.certl input{width:100%;box-sizing:border-box;margin-top:4px;padding:10px 14px;border:2px solid #d8c9f0;border-radius:12px;font:500 17px Mitr,Sarabun,sans-serif;color:var(--ink);background:#fff}
+#mapCert:disabled{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -265,7 +269,7 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
       <button class="mbtn" id="mQual">ภาพ: สูง</button>
     </div>
   </div>
-  <div class="copy">ริเริ่มโดย ภก.จีรภัทร · สสจ.สมุทรปราการ<br><span class="ver">เวอร์ชัน 4.3 · อัปเดต 14 ธ.ค. 2569 09:30 น.</span></div>
+  <div class="copy">ริเริ่มโดย ภก.จีรภัทร · สสจ.สมุทรปราการ<br><span class="ver">เวอร์ชัน 4.4 · อัปเดต 15 ธ.ค. 2569 12:00 น.</span></div>
 </div>
 
 <div class="ov hide" id="credits"><button class="ib" id="credX" aria-label="ปิดเครดิต"><svg viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -279,7 +283,7 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
     <h3>ตัวละคร</h3><p>อัญชัน นักปรุงยาฝึกหัด</p><p>ครูหมอยาบัวคำ · ครูหมอนวดสายใจ · เภสัชกรแก้วตา</p><p>ตาหมอผาหมอก · หมอยาดาวเรือง</p><p>ราชันโรคา และเหล่าอสูรโรคร้าย</p><p>และชาวหมู่เกาะสมุนไพรทุกคน</p>
     <h3>เทคโนโลยี</h3><p>Three.js · Web Audio</p>
     <h3>ข้อควรทราบ</h3><p style="max-width:30em;margin:0 auto">ความรู้ในเกมเป็นข้อมูลเบื้องต้นเพื่อการเรียนรู้<br>ก่อนใช้สมุนไพรควรปรึกษาแพทย์ เภสัชกร หรือแพทย์แผนไทย</p>
-    <h3>เวอร์ชัน</h3><p>เวอร์ชัน 4.3 · อัปเดต 14 ธ.ค. 2569 09:30 น.</p>
+    <h3>เวอร์ชัน</h3><p>เวอร์ชัน 4.4 · อัปเดต 15 ธ.ค. 2569 12:00 น.</p>
     <h3 style="margin-top:60px">ขอบคุณที่ร่วมผจญภัย</h3>
   </div>
 </div>
@@ -287,7 +291,7 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
 <div class="ov hide" id="mapov"><div class="sheet mapsheet">
   <p class="kick" id="mapKick">บันทึกการเดินทาง</p><h2>แผนที่หมู่เกาะสมุนไพร</h2>
   <div class="nodes" id="nodes"></div>
-  <div class="row"><button class="btn ghost" id="mapBook">สมุดภาพสมุนไพร</button><button class="btn ghost" id="mapWeapon">อาวุธวิเศษ</button><button class="btn ghost" id="mapStory">ชมเรื่องราวล่าสุด</button><button class="btn ghost" id="mapTitle">หน้าปก</button></div>
+  <div class="row"><button class="btn ghost" id="mapBook">สมุดภาพสมุนไพร</button><button class="btn ghost" id="mapWeapon">อาวุธวิเศษ</button><button class="btn ghost" id="mapStory">ชมเรื่องราวล่าสุด</button><button class="btn ghost" id="mapTitle">หน้าปก</button><button class="btn ghost" id="mapCert">ใบประกาศนียบัตร</button></div>
   <div style="text-align:center"><button class="lnk" id="mapReset">ล้างความคืบหน้าแล้วเริ่มใหม่</button></div>
 </div></div>
 
@@ -346,6 +350,14 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
 <div class="ov hide" id="trophy"><div class="sheet trosheet">
   <p class="kick">ได้รับถ้วยรางวัล</p><div class="trobig" id="troIcon"></div><h2 id="troName"></h2><p id="troDesc"></p>
   <div class="row"><button class="btn" id="troGo">เยี่ยมไปเลย!</button></div>
+</div></div>
+
+<div class="ov hide" id="cert"><div class="sheet">
+  <h2 style="text-align:center">ใบประกาศนียบัตร</h2>
+  <p class="kick" id="certSub" style="text-align:center"></p>
+  <label class="certl">ชื่อของคุณ <input id="certName" maxlength="40" placeholder="พิมพ์ชื่อที่จะแสดงบนใบประกาศ" autocomplete="off"></label>
+  <canvas id="certCv" width="1200" height="850" style="width:100%;border-radius:10px;margin-top:10px;box-shadow:0 4px 14px rgba(0,0,0,.2)"></canvas>
+  <div class="row"><button class="btn" id="certSave">บันทึกเป็นรูปภาพ</button><button class="btn alt" id="certClose">กลับแผนที่</button></div>
 </div></div>
 
 <div class="ov hide" id="end"><div class="sheet">
@@ -865,7 +877,7 @@ $('#skElem').addEventListener('pointerdown',e=>{e.preventDefault();elemReq=true}
 $('#elemPill').addEventListener('pointerdown',e=>{e.preventDefault();elemReq=true});
 
 /* ---------- ui helpers ---------- */
-const OVS=['#title','#credits','#mapov','#lesson','#intro','#card','#potion','#book','#end','#story','#weapon','#trophy'];
+const OVS=['#title','#credits','#mapov','#lesson','#intro','#card','#potion','#book','#end','#story','#weapon','#trophy','#cert'];
 const showOv=id=>{OVS.forEach(s=>$(s).classList.toggle('hide',s!==id))};
 const hideAll=()=>OVS.forEach(s=>$(s).classList.add('hide'));
 let toastT;function toast(t,bad){const e=$('#toast');e.textContent=t;e.classList.toggle('bad',!!bad);e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,bad?3200:2400)}
@@ -939,6 +951,7 @@ function openMap(){state='map';document.body.classList.remove('playing');hudShow
   const st=n.type==='soon'?'เร็วๆ นี้':done?'สำเร็จแล้ว':now?'ไปต่อเลย':'ล็อกอยู่';
   return `<button class="node ${done?'done':''} ${now&&n.type!=='soon'?'now':''} ${lock?'lock':''}" data-n="${i}" ${lock?'disabled':''}>${nodeIcon(n.type,c)}<span><b>${t}</b><small>${d}</small></span><span class="st">${st}</span></button>`}).join('');
  $('#mapKick').textContent=`บันทึกการเดินทาง · คัมภีร์ใบลาน ${SAVE.pages.length}/6 หน้า · ความยาก${DF().name}`;
+ {const mc=$('#mapCert');mc.disabled=!certDone();mc.title=certDone()?'':'เล่นจบทุกบทก่อนจึงจะรับใบประกาศได้'}
  showOv('#mapov');checkTrophy();if(SAVE.troNew.length)setTimeout(()=>showTrophy(openMap),300)}
 $('#nodes').onclick=e=>{const b=e.target.closest('[data-n]');if(!b||b.disabled)return;sfx.ui();const n=NODES[+b.dataset.n];curNode=+b.dataset.n;if(n.type==='lesson')startLesson(n.i);else if(n.type==='ch')startChapter(n.i)};
 $('#mapStory').onclick=()=>{sfx.ui();const ks=['prologue',...CH.flatMap(c=>[c.id+'_in',c.id+'_boss',c.id+'_out'])].filter(stSeen);const k=ks[ks.length-1]||'prologue';playStory(k,openMap,true)};
@@ -946,6 +959,33 @@ $('#mapTitle').onclick=()=>{state='title';titleReady=true;showOv('#title');setMu
 $('#mapBook').onclick=()=>openBook();
 $('#mapWeapon').onclick=()=>{sfx.ui();showWeapon(null)};
 $('#mapReset').onclick=()=>{const b=$('#mapReset');if(b.dataset.c){SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[],hc:{},tro:[],troNew:[]};seen.clear();save();b.dataset.c='';b.textContent='ล้างความคืบหน้าแล้วเริ่มใหม่';openMap()}else{b.dataset.c='1';b.textContent='แตะอีกครั้งเพื่อยืนยันการล้างข้อมูล'}};
+
+/* ---------- ใบประกาศนียบัตร ---------- */
+const certDone=()=>SAVE.prog>=NODES.length-NODES.filter(n=>n.type==='soon').length;
+function drawCert(){const cv=$('#certCv'),g=cv.getContext('2d'),W=1200,H=850,name=($('#certName').value.trim()||'นักปรุงยาน้อย');
+ const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#fffaf0');gr.addColorStop(1,'#f3e8ff');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.strokeStyle='#5b3fa8';g.lineWidth=10;g.strokeRect(30,30,W-60,H-60);g.strokeStyle='#e8a317';g.lineWidth=4;g.strokeRect(48,48,W-96,H-96);
+ g.textAlign='center';g.fillStyle='#5b3fa8';g.font='500 70px Mitr, sans-serif';g.fillText('ใบประกาศนียบัตร',W/2,170);
+ g.fillStyle='#2f6a3a';g.font='400 34px Mitr, sans-serif';g.fillText('นักปรุงยาสมุนไพรแห่งหมู่เกาะอัญชัน',W/2,230);
+ const lf=(x,y,s,c)=>{g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=c;g.beginPath();g.moveTo(0,-40);g.bezierCurveTo(34,-20,34,22,0,44);g.bezierCurveTo(-34,22,-34,-20,0,-40);g.fill();g.strokeStyle='#fffaf0';g.lineWidth=3;g.beginPath();g.moveTo(0,-30);g.lineTo(0,38);g.stroke();g.restore()};
+ lf(W/2-200,300,.6,'#3f9a3a');lf(W/2,300,.8,'#e8a317');lf(W/2+200,300,.6,'#8e5bd0');
+ g.fillStyle='#2a2140';g.font='400 32px Sarabun, sans-serif';g.fillText('ขอมอบให้',W/2,390);
+ g.fillStyle='#5b3fa8';let fs=84;g.font=`500 ${fs}px Mitr, sans-serif`;while(g.measureText(name).width>W-260&&fs>36){fs-=4;g.font=`500 ${fs}px Mitr, sans-serif`}g.fillText(name,W/2,490);
+ g.strokeStyle='#e8a317';g.lineWidth=3;g.beginPath();g.moveTo(220,515);g.lineTo(W-220,515);g.stroke();
+ const ch=CH.filter(c=>SAVE.pages.includes(c.id)).length;
+ g.fillStyle='#2a2140';g.font='400 32px Sarabun, sans-serif';
+ g.fillText(`ผู้ผ่านการผจญภัยครบ ${ch} บท เก็บสมุนไพรได้ ${seen.size} จาก ${HK.length} ชนิด`,W/2,590);
+ g.fillText('และรู้จักใช้สมุนไพรอย่างปลอดภัย ตรวจฉลากก่อนใช้ยาเสมอ',W/2,640);
+ const d=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+ g.fillStyle='#7a6a8a';g.font='400 26px Sarabun, sans-serif';g.fillText(`ให้ไว้เมื่อ ${d}`,W/2,700);
+ g.font='400 22px Sarabun, sans-serif';g.fillText('เกม "อัญชันนักปรุงยา" โดย ภก.จีรภัทร สสจ.สมุทรปราการ',W/2,744);
+ g.font='400 18px Sarabun, sans-serif';g.fillText('เพื่อความสนุกและการเรียนรู้เท่านั้น ไม่ใช่ใบรับรองวิชาชีพ',W/2,776)}
+function openCert(){sfx.ui();let nm='';try{nm=localStorage.getItem('anchan-name')||''}catch(e){}$('#certName').value=nm;
+ $('#certSub').textContent='เล่นจบทุกบทแล้ว ยินดีด้วยค่ะ!';showOv('#cert');(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(drawCert);gaEvent('certificate_open')}
+$('#certName').oninput=()=>{try{localStorage.setItem('anchan-name',$('#certName').value)}catch(e){}drawCert()};
+$('#certSave').onclick=()=>{drawCert();const a=document.createElement('a');a.download='ใบประกาศนียบัตร-อัญชันนักปรุงยา.png';a.href=$('#certCv').toDataURL('image/png');a.click();gaEvent('certificate_save')};
+$('#certClose').onclick=()=>openMap();
+$('#mapCert').onclick=()=>{if(certDone())openCert()};
 let curNode=0;
 function completeNode(){SAVE.prog=Math.max(SAVE.prog,curNode+1);save()}
 
