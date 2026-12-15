@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#24204f">
+<title>ฤๅษีดัดตน · ท้ากล้อง</title>
+<meta name="description" content="เกมยืดเหยียดฤๅษีดัดตนเล่นกับกล้อง ทำท่าตามฤๅษีให้ตรง สะสมคะแนนและคอมโบ ประมวลผลภาพในเครื่องเท่านั้น มีโหมดไม่ใช้กล้อง">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DT9E54XRZZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DT9E54XRZZ');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f4c45a;--gold2:#ffe6a0;--ink:#2a1630;--card:rgba(30,18,52,.72);--line:rgba(255,220,150,.28);--ok:#6be3a2;--warn:#ffb15c;--bad:#ff7a7a;--sky1:#2b2a6b;--sky2:#e2876a;--sky3:#ffd38a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#140a24;color:#fff7e8;font-family:Mitr,system-ui,sans-serif;font-weight:300}
+button{font-family:inherit;font-size:16px;border:0;cursor:pointer;color:inherit}
+#sky{position:fixed;inset:0;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 62%,var(--sky3) 100%);transition:background 1s}
+#sky::before{content:"";position:absolute;left:50%;top:58%;width:46vmin;height:46vmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff3c4 0,#ffd27a 40%,rgba(255,180,90,0) 70%);opacity:.75}
+#sky::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 40%,rgba(10,4,20,.55) 100%)}
+#temple{position:fixed;left:0;right:0;bottom:0;width:100%;height:30vh;pointer-events:none}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#petals i{position:absolute;top:-5vh;width:12px;height:9px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#fff3c4,#f6a5c0);opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(540deg)}}
+.screen{position:fixed;inset:0;display:none;z-index:2}
+.screen.on{display:flex}
+/* ===== หน้าแรก ===== */
+#title{align-items:center;justify-content:center;flex-direction:column;padding:16px}
+.tcard{width:min(440px,94vw);text-align:center;padding:10px 22px 22px;border-radius:28px;background:linear-gradient(180deg,rgba(40,22,70,.55),rgba(26,14,46,.82));border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#titleCv{width:190px;height:190px;margin:-6px auto -10px;display:block}
+.sub{color:var(--gold2);font-size:14px;letter-spacing:.5px}
+h1{font-family:Chonburi,serif;font-weight:400;font-size:clamp(30px,8vw,42px);margin:4px 0 2px;background:linear-gradient(180deg,#fff6d6,#f4c45a 60%,#c98b25);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(80,30,10,.45))}
+h1 span{display:block;font-size:.62em}
+.tag{margin:6px 0 14px;font-size:15px;opacity:.9}
+.tbtns{display:flex;flex-direction:column;gap:10px}
+.tbtns .row{display:flex;gap:10px}.tbtns .row button{flex:1}
+.tbtns button,.mcard .btns button{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid var(--line);font-weight:400;transition:transform .15s,background .2s}
+.tbtns button:active,.mcard button:active{transform:scale(.97)}
+button.pri{background:linear-gradient(180deg,#ffe18a,#f0a93a);color:#3a1a08;font-weight:500;font-size:18px;border:0;box-shadow:0 6px 0 #a5621a,0 10px 24px rgba(240,160,60,.4)}
+button.pri:disabled{filter:grayscale(.8) brightness(.8);box-shadow:none}
+.note{font-size:12.5px;opacity:.75;margin:14px 0 0;line-height:1.5}
+.credit{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:11.5px;opacity:.7}
+.credit .ver{display:block;opacity:.8}
+/* ===== แผนที่ด่าน ===== */
+#map{flex-direction:column;align-items:center;padding:14px;overflow:auto}
+.mhead{display:flex;align-items:center;gap:10px;width:min(760px,100%)}
+.mhead h2{font-family:Chonburi,serif;font-weight:400;margin:0;flex:1;color:var(--gold2)}
+.back{background:rgba(255,255,255,.12);padding:8px 14px;border-radius:12px;border:1px solid var(--line)}
+.pill{padding:5px 10px;border-radius:20px;background:rgba(255,255,255,.12);font-size:13px}
+#levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;width:min(760px,100%);margin-top:14px}
+.lv{position:relative;text-align:left;padding:14px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid var(--line);min-height:150px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.lv::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,120,.35),transparent 70%)}
+.lv .n{font-size:13px;color:var(--gold2)}.lv h3{margin:2px 0 4px;font-family:Chonburi,serif;font-weight:400;font-size:20px}
+.lv .t{font-size:13px;opacity:.85}.lv .e{font-size:20px;margin-top:8px;letter-spacing:2px}
+.lv .st{position:absolute;top:12px;right:12px;font-size:16px;color:var(--gold)}
+.lv.lock{opacity:.45}.lv.lock .st{color:#fff}
+.mnote{font-size:12.5px;opacity:.75;width:min(760px,100%);line-height:1.5}
+/* ===== หน้าเล่น ===== */
+#play{display:none;padding:10px;gap:10px}
+#play.on{display:grid;grid-template-columns:minmax(260px,34%) 1fr}
+#guidePane{position:relative;display:flex;flex-direction:column;border-radius:24px;background:linear-gradient(180deg,rgba(40,22,70,.5),rgba(24,12,40,.78));border:1px solid var(--line);overflow:hidden;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.gtop{display:flex;justify-content:space-between;padding:10px 14px 0;font-size:13px;color:var(--gold2)}
+#guideCv{flex:1;width:100%;min-height:0}
+.ginfo{padding:0 16px 14px}
+.ginfo h3{margin:0;font-family:Chonburi,serif;font-weight:400;font-size:22px;color:var(--gold2)}
+.ginfo .area{display:inline-block;margin:4px 0;padding:3px 10px;border-radius:12px;background:rgba(244,196,90,.18);color:var(--gold2);font-size:13px}
+.ginfo p{margin:4px 0 0;font-size:14px;line-height:1.5;opacity:.92}
+#camPane{position:relative;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3b2a5e,#160c26);border:1px solid var(--line)}
+#video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.92}
+#skelCv{position:absolute;inset:0;width:100%;height:100%}
+#hud{position:absolute;top:10px;left:10px;right:10px;display:flex;align-items:center;gap:10px}
+.score{padding:6px 14px;border-radius:16px;background:rgba(20,10,36,.6);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.score small{display:block;font-size:11px;opacity:.75}.score b{font-size:22px;font-weight:500;color:var(--gold2)}
+.combo{flex:1;font-family:Chonburi,serif;font-size:22px;color:#ffe08a;text-shadow:0 2px 0 #8a3a10,0 0 14px rgba(255,180,60,.7)}
+.combo.pop{animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.35)}}
+.timer{position:relative;width:52px;height:52px}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer .tb{fill:rgba(20,10,36,.6);stroke:rgba(255,255,255,.15);stroke-width:4}
+.timer .tf{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-dasharray:113.1;transition:stroke .3s}
+.timer span{position:absolute;inset:0;display:grid;place-items:center;font-weight:500}
+.round{width:44px;height:44px;border-radius:50%;background:rgba(20,10,36,.6);border:1px solid var(--line);font-size:14px}
+#holdBox{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(440px,86%);padding:8px 14px 10px;border-radius:18px;background:rgba(20,10,36,.66);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.hlabel{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.hlabel b{color:var(--gold2);font-weight:500}
+.hbar{height:14px;border-radius:10px;background:rgba(255,255,255,.12);overflow:hidden}
+.hbar i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#f6b24a,#ffe18a,#7fe8b0);box-shadow:0 0 12px rgba(255,220,120,.8);transition:width .12s linear}
+#hint{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);max-width:88%;padding:8px 16px;border-radius:16px;background:rgba(255,248,230,.92);color:#3a1a08;font-weight:400;font-size:16px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
+#hint.on{opacity:1}
+#center{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center}
+#center .big{font-family:Chonburi,serif;font-size:min(22vw,150px);color:#fff1c0;text-shadow:0 6px 0 #a5621a,0 0 40px rgba(255,190,80,.8);animation:zoom .9s ease-out}
+#center .msg{font-family:Chonburi,serif;font-size:clamp(28px,6vw,54px);color:#fff1c0;text-shadow:0 4px 0 #8a3a10,0 0 30px rgba(255,190,80,.8);animation:zoom .6s ease-out}
+#center .msg small{display:block;font-family:Mitr;font-size:.4em;margin-top:6px;text-shadow:0 2px 6px #000}
+@keyframes zoom{from{transform:scale(1.8);opacity:0}}
+#skipBtn{position:absolute;right:12px;bottom:22px;padding:8px 12px;border-radius:12px;background:rgba(20,10,36,.6);border:1px solid var(--line);font-size:13px;opacity:.85}
+#nocam{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:80px 20px 90px;text-align:center}
+#nocam.on{display:flex}
+#nocam p{margin:0;max-width:360px;opacity:.9}
+.breath{position:relative;width:170px;height:170px;display:grid;place-items:center}
+.breath .ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,230,160,.5),rgba(255,180,90,.1) 65%,transparent 70%);border:2px solid rgba(255,220,140,.6);animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.62)}50%{transform:scale(1)}}
+.breath b{position:relative;font-weight:500;font-size:18px;color:var(--gold2)}
+/* ===== โมดอล ===== */
+.overlay{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(10,4,20,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.overlay.on{display:flex}
+.mcard{width:min(520px,96vw);max-height:92vh;overflow:auto;padding:20px 20px 18px;border-radius:26px;background:linear-gradient(180deg,#3a2160,#24133e);border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.5);animation:rise .3s ease-out}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+.mcard h2{margin:0 0 8px;font-family:Chonburi,serif;font-weight:400;color:var(--gold2);font-size:24px}
+.mcard p,.mcard li{line-height:1.6;font-size:15px}
+.mcard ul{padding-left:20px;margin:8px 0}
+.mcard .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.mcard .btns button{flex:1;min-width:130px}
+.mcard .box{padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);margin:8px 0;font-size:14px;line-height:1.55}
+.mcard .warn{background:rgba(255,160,80,.14);border-color:rgba(255,170,90,.45)}
+.mcard label{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:15px}
+.mcard input[type=checkbox]{width:22px;height:22px;accent-color:#f0a93a;flex:none}
+.mcard a{color:#ffd88a;word-break:break-all}
+.stars{font-size:46px;text-align:center;letter-spacing:6px;color:var(--gold);text-shadow:0 0 18px rgba(255,200,80,.6)}
+.stars .off{color:rgba(255,255,255,.2);text-shadow:none}
+.res{display:flex;justify-content:space-around;text-align:center;margin:6px 0}
+.res b{display:block;font-size:24px;color:var(--gold2);font-weight:500}.res small{opacity:.75}
+.quiz button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.quiz button.right{background:rgba(107,227,162,.25);border-color:var(--ok)}.quiz button.wrong{background:rgba(255,122,122,.22);border-color:var(--bad)}
+.pcard{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;padding:10px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line);margin:8px 0}
+.pcard canvas{width:86px;height:100px}
+.pcard h4{margin:0;color:var(--gold2);font-weight:500}.pcard p{margin:2px 0;font-size:13.5px;line-height:1.5}
+.pcard .cau{color:#ffc58a}
+.tabs{display:flex;gap:6px;margin:4px 0 8px}.tabs button{flex:1;padding:8px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:14px}
+.tabs button.on{background:rgba(244,196,90,.3)}
+.fifteen{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13.5px}
+.fifteen span{padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.06)}.fifteen span.in{background:rgba(244,196,90,.22)}
+#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-80px);z-index:20;padding:10px 18px;border-radius:16px;background:#fff6e0;color:#3a1a08;font-weight:400;transition:transform .3s;max-width:90vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+.loader{width:46px;height:46px;margin:12px auto;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:var(--gold);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ===== จอแนวตั้ง (มือถือ) ===== */
+@media (max-aspect-ratio:1/1){
+  #play.on{grid-template-columns:1fr;grid-template-rows:1fr;padding:0}
+  #camPane{border-radius:0;border:0}
+  #guidePane{position:absolute;z-index:3;top:66px;left:8px;width:38vw;max-width:200px;height:auto;border-radius:18px;background:rgba(24,12,40,.62)}
+  #guideCv{height:30vh;flex:none}
+  .gtop{font-size:11px;padding:6px 8px 0;flex-direction:column}
+  .ginfo{padding:0 8px 8px}.ginfo h3{font-size:15px}.ginfo .area{font-size:11px;padding:2px 6px}.ginfo p{display:none}
+  #play.nocam #guidePane{left:50%;transform:translateX(-50%);width:62vw;max-width:300px}
+  #play.nocam #guideCv{height:36vh}
+  #play.nocam #nocam{justify-content:flex-end}
+  #play.nocam .breath{width:110px;height:110px}
+}
+.mcard .btns button.pri,.tbtns button.pri{background:linear-gradient(180deg,#ffe18a,#f0a93a);color:#3a1a08;border:0}
+@media (max-aspect-ratio:1/1){
+  #skipBtn{top:66px;bottom:auto;right:8px}
+  #play.nocam .breath{display:none}
+  #play.nocam #nocam{padding-bottom:96px}
+  #holdBox{bottom:12px;width:92%}
+  #hint{bottom:84px}
+}
+#nocamDone{padding:14px 30px;border-radius:18px;font-size:18px}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<svg id="temple" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1640" stop-opacity=".75"/><stop offset="1" stop-color="#140a24"/></linearGradient>
+    <linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2258" stop-opacity=".55"/><stop offset="1" stop-color="#1d1033" stop-opacity=".9"/></linearGradient>
+  </defs>
+  <g fill="url(#tg2)">
+    <path d="M90 260V150l30-20 10-60 8 60 30 20v110z"/>
+    <path d="M980 260V140l26-18 8-70 8 70 26 18v120z"/>
+    <path d="M1100 260v-80l20-14 6-40 6 40 20 14v80z"/>
+  </g>
+  <g fill="url(#tg)">
+    <path d="M0 260v-40h1200v40z"/>
+    <path d="M430 230v-50l40-26h30l20-40 10-70 10 70 20 40h30l40 26v50z"/>
+    <path d="M520 154l40-14 40 14z" opacity=".6"/>
+    <path d="M240 230v-36l24-16 12-58 6-30 6 30 12 58 24 16v36z"/>
+    <path d="M820 230v-40l22-14 10-54 6-34 6 34 10 54 22 14v40z"/>
+    <path d="M330 230c10-20 40-26 60-24 20-2 50 4 60 24z"/>
+  </g>
+</svg>
+<div id="petals" aria-hidden="true"></div>
+
+<!-- หน้าแรก -->
+<section id="title" class="screen on">
+  <div class="tcard">
+    <canvas id="titleCv" width="360" height="360" aria-hidden="true"></canvas>
+    <div class="sub">กายบริหารแบบไทย · เล่นกับกล้อง</div>
+    <h1>ฤๅษีดัดตน <span>ท้ากล้อง</span></h1>
+    <p class="tag">ทำท่าตามท่านฤๅษีให้ตรง ค้างไว้ สะสมคอมโบ ยืดเหยียดคลายกล้ามเนื้อ</p>
+    <div class="tbtns">
+      <button id="playCam" class="pri">📷 เล่นกับกล้อง</button>
+      <button id="playNoCam">🙋 เล่นแบบไม่ใช้กล้อง</button>
+      <div class="row"><button id="bookBtn">📜 คลังท่าและความรู้</button><button id="sndBtn">🔊 เสียง: เปิด</button></div>
+    </div>
+    <p class="note">เป็นการออกกำลังกายเพื่อยืดเหยียดและผ่อนคลาย ไม่ใช่การรักษาโรค · ห้ามฝืนเมื่อเจ็บ · มีโรคประจำตัวควรปรึกษาแพทย์ก่อน</p>
+  </div>
+  <div class="credit">ริเริ่มโดย ภก.จีรภัทร พลายงาม · สสจ.สมุทรปราการ<span class="ver">เวอร์ชัน 1.0 · อัปเดต 15 ธ.ค. 2569 15:00 น.</span></div>
+</section>
+
+<!-- แผนที่ด่าน -->
+<section id="map" class="screen">
+  <div class="mhead"><button class="back" data-go="title">‹ กลับ</button><h2>เลือกด่าน</h2><span id="modeTag" class="pill"></span></div>
+  <div id="levels"></div>
+  <p class="mnote" id="mapNote"></p>
+</section>
+
+<!-- หน้าเล่น -->
+<section id="play" class="screen">
+  <div id="guidePane">
+    <div class="gtop"><span id="lvName"></span><span id="poseCount"></span></div>
+    <canvas id="guideCv"></canvas>
+    <div class="ginfo">
+      <h3 id="poseName"></h3>
+      <div class="area" id="poseArea"></div>
+      <p id="poseHow"></p>
+    </div>
+  </div>
+  <div id="camPane">
+    <video id="video" playsinline muted></video>
+    <canvas id="skelCv"></canvas>
+    <div id="nocam">
+      <div class="breath"><div class="ring"></div><b id="breathTxt">หายใจเข้า</b></div>
+      <p>ทำท่าตามท่านฤๅษี ค้างไว้จนวงครบ แล้วกด "ทำได้แล้ว"</p>
+      <button id="nocamDone" class="pri" disabled>✓ ทำได้แล้ว</button>
+    </div>
+    <div id="hud">
+      <div class="score"><small>คะแนน</small><b id="hScore">0</b></div>
+      <div id="hCombo" class="combo"></div>
+      <div class="timer"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="tb"/><circle id="hRing" cx="22" cy="22" r="18" class="tf"/></svg><span id="hTime">20</span></div>
+      <button id="pauseBtn" class="round" aria-label="พัก">❚❚</button>
+    </div>
+    <div id="holdBox"><div class="hlabel"><span id="matchTxt">ความตรง</span><b id="matchPct">0%</b></div><div class="hbar"><i id="holdFill"></i></div></div>
+    <div id="hint"></div>
+    <div id="center"></div>
+    <button id="skipBtn">ข้ามท่า ›</button>
+  </div>
+</section>
+
+<section id="modal" class="overlay"><div class="mcard" id="mcard"></div></section>
+<div id="toast"></div>
+
+<script>
+const VERSION_TEXT = 'เวอร์ชัน 1.0 · อัปเดต 15 ธ.ค. 2569 15:00 น.';
+// ===== ข้อมูลเกม ฤๅษีดัดตน ท้ากล้อง =====
+// พิกัดภาพฤๅษี (หันหน้าเข้าหาผู้เล่น แบบกระจก: แขนซ้ายของฤๅษีอยู่ซ้ายจอ) หน่วย: กว้าง -100..100 สูง 0 (หัว) .. 200 (เท้า)
+const NEUTRAL = {
+  head: [0, 22], tilt: 0,
+  neck: [0, 40],
+  shL: [-20, 46], shR: [20, 46],
+  elL: [-25, 78], elR: [25, 78],
+  wrL: [-27, 107], wrR: [27, 107],
+  hipL: [-12, 112], hipR: [12, 112],
+  knL: [-13, 155], knR: [13, 155],
+  anL: [-14, 196], anR: [14, 196],
+};
+const pose = (o) => Object.assign({}, NEUTRAL, o);
+
+// ความรู้ในแต่ละท่า สรุปจากแหล่งอ้างอิงในหน้า "ที่มาของข้อมูล" เท่านั้น (ไม่อ้างสรรพคุณรักษาโรค)
+const POSES = {
+  thepphanom: {
+    name: 'ท่าเทพพนม', emoji: '🙏', area: 'ข้อมือ · ฝึกหายใจ',
+    how: 'พนมมือระดับอก กดฝ่ามือเข้าหากันเบาๆ หายใจเข้าทางจมูกช้าๆ แล้วผ่อนลมหายใจออก',
+    know: 'เป็นท่าเริ่มต้น ใช้เตรียมความพร้อมของร่างกายและฝึกการหายใจ ช่วยบริหารข้อมือ',
+    caution: 'ไม่ต้องกดแรงจนเจ็บข้อมือ หายใจสบายๆ ไม่กลั้นหายใจ',
+    hold: 3, full: false,
+    guide: pose({ elL: [-25, 80], wrL: [-3, 64], elR: [25, 80], wrR: [3, 64] }),
+  },
+  chuhat: {
+    name: 'ท่าชูหัตถ์วาดหลัง', emoji: '🙌', area: 'ไหล่ · คอ · อก · ท้อง',
+    how: 'ยกแขนทั้งสองข้างขึ้นเหนือศีรษะ เหยียดแขนให้ตรง ค้างไว้พร้อมหายใจเข้า (ในเกมจับเฉพาะช่วงชูแขน)',
+    know: 'ช่วยบริหารไหล่ คอ อก และท้อง',
+    caution: 'ไม่ควรแหงนหน้ามากเกินไป อาจทำให้เป็นตะคริวที่น่องได้',
+    hold: 3, full: false,
+    guide: pose({ elL: [-23, 16], wrL: [-15, -14], elR: [23, 16], wrR: [15, -14] }),
+  },
+  kaekiatSide: {
+    name: 'ท่าแก้เกียจ · กางแขน', emoji: '🤸', area: 'แขน · ไหล่',
+    how: 'กางแขนทั้งสองข้างออกด้านข้างระดับไหล่ เหยียดให้ตึงเหมือนบิดขี้เกียจ',
+    know: 'ท่าแก้เกียจเป็นการยืดเหยียดแขนไปในทิศทางต่างๆ ทั้งด้านข้าง ด้านหน้า และเหนือศีรษะ',
+    caution: 'เหยียดเท่าที่สบาย ไม่กระชากแขน',
+    hold: 3, full: false,
+    guide: pose({ elL: [-51, 46], wrL: [-81, 45], elR: [51, 46], wrR: [81, 45] }),
+  },
+  kaekiatUp: {
+    name: 'ท่าแก้เกียจ · ประสานมือชูสูง', emoji: '🙆', area: 'แขน · ไหล่ · ลำตัวด้านข้าง',
+    how: 'ประสานนิ้วมือแล้วชูขึ้นเหนือศีรษะ ยืดตัวขึ้นสูง',
+    know: 'ท่าแก้เกียจเป็นการยืดเหยียดแขนไปในทิศทางต่างๆ ทั้งด้านข้าง ด้านหน้า และเหนือศีรษะ',
+    caution: 'ไม่แอ่นหลังมากเกินไป',
+    hold: 4, full: false,
+    guide: pose({ elL: [-21, 14], wrL: [-3, -15], elR: [21, 14], wrR: [3, -15] }),
+  },
+  duengSok: {
+    name: 'ท่าดึงศอกไล้คาง', emoji: '💪', area: 'ข้อไหล่ · แขน',
+    how: 'ยกแขนข้างหนึ่งพาดผ่านหน้าอกไปทางไหล่อีกข้าง ใช้มืออีกข้างประคองดึงศอกเข้าหาตัวเบาๆ',
+    know: 'เป็นท่าบริหารข้อไหล่ ช่วยคลายความตึงของแขน',
+    caution: 'ดึงเบาๆ หยุดทันทีถ้าเจ็บไหล่',
+    hold: 4, full: false,
+    guide: pose({ elR: [2, 56], wrR: [-19, 44], elL: [-27, 76], wrL: [3, 60] }),
+  },
+  yingthanu: {
+    name: 'ท่ายิงธนู', emoji: '🏹', area: 'แขน · ไหล่ · อก',
+    how: 'เหยียดแขนข้างหนึ่งออกด้านข้างเหมือนจับคันธนู อีกแขนงอศอกดึงมาที่ระดับอกเหมือนน้าวสาย',
+    know: 'ท่าต้นฉบับทำในท่านั่ง เหยียดขาข้างหนึ่ง งอขาอีกข้าง แล้วทำมือเหมือนน้าวคันธนู ในเกมนั่งบนเก้าอี้หรือยืนก็ได้ กล้องดูช่วงแขน',
+    caution: 'ทำช้าๆ ไม่บิดตัวแรง',
+    hold: 4, full: false,
+    guide: pose({ elL: [-51, 46], wrL: [-81, 44], elR: [47, 49], wrR: [22, 51] }),
+  },
+  damrong: {
+    name: 'ท่าดำรงกายอายุยืน', emoji: '🧘', area: 'ขา · หน้าท้อง · สะโพก',
+    how: 'ยืนตรง ประสานกำมือไว้ด้านหน้า (ซ้ายทับขวา) ย่อตัวลงพร้อมเกร็งหน้าท้องและขมิบก้น แล้วค่อยๆ ยืดตัวขึ้น',
+    know: 'เป็นท่ายืนที่เน้นบริหารขา',
+    caution: 'ย่อเท่าที่ทำได้ ไม่ฝืน ผู้มีปัญหาข้อเข่าให้ย่อเพียงเล็กน้อยหรือข้ามท่านี้',
+    hold: 4, full: true,
+    guide: pose({
+      head: [0, 46], neck: [0, 64], shL: [-20, 70], shR: [20, 70],
+      elL: [-27, 96], elR: [27, 96], wrL: [-3, 104], wrR: [3, 104],
+      hipL: [-13, 138], hipR: [13, 138], knL: [-24, 162], knR: [24, 162], anL: [-15, 196], anR: [15, 196],
+    }),
+  },
+  nangbaep: {
+    name: 'ท่านางแบบ', emoji: '💃', area: 'คอด้านข้าง · สะโพก',
+    how: 'ยืนตรง มือข้างหนึ่งไพล่หลัง อีกมือวางที่ต้นขา แล้วเอียงศีรษะไปด้านข้าง ค้างไว้ แล้วกลับท่าตรง',
+    know: 'ท่าต้นฉบับคือ มือขวาไพล่หลัง มือซ้ายวางที่ต้นขา แล้วเอียงศีรษะไปทางขวา',
+    caution: 'เอียงคอช้าๆ ไม่สะบัด ผู้มีอาการเวียนศีรษะให้ทำเบาๆ',
+    hold: 4, full: true,
+    guide: pose({ head: [5, 23], tilt: 18, elR: [31, 88], wrR: [9, 113], elL: [-28, 90], wrL: [-19, 128] }),
+  },
+  tenkhon: {
+    name: 'ท่าเต้นโขน', emoji: '🎭', area: 'ขา · การทรงตัว',
+    how: 'ยืนแยกเท้า วางมือที่ต้นขา ยกขาข้างหนึ่งขึ้น ค้างไว้ แล้ววางลง',
+    know: 'ช่วยฝึกการทรงตัว ท่าต้นฉบับยกขาซ้ายขึ้นแล้ววางลงสลับกันไป',
+    caution: 'ทำใกล้ผนังหรือพนักเก้าอี้ไว้จับกันล้ม โดยเฉพาะผู้สูงอายุ',
+    hold: 4, full: true,
+    guide: pose({
+      hipL: [-13, 112], hipR: [13, 112],
+      knL: [-27, 128], anL: [-31, 166], knR: [22, 155], anR: [27, 196],
+      elL: [-34, 92], wrL: [-24, 120], elR: [34, 94], wrR: [21, 128],
+    }),
+  },
+  yuenNuat: {
+    name: 'ท่ายืนนวดขา', emoji: '🙇', area: 'ไหล่ · สะโพก · หลัง',
+    how: 'ยืนแยกเท้าเล็กน้อย ค่อยๆ ก้มตัวไปข้างหน้า มือไล้ลงตามต้นขาเท่าที่ไหว แล้วค่อยๆ ยืดตัวกลับ (หันข้างให้กล้องจะจับง่ายขึ้น)',
+    know: 'เป็นท่าก้มตัว ช่วยบริหารไหล่ สะโพก และหลัง',
+    caution: 'ผู้มีอาการปวดหลัง ปวดร้าวลงขา หรือชาที่ขา ควรเลี่ยงท่านี้ (กดข้ามท่าได้)',
+    hold: 4, full: true, risky: true,
+    guide: pose({
+      head: [0, 82], neck: [0, 90], shL: [-20, 94], shR: [20, 94],
+      elL: [-23, 128], elR: [23, 128], wrL: [-15, 158], wrR: [15, 158],
+    }),
+  },
+};
+
+const LEVELS = [
+  { id: 1, name: 'ศาลาอุ่นกาย', tag: 'ง่าย · ท่าแขน', poses: ['thepphanom', 'kaekiatSide', 'chuhat'], time: 25, sky: ['#2b2a6b', '#e2876a', '#ffd38a'] },
+  { id: 2, name: 'ระเบียงคลายไหล่', tag: 'ปานกลาง · แขนและไหล่', poses: ['thepphanom', 'kaekiatUp', 'duengSok', 'yingthanu'], time: 22, sky: ['#1f3d6b', '#5aa0a8', '#f6d58e'] },
+  { id: 3, name: 'ลานทรงตัว', tag: 'ปานกลาง · ต้องเห็นทั้งตัว', poses: ['nangbaep', 'damrong', 'tenkhon'], time: 22, sky: ['#33204f', '#b0577a', '#f8b878'] },
+  { id: 4, name: 'ยอดเขาฤๅษี', tag: 'ยาก · ครบชุดค้างนานขึ้น', poses: ['chuhat', 'yingthanu', 'duengSok', 'damrong', 'tenkhon', 'yuenNuat'], time: 20, holdBonus: 1, sky: ['#0f1c3d', '#4a4a8f', '#f0a868'] },
+];
+
+// ท่าพื้นฐาน 15 ท่า (ชื่อตามตารางในบทความอ้างอิง) — inGame = มีในเกม
+const FIFTEEN = [
+  ['นวดบริเวณกล้ามเนื้อใบหน้า 7 ท่า', 0], ['เทพพนม', 1], ['ชูหัตถ์วาดหลัง', 1], ['แก้เกียจ', 1], ['ดึงศอกไล้คาง', 1],
+  ['นั่งนวดขา', 0], ['ยิงธนู', 1], ['อวดแหวนเพชร', 0], ['ดำรงกายอายุยืน', 1], ['นางแบบ', 1],
+  ['นอนหงายผายปอด', 0], ['เต้นโขน', 1], ['ยืนนวดขา', 1], ['นอนคว่ำทับหัตถ์', 0], ['องค์แอ่นแหงนพักตร์', 0],
+];
+
+const QUIZ = [
+  { q: 'ระหว่างทำท่า ถ้ารู้สึกเจ็บหรือปวดมากขึ้น ควรทำอย่างไร', a: ['หยุดทำท่านั้นทันที', 'ฝืนต่อให้ครบเวลา', 'ทำแรงขึ้นจะได้หาย'], ok: 0 },
+  { q: 'ผู้มีโรคประจำตัว เช่น ความดันโลหิตสูง โรคหัวใจ หรือเพิ่งผ่าตัด ควรทำอย่างไรก่อนเริ่มฝึก', a: ['ปรึกษาแพทย์ก่อน', 'ฝึกท่ายากที่สุดก่อน', 'งดดื่มน้ำ'], ok: 0 },
+  { q: 'ระหว่างค้างท่า ควรหายใจอย่างไร', a: ['หายใจช้าๆ สม่ำเสมอ ไม่กลั้นหายใจ', 'กลั้นหายใจไว้ตลอด', 'หายใจถี่ๆ เร็วๆ'], ok: 0 },
+  { q: 'ท่าเต้นโขนเน้นฝึกอะไรเป็นพิเศษ', a: ['การทรงตัว', 'สายตา', 'การเคี้ยว'], ok: 0 },
+  { q: 'ท่าชูหัตถ์วาดหลัง ข้อควรระวังคืออะไร', a: ['ไม่แหงนหน้ามากเกินไป', 'ต้องกลั้นหายใจ', 'ต้องกระโดดไปด้วย'], ok: 0 },
+  { q: 'ผู้มีอาการปวดหลังร้าวลงขา ควรเลี่ยงท่าใด', a: ['ท่ายืนนวดขา (ก้มตัว)', 'ท่าเทพพนม', 'ท่าแก้เกียจ'], ok: 0 },
+  { q: 'ฤๅษีดัดตน คืออะไร', a: ['กายบริหารแบบไทย เน้นยืดเหยียด การหายใจ และสมาธิ', 'ยาสมุนไพรชนิดหนึ่ง', 'การนวดด้วยลูกประคบ'], ok: 0 },
+  { q: 'ทำไมท่าเต้นโขนจึงควรทำใกล้ผนังหรือเก้าอี้', a: ['ไว้จับกันล้มขณะยืนขาเดียว', 'ให้กล้องจับง่าย', 'ไว้นั่งพักระหว่างท่า'], ok: 0 },
+];
+
+const SOURCES = [
+  { t: 'บทความ "การออกแบบสื่อโมชั่น 2 มิติ จากภูมิปัญญาท่ากายบริหารฤาษีดัดตนเพื่อสุขภาวะบำบัด" วารสารอารยธรรมศึกษา โขง-สาละวิน (ตารางสรุปท่าพื้นฐาน 15 ท่า อ้างอิงหนังสือ "ฤๅษีดัดตน" กรมพัฒนาการแพทย์แผนไทยและการแพทย์ทางเลือก พ.ศ. 2556)', u: 'https://so04.tci-thaijo.org/index.php/jnuks/article/download/267881/181991/1075261' },
+  { t: 'บทความวิจัยใน วารสารสาธารณสุขมหาวิทยาลัยราชภัฏอุบลราชธานี อ้างอิงคู่มือ "ขยับกายสบายชีวาด้วยกายบริหารแบบไทย ท่าฤาษีดัดตนพื้นฐาน 15 ท่า" สถาบันการแพทย์แผนไทย (2546)', u: 'https://he02.tci-thaijo.org/index.php/ubruphjou/article/download/171079/122977/481651' },
+  { t: 'ฐานเศรษฐกิจ: กรมการแพทย์แผนไทยฯ ปรับท่าฤๅษีดัดตนจากต้นฉบับ 80 ท่าที่วัดโพธิ์ เป็นกายบริหารเน้นสมดุล การหายใจ และสติ', u: 'https://www.thansettakij.com/health-wellness/658470' },
+  { t: 'Google MediaPipe Pose Landmarker (เทคโนโลยีจับท่าทางที่เกมใช้ ประมวลผลในเครื่อง)', u: 'https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/web_js' },
+];
+// ===== ตรวจท่าจากจุดร่างกาย 33 จุดของ MediaPipe (ประมวลผลในเครื่องเท่านั้น) =====
+// ดัชนี: 0 จมูก 7/8 หู 11/12 ไหล่ 13/14 ศอก 15/16 ข้อมือ 23/24 สะโพก 25/26 เข่า 27/28 ข้อเท้า (เลขคี่ = ซีกซ้ายของผู้เล่น)
+const PoseCheck = (() => {
+  const P = (lm, i, asp) => ({ x: lm[i].x * asp, y: lm[i].y, v: lm[i].visibility == null ? 1 : lm[i].visibility });
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+  const ang = (a, b, c) => { // มุมที่จุด b (องศา)
+    const v1 = Math.atan2(a.y - b.y, a.x - b.x), v2 = Math.atan2(c.y - b.y, c.x - b.x);
+    let d = Math.abs(v1 - v2) * 180 / Math.PI; return d > 180 ? 360 - d : d;
+  };
+  // 1 เมื่ออยู่ในช่วง [lo,hi] ลดลงเป็น 0 เมื่อเลยออกไป soft
+  const band = (v, lo, hi, soft) => v >= lo && v <= hi ? 1 : Math.max(0, 1 - (v < lo ? lo - v : v - hi) / soft);
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+  function features(lm, asp = 1) {
+    const g = (i) => P(lm, i, asp);
+    const f = {
+      nose: g(0), earL: g(7), earR: g(8),
+      sh: [g(11), g(12)], el: [g(13), g(14)], wr: [g(15), g(16)],
+      hip: [g(23), g(24)], kn: [g(25), g(26)], an: [g(27), g(28)],
+    };
+    f.sw = Math.max(dist(f.sh[0], f.sh[1]), 1e-3);
+    f.shMid = mid(f.sh[0], f.sh[1]); f.hipMid = mid(f.hip[0], f.hip[1]); f.anMid = mid(f.an[0], f.an[1]);
+    f.torso = Math.max(dist(f.shMid, f.hipMid), 1e-3);
+    f.unit = Math.max(f.sw, f.torso * 0.6); // หน่วยวัดที่ยังใช้ได้แม้หันข้าง
+    for (const s of [0, 1]) {
+      f['elAng' + s] = ang(f.sh[s], f.el[s], f.wr[s]);
+      f['abd' + s] = ang(f.hip[s], f.sh[s], f.el[s]); // แขนกางจากลำตัว
+      f['knAng' + s] = ang(f.hip[s], f.kn[s], f.an[s]);
+    }
+    f.upperVis = Math.min(...[11, 12, 13, 14, 15, 16].map((i) => g(i).v));
+    f.fullVis = Math.min(f.upperVis, ...[23, 24, 25, 26, 27, 28].map((i) => g(i).v));
+    return f;
+  }
+
+  // ===== เกณฑ์ของแต่ละท่า: คืนค่า [{k: ชื่อส่วน, s: 0..1, hint: คำแนะนำเมื่อยังไม่ตรง}] =====
+  const RULES = {
+    thepphanom(f) {
+      const u = f.unit;
+      return [
+        { s: band(dist(f.wr[0], f.wr[1]) / u, 0, 0.32, 0.35), hint: 'ประกบฝ่ามือเข้าหากัน' },
+        { s: band((f.wr[0].y + f.wr[1].y) / 2 - f.shMid.y, -0.1 * u, 0.85 * u, 0.5 * u), hint: 'พนมมือไว้ระดับอก' },
+        { s: Math.min(band(f.elAng0, 25, 125, 40), band(f.elAng1, 25, 125, 40)), hint: 'งอศอกสบายๆ' },
+      ];
+    },
+    chuhat(f) {
+      const u = f.unit, top = Math.min(f.nose.y, f.earL.y, f.earR.y);
+      return [
+        { s: Math.min(clamp01((top - f.wr[0].y) / (0.35 * u) + 0.3), clamp01((top - f.wr[1].y) / (0.35 * u) + 0.3)), hint: 'ชูแขนทั้งสองข้างให้สูงเหนือศีรษะ' },
+        { s: Math.min(band(f.elAng0, 140, 180, 45), band(f.elAng1, 140, 180, 45)), hint: 'เหยียดแขนให้ตรงขึ้น' },
+      ];
+    },
+    kaekiatSide(f) {
+      return [
+        { s: Math.min(band(f.abd0, 70, 115, 35), band(f.abd1, 70, 115, 35)), hint: 'กางแขนออกระดับไหล่' },
+        { s: Math.min(band(f.elAng0, 145, 180, 45), band(f.elAng1, 145, 180, 45)), hint: 'เหยียดแขนให้ตึง' },
+        { s: band(Math.abs(f.wr[0].y - f.sh[0].y) / f.unit + Math.abs(f.wr[1].y - f.sh[1].y) / f.unit, 0, 0.7, 0.8), hint: 'ข้อมืออยู่ระดับเดียวกับไหล่' },
+      ];
+    },
+    kaekiatUp(f) {
+      const u = f.unit, top = Math.min(f.nose.y, f.earL.y, f.earR.y);
+      return [
+        { s: clamp01((top - (f.wr[0].y + f.wr[1].y) / 2) / (0.35 * u) + 0.3), hint: 'ชูมือขึ้นเหนือศีรษะ' },
+        { s: band(dist(f.wr[0], f.wr[1]) / u, 0, 0.45, 0.5), hint: 'ประสานมือเข้าหากัน' },
+        { s: Math.min(band(f.elAng0, 120, 180, 45), band(f.elAng1, 120, 180, 45)), hint: 'ยืดแขนขึ้นอีกนิด' },
+      ];
+    },
+    duengSok(f) {
+      const u = f.unit;
+      const side = (s) => { // s = แขนที่พาดผ่านอก
+        const o = 1 - s, ax = { x: f.sh[o].x - f.sh[s].x, y: f.sh[o].y - f.sh[s].y }, n = Math.hypot(ax.x, ax.y) || 1;
+        const t = ((f.wr[s].x - f.shMid.x) * ax.x + (f.wr[s].y - f.shMid.y) * ax.y) / n / (f.sw / 2);
+        return [
+          { s: clamp01((t + 0.1) / 0.6), hint: 'พาดแขนผ่านหน้าอกไปทางไหล่อีกข้าง' },
+          { s: band(Math.abs(f.wr[s].y - f.shMid.y) / u, 0, 0.55, 0.5), hint: 'ยกแขนที่พาดให้สูงระดับไหล่' },
+          { s: band(Math.min(dist(f.wr[o], f.el[s]), dist(f.wr[o], mid(f.el[s], f.wr[s]))) / u, 0, 0.55, 0.5), hint: 'ใช้มืออีกข้างประคองศอกไว้' },
+        ];
+      };
+      return best(side(0), side(1));
+    },
+    yingthanu(f) {
+      const side = (s) => { // s = แขนที่เหยียดจับคันธนู
+        const o = 1 - s;
+        return [
+          { s: Math.min(band(f['abd' + s], 65, 120, 35), band(f['elAng' + s], 140, 180, 45)), hint: 'เหยียดแขนข้างหนึ่งออกด้านข้างให้ตรง' },
+          { s: band(f['elAng' + o], 0, 75, 45), hint: 'งอศอกอีกข้างเหมือนน้าวสาย' },
+          { s: band(f['abd' + o], 55, 125, 35), hint: 'ยกศอกที่น้าวสายให้สูงระดับไหล่' },
+        ];
+      };
+      return best(side(0), side(1));
+    },
+    damrong(f) {
+      const ratio = (s) => (f.kn[s].y - f.hip[s].y) / Math.max(f.an[s].y - f.kn[s].y, 1e-3);
+      const squat = Math.max(
+        clamp01((1.0 - (ratio(0) + ratio(1)) / 2) / 0.28), // ต้นขาดูสั้นลงเมื่อย่อหันหน้าเข้ากล้อง
+        clamp01((172 - (f.knAng0 + f.knAng1) / 2) / 35)); // หรือเข่างอเมื่อหันข้าง
+      return [
+        { s: squat, hint: 'ย่อเข่าลงอีกนิด (เท่าที่ไหว)' },
+        { s: band(dist(f.wr[0], f.wr[1]) / f.unit, 0, 0.4, 0.45), hint: 'ประสานกำมือไว้ด้านหน้า' },
+        { s: band((f.wr[0].y + f.wr[1].y) / 2 - f.shMid.y, 0.1 * f.unit, 2.2 * f.unit, 0.5 * f.unit), hint: 'วางมือที่ประสานไว้ระดับท้อง' },
+      ];
+    },
+    nangbaep(f) {
+      const u = f.unit;
+      const earA = Math.atan2(f.earR.y - f.earL.y, f.earR.x - f.earL.x), shA = Math.atan2(f.sh[1].y - f.sh[0].y, f.sh[1].x - f.sh[0].x);
+      let tilt = Math.abs((earA - shA) * 180 / Math.PI); if (tilt > 180) tilt = 360 - tilt;
+      const side = (s) => { // s = มือที่วางบนต้นขา
+        const o = 1 - s;
+        return [
+          { s: Math.min(band(f.wr[s].y - f.hip[s].y, -0.1 * u, (f.kn[s].y - f.hip[s].y) * 0.95, 0.35 * u), band(Math.abs(f.wr[s].x - f.hip[s].x) / u, 0, 0.6, 0.5)), hint: 'วางมือข้างหนึ่งบนต้นขา' },
+          { s: Math.min(band(Math.abs(f.wr[o].y - f.hipMid.y) / u, 0, 0.75, 0.5), band(Math.abs(f.wr[o].x - f.hipMid.x) / u, 0, 0.7, 0.5)), hint: 'ไพล่มืออีกข้างไว้ด้านหลัง' },
+        ];
+      };
+      return [{ s: clamp01((tilt - 4) / 10), hint: 'เอียงศีรษะไปด้านข้างช้าๆ' }, ...best(side(0), side(1))];
+    },
+    tenkhon(f) {
+      const lift = (s) => { const o = 1 - s, leg = Math.max(f.an[o].y - f.hip[o].y, 1e-3);
+        return Math.max(clamp01(((f.kn[o].y - f.kn[s].y) / Math.max(f.kn[o].y - f.hipMid.y, 1e-3)) / 0.35), clamp01(((f.an[o].y - f.an[s].y) / leg) / 0.22)); };
+      const handsLow = Math.min(...[0, 1].map((s) => band(f.wr[s].y - f.hipMid.y, -0.35 * f.unit, 1.8 * f.unit, 0.4 * f.unit)));
+      return [
+        { s: Math.max(lift(0), lift(1)), hint: 'ยกขาข้างหนึ่งขึ้นจากพื้น' },
+        { s: handsLow, hint: 'วางมือไว้ที่ต้นขา' },
+      ];
+    },
+    yuenNuat(f) {
+      const lean = Math.abs(Math.atan2(f.shMid.x - f.hipMid.x, f.hipMid.y - f.shMid.y) * 180 / Math.PI);
+      const fold = (f.hipMid.y - f.shMid.y) / Math.max(dist(f.hipMid, f.anMid), 1e-3);
+      return [
+        { s: Math.max(clamp01((lean - 10) / 28), clamp01((0.5 - fold) / 0.18)), hint: 'ค่อยๆ ก้มตัวไปข้างหน้า' },
+        { s: Math.min(...[0, 1].map((s) => clamp01((f.wr[s].y - f.hipMid.y) / (0.35 * f.unit) + 0.4))), hint: 'ไล้มือลงตามต้นขา' },
+      ];
+    },
+  };
+  function best(a, b) { const m = (r) => r.reduce((t, c) => t + c.s, 0); return m(a) >= m(b) ? a : b; }
+
+  // ประเมินท่า: score เฉลี่ย 0..1, ok = ผ่านเกณฑ์, hint = จุดที่ควรปรับมากที่สุด
+  function evaluate(id, lm, asp = 1) {
+    const f = features(lm, asp);
+    const need = POSES[id].full ? f.fullVis : f.upperVis;
+    if (need < 0.45) return { score: 0, ok: false, vis: false, hint: POSES[id].full ? 'ถอยห่างกล้องให้เห็นทั้งตัวตั้งแต่ศีรษะถึงเท้า' : 'ถอยห่างกล้องให้เห็นศีรษะ ไหล่ และแขนทั้งสองข้าง', parts: [] };
+    const parts = RULES[id](f);
+    const score = parts.reduce((t, p) => t + p.s, 0) / parts.length;
+    const worst = parts.reduce((a, b) => (b.s < a.s ? b : a));
+    const ok = score >= 0.72 && worst.s >= 0.45;
+    return { score, ok, vis: true, hint: worst.s < 0.8 ? worst.hint : '', parts };
+  }
+  return { evaluate, features, RULES };
+})();
+
+// แปลงภาพฤๅษี (พิกัดเกม) เป็นจุด MediaPipe จำลอง — ใช้ทดสอบเกณฑ์ และใช้กับโหมดสาธิต
+function guideToLandmarks(g) {
+  const L = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, visibility: 1 }));
+  const put = (i, p) => { L[i] = { x: 0.5 - p[0] / 250, y: 0.08 + p[1] / 250, visibility: 1 }; }; // กลับซ้ายขวา = ภาพดิบจากกล้อง
+  const t = (g.tilt || 0) * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+  const rot = (dx, dy) => [g.head[0] + dx * c - dy * s, g.head[1] + dx * s + dy * c];
+  put(0, rot(0, 3)); put(7, rot(-11, 0)); put(8, rot(11, 0));
+  [1, 2, 3].forEach((i) => put(i, rot(-4, -3))); [4, 5, 6].forEach((i) => put(i, rot(4, -3))); put(9, rot(-3, 8)); put(10, rot(3, 8));
+  const map = { shL: 11, shR: 12, elL: 13, elR: 14, wrL: 15, wrR: 16, hipL: 23, hipR: 24, knL: 25, knR: 26, anL: 27, anR: 28 };
+  for (const k in map) put(map[k], g[k]);
+  [[17, 19, 21, 'wrL'], [18, 20, 22, 'wrR']].forEach(([a, b, d, k]) => [a, b, d].forEach((i) => put(i, g[k])));
+  put(29, g.anL); put(31, [g.anL[0], g.anL[1] + 3]); put(30, g.anR); put(32, [g.anR[0], g.anR[1] + 3]);
+  return L;
+}
+// ===== วาดฤๅษีผู้สอน (เวกเตอร์บนแคนวาส ไม่ใช้รูปภาพภายนอก) =====
+const RuesiArt = (() => {
+  let leopard = null;
+  function leopardPattern(ctx) {
+    if (leopard) return leopard;
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d');
+    const bg = g.createLinearGradient(0, 0, 64, 64); bg.addColorStop(0, '#f2b450'); bg.addColorStop(1, '#d98a2b');
+    g.fillStyle = bg; g.fillRect(0, 0, 64, 64);
+    const spots = [[10, 12], [38, 8], [26, 30], [54, 34], [12, 48], [42, 54], [58, 4], [2, 30]];
+    for (const [x, y] of spots) {
+      g.fillStyle = '#5a2e10'; g.beginPath(); g.ellipse(x, y, 6.5, 5, 0.6, 0, 7); g.fill();
+      g.fillStyle = '#c0701e'; g.beginPath(); g.ellipse(x, y, 3.6, 2.6, 0.6, 0, 7); g.fill();
+    }
+    leopard = ctx.createPattern(c, 'repeat');
+    return leopard;
+  }
+  // ท่อนแขนขาแบบปลายเรียว
+  function limb(ctx, a, b, r1, r2, fill, line) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+    const an = Math.atan2(dy, dx);
+    ctx.beginPath();
+    ctx.moveTo(a[0] + nx * r1, a[1] + ny * r1);
+    ctx.lineTo(b[0] + nx * r2, b[1] + ny * r2);
+    ctx.arc(b[0], b[1], r2, an + Math.PI / 2, an - Math.PI / 2, true);
+    ctx.lineTo(a[0] - nx * r1, a[1] - ny * r1);
+    ctx.arc(a[0], a[1], r1, an - Math.PI / 2, an + Math.PI / 2, true);
+    ctx.closePath();
+    ctx.fillStyle = fill; ctx.fill();
+    if (line) { ctx.strokeStyle = line; ctx.lineWidth = 1.4; ctx.stroke(); }
+  }
+  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+
+  // วาดทั้งตัว: j = พิกัดข้อต่อ, box = {x,y,w,h} พื้นที่บนแคนวาส, t = เวลา (วินาที) ใช้ทำแสงและหายใจ
+  function draw(ctx, j, box, t = 0, opts = {}) {
+    const s = Math.min(box.w / 210, box.h / 250);
+    ctx.save();
+    ctx.translate(box.x + box.w / 2, box.y + (box.h - 230 * s) / 2 + 24 * s);
+    ctx.scale(s, s);
+    const breathe = Math.sin(t * 1.6) * 0.8;
+    // ออร่าทอง
+    const cy = (j.neck[1] + j.hipL[1]) / 2;
+    const aura = ctx.createRadialGradient(0, cy, 10, 0, cy, 130);
+    aura.addColorStop(0, `rgba(255,214,120,${0.42 + 0.08 * Math.sin(t * 2)})`); aura.addColorStop(0.55, 'rgba(255,170,80,.12)'); aura.addColorStop(1, 'rgba(255,170,80,0)');
+    ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(0, cy, 130, 0, 7); ctx.fill();
+    // เงาพื้น
+    ctx.fillStyle = 'rgba(30,10,30,.28)'; ctx.beginPath(); ctx.ellipse(0, 201, 46, 7, 0, 0, 7); ctx.fill();
+
+    const skin = ctx.createLinearGradient(-60, 0, 60, 0); skin.addColorStop(0, '#d8915f'); skin.addColorStop(0.45, '#f3c193'); skin.addColorStop(1, '#c97f4d');
+    const line = 'rgba(90,40,20,.55)';
+    const pat = leopardPattern(ctx);
+
+    // ขา
+    for (const s2 of ['L', 'R']) {
+      limb(ctx, j['hip' + s2], j['kn' + s2], 9.5, 7.5, skin, line);
+      limb(ctx, j['kn' + s2], j['an' + s2], 7.5, 5, skin, line);
+      ctx.fillStyle = '#c98557'; ctx.beginPath(); ctx.ellipse(j['an' + s2][0] + (s2 === 'L' ? -4 : 4), j['an' + s2][1] + 3, 8, 4, 0, 0, 7); ctx.fill();
+    }
+    // ผ้านุ่งหนังเสือ (ถึงกลางต้นขา)
+    const tL = lerp(j.hipL, j.knL, 0.55), tR = lerp(j.hipR, j.knR, 0.55);
+    ctx.beginPath();
+    ctx.moveTo(j.hipL[0] - 6, j.hipL[1] - 10);
+    ctx.lineTo(j.hipR[0] + 6, j.hipR[1] - 10);
+    ctx.quadraticCurveTo(j.hipR[0] + 13, j.hipR[1] + 6, tR[0] + 10, tR[1]);
+    ctx.lineTo(tR[0] - 6, tR[1] + 6);
+    ctx.quadraticCurveTo((tL[0] + tR[0]) / 2, Math.max(tL[1], tR[1]) - 6, tL[0] + 6, tL[1] + 6);
+    ctx.lineTo(tL[0] - 10, tL[1]);
+    ctx.quadraticCurveTo(j.hipL[0] - 13, j.hipL[1] + 6, j.hipL[0] - 6, j.hipL[1] - 10);
+    ctx.closePath();
+    ctx.fillStyle = pat; ctx.fill(); ctx.strokeStyle = '#7a3e12'; ctx.lineWidth = 1.6; ctx.stroke();
+
+    // ลำตัว
+    const n = j.neck, sL = j.shL, sR = j.shR, hL = j.hipL, hR = j.hipR;
+    ctx.beginPath();
+    ctx.moveTo(sL[0] - 3, sL[1] + 2);
+    ctx.quadraticCurveTo(n[0], n[1] + 1 - breathe, sR[0] + 3, sR[1] + 2);
+    ctx.quadraticCurveTo(sR[0] + 4 + breathe, (sR[1] + hR[1]) / 2, hR[0] + 3, hR[1] - 6);
+    ctx.lineTo(hL[0] - 3, hL[1] - 6);
+    ctx.quadraticCurveTo(sL[0] - 4 - breathe, (sL[1] + hL[1]) / 2, sL[0] - 3, sL[1] + 2);
+    ctx.closePath();
+    ctx.fillStyle = skin; ctx.fill(); ctx.strokeStyle = line; ctx.lineWidth = 1.4; ctx.stroke();
+    // แถบหนังเสือพาดไหล่
+    ctx.beginPath();
+    ctx.moveTo(sL[0] + 2, sL[1] - 1); ctx.lineTo(sL[0] + 13, sL[1] - 2);
+    ctx.lineTo(hR[0] + 2, hR[1] - 12); ctx.lineTo(hR[0] - 10, hR[1] - 6);
+    ctx.closePath(); ctx.fillStyle = pat; ctx.fill(); ctx.strokeStyle = '#7a3e12'; ctx.lineWidth = 1.2; ctx.stroke();
+    // ประคำ
+    ctx.strokeStyle = '#6b3b1c'; ctx.lineWidth = 1.2;
+    for (let i = 0; i <= 10; i++) {
+      const p = lerp([sR[0] - 6, sR[1]], [n[0] - 2, (n[1] + hL[1]) / 2 - 6], i / 10);
+      const q = [p[0] - Math.sin(i / 10 * Math.PI) * 6, p[1]];
+      ctx.fillStyle = i % 5 === 0 ? '#e8b24a' : '#7b4320'; ctx.beginPath(); ctx.arc(q[0], q[1], 1.9, 0, 7); ctx.fill();
+    }
+
+    // ศีรษะ
+    const [hx, hy] = j.head, tilt = (j.tilt || 0) * Math.PI / 180;
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(tilt);
+    // คอ
+    ctx.fillStyle = '#e2a676'; ctx.fillRect(-5, 8, 10, Math.max(10, n[1] - hy - 4));
+    // หน้า
+    const face = ctx.createRadialGradient(-4, -4, 2, 0, 0, 16); face.addColorStop(0, '#ffd9b0'); face.addColorStop(1, '#dc9a68');
+    ctx.fillStyle = face; ctx.beginPath(); ctx.ellipse(0, 0, 12.5, 14, 0, 0, 7); ctx.fill(); ctx.strokeStyle = line; ctx.lineWidth = 1.2; ctx.stroke();
+    // หูยาว
+    for (const sx of [-1, 1]) { ctx.fillStyle = '#e8a878'; ctx.beginPath(); ctx.ellipse(sx * 12.5, 1, 3, 6.5, 0, 0, 7); ctx.fill(); }
+    // คิ้วและตาหลับ
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+    for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sx * 2.5, -5); ctx.quadraticCurveTo(sx * 7, -8, sx * 11, -4); ctx.stroke(); }
+    ctx.strokeStyle = '#5a2c18'; ctx.lineWidth = 1.4;
+    for (const sx of [-1, 1]) { ctx.beginPath(); ctx.arc(sx * 5.5, -1.5, 3, 0.2, Math.PI - 0.2); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(240,110,100,.35)'; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sx * 7.5, 4, 2.6, 1.6, 0, 0, 7); ctx.fill(); }
+    // หนวดเคราขาวยาว
+    const beard = ctx.createLinearGradient(0, 4, 0, 44); beard.addColorStop(0, '#ffffff'); beard.addColorStop(1, '#d9dde6');
+    ctx.fillStyle = beard; ctx.beginPath();
+    ctx.moveTo(-10, 4); ctx.quadraticCurveTo(-13, 22, -4, 34 + breathe); ctx.quadraticCurveTo(0, 44 + breathe, 3, 36 + breathe);
+    ctx.quadraticCurveTo(13, 22, 10, 4); ctx.quadraticCurveTo(0, 12, -10, 4); ctx.fill();
+    ctx.strokeStyle = 'rgba(150,150,170,.6)'; ctx.lineWidth = 0.8;
+    for (const x of [-5, 0, 5]) { ctx.beginPath(); ctx.moveTo(x, 9); ctx.quadraticCurveTo(x * 1.2, 22, x * 0.4, 33); ctx.stroke(); }
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(-4, 5.5, 5, 2, -0.3, 0, 7); ctx.ellipse(4, 5.5, 5, 2, 0.3, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#a0503a'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.arc(0, 6.5, 2.6, 0.3, Math.PI - 0.3); ctx.stroke();
+    // ชฎาฤๅษี (ลอมพอกหนังเสือ)
+    ctx.beginPath(); ctx.moveTo(-13, -8); ctx.quadraticCurveTo(-11, -30, 0, -46); ctx.quadraticCurveTo(11, -30, 13, -8); ctx.closePath();
+    ctx.fillStyle = pat; ctx.fill(); ctx.strokeStyle = '#7a3e12'; ctx.lineWidth = 1.4; ctx.stroke();
+    const gold = ctx.createLinearGradient(0, -14, 0, -6); gold.addColorStop(0, '#fff0b0'); gold.addColorStop(1, '#c88a22');
+    ctx.fillStyle = gold; ctx.beginPath(); ctx.ellipse(0, -9, 14, 3.6, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, -26, 9, 2.2, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, -47, 2.6, 0, 7); ctx.fill();
+    ctx.restore();
+
+    // แขน
+    for (const s2 of ['L', 'R']) {
+      limb(ctx, j['sh' + s2], j['el' + s2], 7.5, 6, skin, line);
+      limb(ctx, j['el' + s2], j['wr' + s2], 6, 4.6, skin, line);
+      ctx.fillStyle = '#eeb487'; ctx.beginPath(); ctx.arc(j['wr' + s2][0], j['wr' + s2][1], 5.4, 0, 7); ctx.fill();
+      ctx.strokeStyle = line; ctx.lineWidth = 1.2; ctx.stroke();
+      // กำไลทอง
+      const b = lerp(j['el' + s2], j['wr' + s2], 0.82);
+      ctx.strokeStyle = '#f2c45a'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(b[0], b[1], 4.8, 0, 7); ctx.stroke();
+    }
+
+    // ประกายระยิบ
+    if (opts.sparkle) for (let i = 0; i < 7; i++) {
+      const a = t * 0.8 + i * 0.9, r = 70 + 18 * Math.sin(t * 1.3 + i);
+      const x = Math.cos(a) * r, y = cy + Math.sin(a) * r * 0.9, k = 1.5 + Math.sin(t * 4 + i) * 1.2;
+      ctx.fillStyle = 'rgba(255,240,190,.9)'; ctx.beginPath(); ctx.moveTo(x, y - k * 2); ctx.lineTo(x + k * 0.6, y); ctx.lineTo(x, y + k * 2); ctx.lineTo(x - k * 0.6, y); ctx.fill();
+    }
+    ctx.restore();
+  }
+  // ท่าระหว่างกลาง (ใช้ทำแอนิเมชันเคลื่อนจากท่ายืนตรงไปท่าเป้าหมาย)
+  function mix(a, b, t) {
+    const o = {};
+    for (const k in a) o[k] = Array.isArray(a[k]) ? lerp(a[k], b[k], t) : (a[k] || 0) + ((b[k] || 0) - (a[k] || 0)) * t;
+    return o;
+  }
+  return { draw, mix };
+})();
+// ===== ตัวเกม ฤๅษีดัดตน ท้ากล้อง =====
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const VISION_VER = '1.2.3';
+  const CDN = window.RS_CDN || `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VISION_VER}`;
+  const MODEL = window.RS_MODEL || 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
+  const SAVE_KEY = 'ruesi-dat-ton-v1';
+  const ga = (name, p) => { try { if (window.gtag) gtag('event', name, p); } catch (e) {} };
+
+  // ===== บันทึก =====
+  let save = { stars: {}, best: {}, safetyOk: false, sound: true };
+  try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch (e) {}
+  const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} };
+
+  // ===== เสียง (สังเคราะห์ ไม่ใช้ไฟล์) =====
+  let ac = null;
+  function tone(freqs, dur = 1.2, vol = 0.18, type = 'sine') {
+    if (!save.sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const t = ac.currentTime;
+      freqs.forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = type; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t + i * 0.06); g.gain.exponentialRampToValueAtTime(vol / (1 + i * 0.6), t + i * 0.06 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.06 + dur);
+        o.connect(g); g.connect(ac.destination); o.start(t + i * 0.06); o.stop(t + i * 0.06 + dur + 0.05);
+      });
+    } catch (e) {}
+  }
+  const sfx = {
+    tick: () => tone([660], 0.18, 0.12, 'triangle'),
+    go: () => tone([880, 1320], 0.5, 0.14, 'triangle'),
+    ok: () => tone([523, 659, 784, 1046], 1.4, 0.16),
+    perfect: () => tone([392, 523, 784, 1046, 1568], 2.2, 0.18),
+    miss: () => tone([330, 262], 0.6, 0.1, 'triangle'),
+    bell: () => tone([196, 392, 588, 784], 3, 0.16),
+  };
+
+  // ===== กลีบดอกไม้ลอย =====
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('i');
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.setProperty('--dx', (Math.random() * 30 - 15) + 'vw');
+    p.style.animationDuration = 9 + Math.random() * 10 + 's';
+    p.style.animationDelay = -Math.random() * 18 + 's';
+    p.style.transform = `scale(${0.6 + Math.random() * 0.8})`;
+    $('petals').appendChild(p);
+  }
+
+  // ===== หน้าจอ =====
+  function show(id) {
+    document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+    current = id;
+  }
+  let current = 'title';
+  function modal(html, cls) { $('mcard').innerHTML = html; $('mcard').className = 'mcard ' + (cls || ''); $('modal').classList.add('on'); return $('mcard'); }
+  function closeModal() { $('modal').classList.remove('on'); }
+  let toastT = 0;
+  function toast(t) { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 2600); }
+  function setSky(c) { const r = document.documentElement.style; r.setProperty('--sky1', c[0]); r.setProperty('--sky2', c[1]); r.setProperty('--sky3', c[2]); }
+
+  // ===== ภาพฤๅษีหน้าแรก =====
+  const titleCv = $('titleCv'), tctx = titleCv.getContext('2d');
+  const titleSeq = ['thepphanom', 'kaekiatSide', 'chuhat', 'yingthanu', 'kaekiatUp'];
+  function drawTitle(t) {
+    tctx.clearRect(0, 0, 360, 360);
+    const k = (t / 2.6) % titleSeq.length, i = Math.floor(k), f = k - i;
+    const a = POSES[titleSeq[i]].guide, b = POSES[titleSeq[(i + 1) % titleSeq.length]].guide;
+    const e = f < 0.7 ? 0 : (1 - Math.cos((f - 0.7) / 0.3 * Math.PI)) / 2;
+    RuesiArt.draw(tctx, RuesiArt.mix(a, b, e), { x: 0, y: 0, w: 360, h: 360 }, t, { sparkle: true });
+  }
+
+  // ===== กล้องและโมเดลจับท่า =====
+  const video = $('video');
+  let landmarker = null, stream = null, lastVT = -1, smooth = null, fakeLm = null;
+  async function loadModel(onStep) {
+    if (landmarker) return landmarker;
+    onStep('กำลังโหลดตัวจับท่าทาง (ครั้งแรกใช้อินเทอร์เน็ตประมาณ 10 MB)…');
+    const vision = await import(/* webpackIgnore: true */ CDN + '/vision_bundle.mjs');
+    const files = await vision.FilesetResolver.forVisionTasks(CDN + '/wasm');
+    const make = (delegate) => vision.PoseLandmarker.createFromOptions(files, {
+      baseOptions: { modelAssetPath: MODEL, delegate }, runningMode: 'VIDEO', numPoses: 1,
+      minPoseDetectionConfidence: 0.5, minPosePresenceConfidence: 0.5, minTrackingConfidence: 0.5,
+    });
+    try { landmarker = await make('GPU'); } catch (e) { landmarker = await make('CPU'); }
+    return landmarker;
+  }
+  async function startCamera() {
+    if (stream) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('เบราว์เซอร์นี้ไม่รองรับกล้อง (ต้องเปิดผ่าน https)');
+    stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } } });
+    video.srcObject = stream; await video.play();
+  }
+  function stopCamera() {
+    if (stream) stream.getTracks().forEach((t) => t.stop());
+    stream = null; video.srcObject = null; smooth = null;
+  }
+  function detect() {
+    if (fakeLm) return fakeLm;
+    if (!landmarker || !stream || video.readyState < 2) return null;
+    if (video.currentTime === lastVT) return smooth;
+    lastVT = video.currentTime;
+    let res;
+    try { res = landmarker.detectForVideo(video, performance.now()); } catch (e) { return smooth; }
+    const lm = res && res.landmarks && res.landmarks[0];
+    if (!lm) { smooth = null; return null; }
+    if (!smooth) smooth = lm.map((p) => ({ x: p.x, y: p.y, visibility: p.visibility }));
+    else lm.forEach((p, i) => { const s = smooth[i]; s.x += (p.x - s.x) * 0.55; s.y += (p.y - s.y) * 0.55; s.visibility = p.visibility; });
+    return smooth;
+  }
+
+  // ===== ขั้นตอนก่อนเล่น =====
+  let mode = 'cam'; // cam | nocam
+  function safetyThen(next) {
+    if (save.safetyOk) return next();
+    const m = modal(`<h2>🙏 ก่อนเริ่มยืดเหยียด</h2>
+      <div class="box warn"><ul>
+        <li>ทำช้าๆ หายใจสม่ำเสมอ ไม่กลั้นหายใจ</li>
+        <li><b>ห้ามฝืน</b> ถ้ารู้สึกเจ็บ ปวด หรือเวียนศีรษะ ให้หยุดทันที</li>
+        <li>ผู้มีโรคประจำตัว เช่น ความดันโลหิตสูง โรคหัวใจ ปัญหากระดูกและข้อ ตั้งครรภ์ หรือเพิ่งผ่าตัด ควรปรึกษาแพทย์ก่อน</li>
+        <li>จัดพื้นที่รอบตัวให้โล่ง ท่ายืนขาเดียวให้ทำใกล้ผนังหรือพนักเก้าอี้</li>
+        <li>เกมนี้เป็นการออกกำลังกายเพื่อยืดเหยียดและผ่อนคลาย ไม่ใช่การรักษาโรค</li>
+      </ul></div>
+      <label><input type="checkbox" id="safeChk"> ฉันอ่านแล้ว และจะไม่ฝืนเมื่อรู้สึกเจ็บ</label>
+      <div class="btns"><button id="safeNo">ยกเลิก</button><button id="safeGo" class="pri" disabled>พร้อมแล้ว</button></div>`);
+    m.querySelector('#safeChk').onchange = (e) => (m.querySelector('#safeGo').disabled = !e.target.checked);
+    m.querySelector('#safeNo').onclick = closeModal;
+    m.querySelector('#safeGo').onclick = () => { save.safetyOk = true; persist(); closeModal(); next(); };
+  }
+  function privacyThen(next) {
+    const m = modal(`<h2>📷 เรื่องกล้องและความเป็นส่วนตัว</h2>
+      <div class="box"><ul>
+        <li>ภาพจากกล้อง<b>ประมวลผลในเครื่องของคุณเท่านั้น</b> ไม่ถูกบันทึก ไม่ถูกอัปโหลด และไม่ถูกส่งไปที่ใด</li>
+        <li>เกมดูเฉพาะตำแหน่งข้อต่อ (ไหล่ ศอก ข้อมือ สะโพก เข่า ข้อเท้า) เพื่อเทียบกับท่าฤๅษี</li>
+        <li>ตัวจับท่าทาง (Google MediaPipe) ต้องดาวน์โหลดจากอินเทอร์เน็ตครั้งแรกประมาณ 10 MB ผ่าน cdn.jsdelivr.net และ storage.googleapis.com</li>
+        <li>กล้องปิดทันทีเมื่อออกจากด่าน กดปุ่มพักหรือกลับเมื่อไรก็ได้</li>
+        <li>สถิติการเล่น (เช่น จบด่าน) อาจถูกนับผ่าน Google Analytics โดยไม่มีภาพใดๆ</li>
+      </ul></div>
+      <p>วางมือถือหรือโน้ตบุ๊กให้ตั้งตรง ห่างตัวประมาณ 2 เมตร ให้กล้องเห็นตั้งแต่ศีรษะถึงเท้า ในห้องที่มีแสงพอ</p>
+      <div class="btns"><button id="pvNo">เล่นแบบไม่ใช้กล้อง</button><button id="pvGo" class="pri">อนุญาตใช้กล้อง</button></div>`);
+    m.querySelector('#pvNo').onclick = () => { closeModal(); mode = 'nocam'; next(); };
+    m.querySelector('#pvGo').onclick = async () => {
+      m.innerHTML = '<h2>กำลังเตรียมกล้อง</h2><div class="loader"></div><p id="ldTxt" style="text-align:center">ขออนุญาตใช้กล้อง…</p>';
+      try {
+        await startCamera();
+        await loadModel((t) => { const el = $('ldTxt'); if (el) el.textContent = t; });
+        closeModal(); mode = 'cam'; next();
+      } catch (e) {
+        stopCamera();
+        const denied = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError');
+        modal(`<h2>ใช้กล้องไม่ได้</h2><p>${denied ? 'ไม่ได้รับอนุญาตให้ใช้กล้อง เปิดสิทธิ์กล้องในการตั้งค่าเบราว์เซอร์แล้วลองใหม่' : 'โหลดตัวจับท่าทางหรือเปิดกล้องไม่สำเร็จ อาจเพราะไม่มีอินเทอร์เน็ต หรือเปิดไฟล์จากเครื่องที่ไม่อนุญาตกล้อง'}</p>
+          <p style="opacity:.7;font-size:13px">${String((e && e.message) || e).slice(0, 140)}</p>
+          <div class="btns"><button id="ceBack">กลับ</button><button id="ceNo" class="pri">เล่นแบบไม่ใช้กล้อง</button></div>`);
+        $('ceBack').onclick = closeModal;
+        $('ceNo').onclick = () => { closeModal(); mode = 'nocam'; next(); };
+      }
+    };
+  }
+
+  // ===== แผนที่ด่าน =====
+  function unlocked(id) { return id === 1 || (save.stars[id - 1] || 0) > 0; }
+  function renderMap() {
+    $('modeTag').textContent = mode === 'cam' ? '📷 โหมดกล้อง' : '🙋 โหมดไม่ใช้กล้อง';
+    $('levels').innerHTML = LEVELS.map((L) => {
+      const st = save.stars[L.id] || 0, lock = !unlocked(L.id);
+      return `<button class="lv${lock ? ' lock' : ''}" data-lv="${L.id}" style="background:linear-gradient(160deg,${L.sky[0]}cc,${L.sky[1]}88)">
+        <span class="st">${lock ? '🔒' : '★'.repeat(st) + '<span style="opacity:.3">' + '★'.repeat(3 - st) + '</span>'}</span>
+        <div class="n">ด่าน ${L.id}</div><h3>${L.name}</h3><div class="t">${L.tag} · ${L.poses.length} ท่า</div>
+        <div class="e">${L.poses.map((p) => POSES[p].emoji).join('')}</div>
+        ${save.best[L.id] ? `<div class="t">สถิติ ${save.best[L.id].toLocaleString()} คะแนน</div>` : ''}</button>`;
+    }).join('');
+    $('mapNote').textContent = mode === 'cam'
+      ? 'ด่าน 1–2 กล้องดูช่วงบนก็พอ นั่งเก้าอี้เล่นได้ · ด่าน 3–4 ต้องยืนให้กล้องเห็นทั้งตัว'
+      : 'โหมดไม่ใช้กล้อง: ทำท่าตาม ค้างไว้จนครบเวลา แล้วกดยืนยันเอง (คะแนนต่อท่าน้อยกว่าโหมดกล้อง)';
+    $('levels').querySelectorAll('.lv').forEach((b) => (b.onclick = () => {
+      const id = +b.dataset.lv;
+      if (!unlocked(id)) return toast('ผ่านด่านก่อนหน้าให้ได้อย่างน้อย 1 ดาวก่อนนะ');
+      startLevel(id);
+    }));
+  }
+
+  // ===== สถานะในด่าน =====
+  const guideCv = $('guideCv'), gctx = guideCv.getContext('2d');
+  const skelCv = $('skelCv'), sctx = skelCv.getContext('2d');
+  let G = null; // ข้อมูลด่านที่กำลังเล่น
+  function startLevel(id) {
+    const L = LEVELS.find((l) => l.id === id);
+    G = { L, i: -1, score: 0, combo: 0, maxCombo: 0, done: 0, qualSum: 0, phase: 'idle', t: 0, paused: false, results: [] };
+    setSky(L.sky);
+    show('play');
+    $('play').classList.toggle('nocam', mode === 'nocam');
+    $('nocam').classList.toggle('on', mode === 'nocam');
+    $('video').style.display = mode === 'cam' ? '' : 'none';
+    $('lvName').textContent = `ด่าน ${L.id} · ${L.name}`;
+    $('hScore').textContent = '0'; setCombo();
+    resize();
+    sfx.bell();
+    ga('ruesi_level_start', { level: id, mode });
+    nextPose();
+  }
+  function poseNow() { return POSES[G.L.poses[G.i]]; }
+  function nextPose() {
+    G.i++;
+    if (G.i >= G.L.poses.length) return finishLevel();
+    const P = poseNow();
+    G.phase = 'intro'; G.t = 0;
+    G.hold = 0; G.holdNeed = P.hold + (G.L.holdBonus || 0); G.qual = 0; G.qualN = 0; G.limit = G.L.time; G.match = 0;
+    $('poseCount').textContent = `ท่า ${G.i + 1}/${G.L.poses.length}`;
+    $('poseName').textContent = P.emoji + ' ' + P.name;
+    $('poseArea').textContent = 'บริเวณ: ' + P.area;
+    $('poseHow').textContent = P.how;
+    $('skipBtn').style.display = 'none';
+    setHint(''); center('');
+    $('nocamDone').disabled = true;
+    const m = modal(`<h2>${P.emoji} ${P.name}</h2>
+      <div class="pcard" style="grid-template-columns:120px 1fr"><canvas id="introCv" width="240" height="280" style="width:120px;height:140px"></canvas>
+      <div><p><b>วิธีทำ:</b> ${P.how}</p><p style="color:var(--gold2)">บริเวณที่ได้ยืดเหยียด: ${P.area}</p></div></div>
+      <div class="box">💡 ${P.know}</div>
+      <div class="box warn">⚠️ ${P.caution}</div>
+      <div class="btns">${P.risky ? '<button id="inSkip">ข้ามท่านี้</button>' : ''}<button id="inGo" class="pri">พร้อม! เริ่มเลย</button></div>`);
+    RuesiArt.draw(m.querySelector('#introCv').getContext('2d'), P.guide, { x: 0, y: 0, w: 240, h: 280 }, 0);
+    m.querySelector('#inGo').onclick = () => { closeModal(); G.phase = 'count'; G.t = 0; G.lastCount = 4; };
+    const sk = m.querySelector('#inSkip'); if (sk) sk.onclick = () => { closeModal(); skipPose(); };
+  }
+  function skipPose() {
+    G.results.push({ id: G.L.poses[G.i], ok: false, skipped: true });
+    G.combo = 0; setCombo();
+    G.phase = 'between'; G.t = 0; center('<div class="msg">ข้ามท่า<small>ไม่ฝืนคือสิ่งที่ถูกต้อง 👍</small></div>');
+  }
+  function setCombo(pop) {
+    const el = $('hCombo');
+    el.textContent = G && G.combo > 1 ? `คอมโบ ×${G.combo}` : '';
+    if (pop) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+  }
+  let hintTxt = '';
+  function setHint(t) { if (t === hintTxt) return; hintTxt = t; $('hint').textContent = t; $('hint').classList.toggle('on', !!t); }
+  function center(html) { $('center').innerHTML = html; }
+  const mult = () => 1 + Math.min(G.combo, 8) * 0.25;
+
+  function poseSuccess() {
+    const P = poseNow();
+    const q = mode === 'cam' ? (G.qualN ? G.qual / G.qualN : 0.8) : 0.6;
+    const base = mode === 'cam' ? Math.round(600 + 400 * q) : 500;
+    const bonus = mode === 'cam' ? Math.round(Math.max(0, G.limit - G.t) * 10) : 0;
+    G.combo++; G.maxCombo = Math.max(G.maxCombo, G.combo);
+    const pts = Math.round((base + bonus) * mult());
+    G.score += pts; G.done++; G.qualSum += q;
+    G.results.push({ id: G.L.poses[G.i], ok: true, q });
+    const label = mode === 'nocam' ? 'ทำได้ดี!' : q >= 0.9 ? 'ดีเยี่ยม!' : q >= 0.8 ? 'ดีมาก!' : 'ผ่าน!';
+    (q >= 0.9 ? sfx.perfect : sfx.ok)();
+    center(`<div class="msg">${label}<small>+${pts.toLocaleString()} คะแนน${G.combo > 1 ? ` · คอมโบ ×${G.combo}` : ''}</small></div>`);
+    $('hScore').textContent = G.score.toLocaleString(); setCombo(true); setHint('');
+    G.phase = 'between'; G.t = 0; G.celebrate = 1;
+    ga('ruesi_pose_done', { pose: G.L.poses[G.i], mode, quality: Math.round(q * 100) });
+    void P;
+  }
+  function poseFail() {
+    G.results.push({ id: G.L.poses[G.i], ok: false });
+    G.combo = 0; setCombo(); sfx.miss();
+    center('<div class="msg">หมดเวลา<small>ไม่เป็นไร ค่อยๆ ทำ ไม่ฝืนนะ</small></div>');
+    setHint(''); G.phase = 'between'; G.t = 0;
+  }
+
+  function finishLevel() {
+    G.phase = 'result';
+    stopCameraSoon();
+    const L = G.L, n = L.poses.length;
+    const avg = G.done ? G.qualSum / G.done : 0;
+    let stars = 0;
+    if (G.done >= Math.ceil(n / 2)) stars = 1;
+    if (G.done === n) stars = 2;
+    if (G.done === n && (mode === 'nocam' || avg >= 0.85)) stars = 3;
+    const newBest = G.score > (save.best[L.id] || 0);
+    save.stars[L.id] = Math.max(save.stars[L.id] || 0, stars);
+    if (newBest) save.best[L.id] = G.score;
+    persist();
+    ga('ruesi_level_complete', { level: L.id, stars, score: G.score, mode });
+    sfx.bell();
+    const qz = QUIZ[Math.floor(Math.random() * QUIZ.length)];
+    const order = qz.a.map((a, i) => i).sort(() => Math.random() - 0.5);
+    const m = modal(`<h2>จบด่าน ${L.id} · ${L.name}</h2>
+      <div class="stars">${[1, 2, 3].map((k) => `<span class="${k <= stars ? '' : 'off'}">★</span>`).join('')}</div>
+      <div class="res"><div><b>${G.score.toLocaleString()}</b><small>คะแนน${newBest ? ' 🎉 สถิติใหม่' : ''}</small></div><div><b>${G.done}/${n}</b><small>ท่าที่ผ่าน</small></div><div><b>×${G.maxCombo}</b><small>คอมโบสูงสุด</small></div></div>
+      <div class="box quiz"><b>❓ คำถามท้ายด่าน (+300)</b><p style="margin:6px 0">${qz.q}</p>${order.map((i) => `<button data-i="${i}">${qz.a[i]}</button>`).join('')}</div>
+      <div class="btns"><button id="rsMap">แผนที่ด่าน</button><button id="rsAgain">เล่นอีกครั้ง</button>${LEVELS.find((l) => l.id === L.id + 1) && stars > 0 ? '<button id="rsNext" class="pri">ด่านถัดไป ›</button>' : ''}</div>`);
+    m.querySelectorAll('.quiz button').forEach((b) => (b.onclick = () => {
+      if (m.querySelector('.quiz .right')) return;
+      const ok = +b.dataset.i === qz.ok;
+      m.querySelector(`.quiz button[data-i="${qz.ok}"]`).classList.add('right');
+      if (!ok) b.classList.add('wrong');
+      if (ok) {
+        G.score += 300; sfx.ok();
+        if (G.score > (save.best[L.id] || 0)) { save.best[L.id] = G.score; persist(); }
+        m.querySelector('.res b').textContent = G.score.toLocaleString();
+      }
+    }));
+    m.querySelector('#rsMap').onclick = () => { closeModal(); leavePlay(); };
+    m.querySelector('#rsAgain').onclick = () => { closeModal(); resumeCam(() => startLevel(L.id)); };
+    const nx = m.querySelector('#rsNext'); if (nx) nx.onclick = () => { closeModal(); resumeCam(() => startLevel(L.id + 1)); };
+  }
+  // ปิดกล้องเมื่อจบด่าน (เปิดใหม่เมื่อเล่นต่อ)
+  function stopCameraSoon() { if (mode === 'cam' && !fakeLm) stopCamera(); }
+  function resumeCam(next) {
+    if (mode !== 'cam' || fakeLm || stream) return next();
+    startCamera().then(next).catch(() => { mode = 'nocam'; toast('เปิดกล้องไม่ได้ เปลี่ยนเป็นโหมดไม่ใช้กล้อง'); next(); });
+  }
+  function leavePlay() { stopCameraSoon(); G = null; setSky(['#2b2a6b', '#e2876a', '#ffd38a']); renderMap(); show('map'); }
+
+  function pauseMenu() {
+    if (!G || G.phase === 'result') return;
+    G.paused = true;
+    const m = modal(`<h2>พักสักครู่</h2><p>หายใจเข้าลึกๆ ช้าๆ ดื่มน้ำได้ตามสบาย</p>
+      <div class="btns"><button id="psQuit">ออกจากด่าน</button><button id="psSkip">ข้ามท่านี้</button><button id="psGo" class="pri">เล่นต่อ</button></div>`);
+    m.querySelector('#psGo').onclick = () => { closeModal(); G.paused = false; };
+    m.querySelector('#psSkip').onclick = () => { closeModal(); G.paused = false; if (G.phase === 'intro') return; skipPose(); };
+    m.querySelector('#psQuit').onclick = () => { closeModal(); leavePlay(); };
+  }
+
+  // ===== วาดโครงร่างผู้เล่นบนภาพกล้อง =====
+  const BONES = [[11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 24], [23, 25], [25, 27], [24, 26], [26, 28]];
+  function videoRect() { // ตำแหน่งภาพกล้องที่ object-fit:cover
+    const W = skelCv.width, H = skelCv.height, vw = video.videoWidth || 640, vh = video.videoHeight || 480;
+    const s = Math.max(W / vw, H / vh); return { s, ox: (W - vw * s) / 2, oy: (H - vh * s) / 2, vw, vh };
+  }
+  function drawSkeleton(lm, quality, t) {
+    const W = skelCv.width, H = skelCv.height;
+    sctx.clearRect(0, 0, W, H);
+    if (!lm) return;
+    const r = videoRect();
+    const pt = (i) => [W - (r.ox + lm[i].x * r.vw * r.s), r.oy + lm[i].y * r.vh * r.s]; // กลับด้านแบบกระจก
+    const col = quality >= 0.72 ? '120,240,170' : quality >= 0.45 ? '255,214,110' : '255,150,120';
+    const dpr = W / skelCv.clientWidth;
+    sctx.lineCap = 'round';
+    for (const pass of [0, 1]) {
+      sctx.strokeStyle = pass ? `rgba(${col},.95)` : `rgba(${col},.28)`;
+      sctx.lineWidth = (pass ? 5 : 16) * dpr;
+      sctx.beginPath();
+      for (const [a, b] of BONES) {
+        if (lm[a].visibility < 0.35 || lm[b].visibility < 0.35) continue;
+        const p = pt(a), q = pt(b); sctx.moveTo(p[0], p[1]); sctx.lineTo(q[0], q[1]);
+      }
+      sctx.stroke();
+    }
+    for (const i of [0, 11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28]) {
+      if (lm[i].visibility < 0.35) continue;
+      const p = pt(i), rr = (i === 0 ? 9 : i === 15 || i === 16 ? 8 : 5.5) * dpr * (1 + 0.15 * Math.sin(t * 6 + i));
+      sctx.fillStyle = '#fff8e0'; sctx.beginPath(); sctx.arc(p[0], p[1], rr, 0, 7); sctx.fill();
+      sctx.strokeStyle = `rgba(${col},1)`; sctx.lineWidth = 2.5 * dpr; sctx.stroke();
+    }
+  }
+
+  // ===== ลูปหลัก =====
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (const c of [guideCv, skelCv]) {
+      const w = Math.max(1, Math.round(c.clientWidth * dpr)), h = Math.max(1, Math.round(c.clientHeight * dpr));
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    }
+  }
+  window.addEventListener('resize', resize);
+  let last = performance.now(), clock = 0;
+  function frame(now) {
+    const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now; clock += dt;
+    try {
+      if (current === 'title') drawTitle(clock);
+      if (current === 'play' && G) update(dt);
+    } catch (e) { console.error(e); }
+    requestAnimationFrame(frame);
+  }
+  function update(dt) {
+    resize();
+    const P = G.i >= 0 && G.i < G.L.poses.length ? poseNow() : null;
+    // ภาพฤๅษี: ค่อยๆ เคลื่อนจากท่ายืนตรงเข้าสู่ท่า
+    if (P) {
+      const k = G.phase === 'intro' ? 0 : G.phase === 'count' ? Math.min(1, G.t / 1.6) : G.phase === 'between' ? Math.max(0, 1 - G.t / 1.2) : 1;
+      const e = (1 - Math.cos(k * Math.PI)) / 2;
+      gctx.clearRect(0, 0, guideCv.width, guideCv.height);
+      RuesiArt.draw(gctx, RuesiArt.mix(NEUTRAL, P.guide, e), { x: 0, y: 0, w: guideCv.width, h: guideCv.height }, clock, { sparkle: G.phase === 'between' && G.celebrate });
+    }
+    const lm = mode === 'cam' ? detect() : null;
+    if (mode === 'cam') drawSkeleton(lm, G.match, clock); else sctx.clearRect(0, 0, skelCv.width, skelCv.height);
+    if (G.paused || $('modal').classList.contains('on')) return;
+    G.t += dt;
+    const ring = $('hRing');
+    if (G.phase === 'count') {
+      const c = Math.ceil(3 - G.t);
+      if (c !== G.lastCount && c > 0) { G.lastCount = c; center(`<div class="big">${c}</div>`); sfx.tick(); }
+      if (G.t >= 3) { G.phase = 'match'; G.t = 0; center(''); sfx.go(); $('skipBtn').style.display = ''; }
+      ring.style.strokeDashoffset = 0; $('hTime').textContent = G.limit;
+    } else if (G.phase === 'match') {
+      const left = Math.max(0, G.limit - G.t);
+      $('hTime').textContent = Math.ceil(left);
+      ring.style.strokeDashoffset = 113.1 * (1 - left / G.limit);
+      ring.style.stroke = left < 5 ? '#ff8a7a' : '';
+      if (mode === 'cam') {
+        if (lm) {
+          const r = PoseCheck.evaluate(G.L.poses[G.i], lm, (video.videoWidth || 4) / (video.videoHeight || 3) * (fakeLm ? 0.75 : 1));
+          G.match = r.score;
+          if (r.ok) { G.hold += dt; G.qual += r.score; G.qualN++; } else G.hold = Math.max(0, G.hold - dt * 0.5);
+          G.hintT = (G.hintT || 0) - dt;
+          if (G.hintT <= 0) { G.hintT = 0.5; setHint(r.ok ? (G.hold > G.holdNeed * 0.6 ? 'ค้างไว้อีกนิด หายใจช้าๆ 🌿' : 'ใช่แล้ว! ค้างไว้') : r.hint); }
+        } else { G.match = 0; G.hold = Math.max(0, G.hold - dt * 0.5); setHint('ยังไม่เห็นตัวผู้เล่น ยืนให้อยู่กลางกล้อง'); }
+        $('matchTxt').textContent = 'ความตรงของท่า'; $('matchPct').textContent = Math.round(G.match * 100) + '%';
+        $('holdFill').style.width = Math.min(100, G.hold / G.holdNeed * 100) + '%';
+        if (G.hold >= G.holdNeed) poseSuccess();
+        else if (left <= 0) poseFail();
+      } else {
+        // โหมดไม่ใช้กล้อง: นับเวลาค้างท่า แล้วให้ผู้เล่นยืนยันเอง
+        G.hold = Math.min(G.holdNeed + 1, G.t);
+        const pct = Math.min(100, G.hold / (G.holdNeed + 1) * 100);
+        $('holdFill').style.width = pct + '%';
+        $('matchTxt').textContent = 'ค้างท่าไว้'; $('matchPct').textContent = pct >= 100 ? 'ครบแล้ว' : Math.ceil(G.holdNeed + 1 - G.hold) + ' วินาที';
+        $('breathTxt').textContent = (G.t % 8) < 4 ? 'หายใจเข้า' : 'หายใจออก';
+        $('nocamDone').disabled = pct < 100;
+        if (left <= 0) poseFail();
+      }
+    } else if (G.phase === 'between') {
+      if (G.t >= 2.2) { G.celebrate = 0; center(''); $('holdFill').style.width = '0%'; nextPose(); }
+    }
+  }
+
+  // ===== คลังท่าและความรู้ =====
+  function book(tab = 'poses') {
+    const tabs = `<div class="tabs"><button data-t="poses" class="${tab === 'poses' ? 'on' : ''}">ท่าในเกม</button><button data-t="about" class="${tab === 'about' ? 'on' : ''}">ฤๅษีดัดตน</button><button data-t="src" class="${tab === 'src' ? 'on' : ''}">ที่มาข้อมูล</button></div>`;
+    let body = '';
+    if (tab === 'poses') {
+      body = Object.entries(POSES).map(([id, P]) => `<div class="pcard"><canvas data-p="${id}" width="172" height="200"></canvas><div>
+        <h4>${P.emoji} ${P.name}</h4><p><b>บริเวณ:</b> ${P.area}</p><p>${P.how}</p><p>💡 ${P.know}</p><p class="cau">⚠️ ${P.caution}</p></div></div>`).join('');
+    } else if (tab === 'about') {
+      body = `<div class="box">ฤๅษีดัดตนเป็นกายบริหารแบบไทย ต้นฉบับมีท่าที่บันทึกไว้ที่วัดพระเชตุพนฯ (วัดโพธิ์) ราว 80 ท่า กรมการแพทย์แผนไทยและการแพทย์ทางเลือกคัดเลือกและปรับเป็นท่าพื้นฐาน เน้นการยืดเหยียด การทรงตัว การหายใจ และสติ</div>
+        <div class="box warn"><b>ข้อควรระวังทั่วไป</b><ul><li>ทำช้าๆ หายใจสม่ำเสมอ ห้ามฝืนเมื่อเจ็บ</li><li>มีโรคประจำตัวหรือปัญหากระดูกและข้อ ควรปรึกษาแพทย์ก่อน</li><li>เป็นการออกกำลังกาย ไม่ใช่การรักษาโรค</li></ul></div>
+        <p><b>ท่าพื้นฐาน 15 ท่า</b> (สีทอง = มีในเกม ท่านั่ง/นอน/นวดหน้าไม่ได้ใส่เพราะกล้องจับยาก)</p>
+        <div class="fifteen">${FIFTEEN.map(([n, i], k) => `<span class="${i ? 'in' : ''}">${k + 1}. ${n}</span>`).join('')}</div>
+        <p style="font-size:13px;opacity:.8">ท่าในเกมเป็นท่าที่ย่อและดัดแปลงให้กล้องจับได้ ควรศึกษาขั้นตอนเต็มจากคู่มือของกรมการแพทย์แผนไทยฯ</p>`;
+    } else {
+      body = `<p>เนื้อหาในเกมสรุปจากแหล่งต่อไปนี้เท่านั้น:</p>${SOURCES.map((s, i) => `<div class="box">${i + 1}. ${s.t}<br><a href="${s.u}" target="_blank" rel="noopener">${s.u}</a></div>`).join('')}
+        <p style="font-size:13px;opacity:.8">เนื้อหาเพื่อการเรียนรู้เบื้องต้น ยังไม่ได้ผ่านการตรวจทานโดยผู้เชี่ยวชาญ หากพบข้อคลาดเคลื่อนแจ้งผู้จัดทำได้</p>`;
+    }
+    const m = modal(`<h2>📜 คลังท่าและความรู้</h2>${tabs}${body}<div class="btns"><button id="bkClose" class="pri">ปิด</button></div>`);
+    m.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => book(b.dataset.t)));
+    m.querySelectorAll('canvas[data-p]').forEach((c) => RuesiArt.draw(c.getContext('2d'), POSES[c.dataset.p].guide, { x: 0, y: 0, w: c.width, h: c.height }, 0));
+    m.querySelector('#bkClose').onclick = closeModal;
+  }
+
+  // ===== ปุ่ม =====
+  $('playCam').onclick = () => safetyThen(() => privacyThen(() => { renderMap(); show('map'); }));
+  $('playNoCam').onclick = () => safetyThen(() => { mode = 'nocam'; renderMap(); show('map'); });
+  $('bookBtn').onclick = () => book();
+  const sndLabel = () => ($('sndBtn').textContent = save.sound ? '🔊 เสียง: เปิด' : '🔇 เสียง: ปิด');
+  sndLabel();
+  $('sndBtn').onclick = () => { save.sound = !save.sound; persist(); sndLabel(); };
+  document.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => { if (b.dataset.go === 'title') stopCameraSoon(); show(b.dataset.go); }));
+  $('pauseBtn').onclick = pauseMenu;
+  $('skipBtn').onclick = () => { if (G && G.phase === 'match') skipPose(); };
+  $('nocamDone').onclick = () => { if (G && G.phase === 'match') poseSuccess(); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden && G && G.phase !== 'result' && !$('modal').classList.contains('on')) pauseMenu(); });
+  requestAnimationFrame(frame);
+
+  // ===== สำหรับทดสอบอัตโนมัติ =====
+  window.RS = {
+    feed(lm) { fakeLm = lm; mode = 'cam'; }, // ป้อนจุดร่างกายจำลองแทนกล้อง
+    guide: (id) => guideToLandmarks(id === 'neutral' ? NEUTRAL : POSES[id].guide),
+    start: (id) => startLevel(id), state: () => G && { phase: G.phase, i: G.i, score: G.score, combo: G.combo, hold: G.hold, match: G.match },
+    setMode: (m) => (mode = m), mapView: () => { renderMap(); show('map'); }, book, loadModel: () => loadModel(() => {}), save: () => save,
+  };
+})();
+</script>
+</body>
+</html>
