@@ -203,3 +203,12 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
 .certl{display:block;margin-top:10px;font-size:15px;color:var(--pur)}
 .certl input{width:100%;box-sizing:border-box;margin-top:4px;padding:10px 14px;border:2px solid #d8c9f0;border-radius:12px;font:500 17px Mitr,Sarabun,sans-serif;color:var(--ink);background:#fff}
 #mapCert:disabled{opacity:.45;cursor:not-allowed}
+
+.hchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
+.hchip{border:2px solid #e3d6f2;background:#fff;border-radius:14px;padding:8px 4px;display:grid;justify-items:center;gap:2px;font:500 13px Mitr,sans-serif;color:var(--pur);cursor:pointer;min-height:84px}
+.hchip svg{width:38px;height:38px}
+.hchip.on{border-color:var(--gold);background:#fff4d6;box-shadow:0 0 0 2px #f6d27a}
+.hchip.no{opacity:.45;cursor:default}
+.brewres{margin-top:12px;border-radius:12px;padding:12px 14px;line-height:1.55}
+.brewres.ok{background:#e4f6df}.brewres.bad{background:#fde6e6}.brewres.hint{background:#fff4d6}
+.pcase{background:#f4eefc;border-radius:14px;padding:12px 14px;margin-top:10px}
