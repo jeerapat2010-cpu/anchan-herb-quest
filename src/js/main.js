@@ -18,10 +18,10 @@ const NODES=[{type:'lesson',i:0},{type:'ch',i:0},{type:'lesson',i:1},{type:'ch',
 const DIFF={easy:{name:'ง่าย',foeN:.7,spd:.85,time:1.3,boss:.7,hp:1,wrong:5,spit:0},normal:{name:'ปกติ',foeN:1,spd:1,time:1,boss:1,hp:0,wrong:8,spit:0},hard:{name:'ยาก',foeN:1.4,spd:1.18,time:.82,boss:1.35,hp:0,wrong:12,spit:.35,wrongHeart:true}};
 let diff=(()=>{try{return localStorage.getItem('anchan-diff')}catch(e){}})();if(!DIFF[diff])diff='normal';
 const DF=()=>DIFF[diff];
-let SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[],hc:{},tro:[],troNew:[]};
+let SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[],hc:{},tro:[],troNew:[],brew:[]};
 try{const s=JSON.parse(localStorage.getItem('anchan-save-v2')||'null');if(s)SAVE=Object.assign(SAVE,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('anchan-save-v2',JSON.stringify(SAVE))}catch(e){}};
-SAVE.st=SAVE.st||[];SAVE.pages=SAVE.pages||[];SAVE.hc=SAVE.hc||{};SAVE.tro=SAVE.tro||[];SAVE.troNew=SAVE.troNew||[];(SAVE.seen||[]).forEach(k=>{if(!SAVE.hc[k])SAVE.hc[k]=1});NODES.forEach((n,i)=>{if(n.type==='ch'&&i<SAVE.prog&&!SAVE.pages.includes(CH[n.i].id))SAVE.pages.push(CH[n.i].id)});
+SAVE.st=SAVE.st||[];SAVE.pages=SAVE.pages||[];SAVE.hc=SAVE.hc||{};SAVE.tro=SAVE.tro||[];SAVE.brew=SAVE.brew||[];SAVE.troNew=SAVE.troNew||[];(SAVE.seen||[]).forEach(k=>{if(!SAVE.hc[k])SAVE.hc[k]=1});NODES.forEach((n,i)=>{if(n.type==='ch'&&i<SAVE.prog&&!SAVE.pages.includes(CH[n.i].id))SAVE.pages.push(CH[n.i].id)});
 const seen=new Set(SAVE.seen);
 const R=46,TIME=120;
 const isTouch=matchMedia('(pointer:coarse)').matches;
@@ -425,7 +425,7 @@ $('#skElem').addEventListener('pointerdown',e=>{e.preventDefault();elemReq=true}
 $('#elemPill').addEventListener('pointerdown',e=>{e.preventDefault();elemReq=true});
 
 /* ---------- ui helpers ---------- */
-const OVS=['#title','#credits','#mapov','#lesson','#intro','#card','#potion','#book','#end','#story','#weapon','#trophy','#cert'];
+const OVS=['#title','#credits','#mapov','#lesson','#intro','#card','#potion','#book','#end','#story','#weapon','#trophy','#cert','#brew'];
 const showOv=id=>{OVS.forEach(s=>$(s).classList.toggle('hide',s!==id))};
 const hideAll=()=>OVS.forEach(s=>$(s).classList.add('hide'));
 let toastT;function toast(t,bad){const e=$('#toast');e.textContent=t;e.classList.toggle('bad',!!bad);e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,bad?3200:2400)}
@@ -506,7 +506,7 @@ $('#mapStory').onclick=()=>{sfx.ui();const ks=['prologue',...CH.flatMap(c=>[c.id
 $('#mapTitle').onclick=()=>{state='title';titleReady=true;showOv('#title');setMusic('title')};
 $('#mapBook').onclick=()=>openBook();
 $('#mapWeapon').onclick=()=>{sfx.ui();showWeapon(null)};
-$('#mapReset').onclick=()=>{const b=$('#mapReset');if(b.dataset.c){SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[],hc:{},tro:[],troNew:[]};seen.clear();save();b.dataset.c='';b.textContent='ล้างความคืบหน้าแล้วเริ่มใหม่';openMap()}else{b.dataset.c='1';b.textContent='แตะอีกครั้งเพื่อยืนยันการล้างข้อมูล'}};
+$('#mapReset').onclick=()=>{const b=$('#mapReset');if(b.dataset.c){SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[],hc:{},tro:[],troNew:[],brew:[]};seen.clear();save();b.dataset.c='';b.textContent='ล้างความคืบหน้าแล้วเริ่มใหม่';openMap()}else{b.dataset.c='1';b.textContent='แตะอีกครั้งเพื่อยืนยันการล้างข้อมูล'}};
 
 /* ---------- ใบประกาศนียบัตร ---------- */
 const certDone=()=>SAVE.prog>=NODES.length-NODES.filter(n=>n.type==='soon').length;
@@ -534,6 +534,42 @@ $('#certName').oninput=()=>{try{localStorage.setItem('anchan-name',$('#certName'
 $('#certSave').onclick=()=>{drawCert();const a=document.createElement('a');a.download='ใบประกาศนียบัตร-อัญชันนักปรุงยา.png';a.href=$('#certCv').toDataURL('image/png');a.click();gaEvent('certificate_save')};
 $('#certClose').onclick=()=>openMap();
 $('#mapCert').onclick=()=>{if(certDone())openCert()};
+
+/* ---------- ห้องปรุงยา: ผสมสมุนไพรเองตามอาการ ---------- */
+const BREW=[
+ {id:'throat',who:'พี่เมฆ',sym:'เจ็บคอ ไอเล็กน้อย มีไข้ต่ำๆ มา 1 วัน ผู้ใหญ่สุขภาพดี',req:['fa'],min:1,allow:['fa','khing'],ok:'ฟ้าทะลายโจรช่วยบรรเทาเจ็บคอและอาการหวัด ขิงช่วยให้คอโล่งอุ่นสบายขึ้น ถ้าไม่ดีขึ้นใน 3 วันต้องพบแพทย์'},
+ {id:'bloat',who:'ป้าแก้ว',sym:'กินอิ่มเกินไป ท้องอืด แน่นจุกเสียด',req:['kamin','khing','takrai'],min:1,allow:['kamin','khing','takrai'],ok:'ขมิ้นชัน ขิง ตะไคร้ เป็นสมุนไพรขับลม ช่วยบรรเทาท้องอืดท้องเฟ้อ'},
+ {id:'ache',who:'ลุงคำ',sym:'ปวดเมื่อยน่องและหลังจากการแบกของ (ใช้ภายนอก)',req:['plai'],min:1,allow:['plai'],ok:'ไพลใช้ภายนอก ทาหรือนวดบรรเทาปวดเมื่อย ห้ามทาแผลเปิดและรอบดวงตา'},
+ {id:'burn',who:'พี่นิด',sym:'น้ำร้อนลวกหลังมือเล็กน้อย แดงและแสบ ล้างน้ำเย็นแล้ว ยังไม่พอง',req:['aloe'],min:1,allow:['aloe','buabok'],ok:'วุ้นว่านหางจระเข้ใช้ทาแผลไหม้เล็กน้อย บัวบกช่วยสมานผิว'},
+ {id:'scrape',who:'น้องดาว',sym:'ลื่นล้ม แขนถลอก ล้างแผลสะอาดแล้ว',req:['buabok'],min:1,allow:['buabok','aloe'],ok:'บัวบกช่วยสมานแผลถลอก ล้างแผลให้สะอาดก่อนเสมอ'},
+ {id:'nausea',who:'น้าสมใจ',sym:'เมารถ คลื่นไส้เล็กน้อย ก่อนออกเดินทาง',req:['khing'],min:1,allow:['khing','takrai'],ok:'ขิงช่วยบรรเทาคลื่นไส้เมารถเมาเรือ'},
+ {id:'constip',who:'ลุงชม',sym:'ท้องผูก 3 วัน ผู้ใหญ่ ไม่ได้ตั้งครรภ์ ไม่มีอาการปวดท้อง',req:['senna'],min:1,allow:['senna'],ok:'มะขามแขกเป็นยาระบาย ใช้ชั่วคราวเท่านั้น ควรกินผักผลไม้และดื่มน้ำร่วมด้วย'},
+ {id:'preg',who:'คุณแม่ใหม่ (ตั้งครรภ์ 5 เดือน)',sym:'เจ็บคอและไอเล็กน้อย',refer:true,bad:{fa:'ฟ้าทะลายโจรห้ามใช้ในหญิงตั้งครรภ์',senna:'มะขามแขกห้ามใช้ในหญิงตั้งครรภ์'},ok:'ถูกต้อง! หญิงตั้งครรภ์ไม่ควรใช้ยาสมุนไพรเองโดยไม่ปรึกษา ส่งพบแพทย์หรือเภสัชกรปลอดภัยที่สุด'},
+ {id:'blood',who:'ปู่สุข (กินยาละลายลิ่มเลือด)',sym:'ท้องอืดเล็กน้อย',refer:true,bad:{kamin:'ขมิ้นชันอาจเสริมฤทธิ์ยาต้านการแข็งตัวของเลือด',khing:'ขิงอาจเสริมฤทธิ์ยาต้านการแข็งตัวของเลือด',fa:'ฟ้าทะลายโจรต้องระวังในผู้ที่ใช้ยาต้านการแข็งตัวของเลือด'},ok:'ถูกต้อง! ผู้ที่กินยาละลายลิ่มเลือดควรปรึกษาแพทย์หรือเภสัชกรก่อนใช้สมุนไพรทุกชนิด'}];
+function brewOpen(){sfx.ui();gaEvent('brew_open');
+ const body=$('#brewBody'),HN=k=>HERBS[k].name;
+ const avail=BREW.filter(c=>c.refer||c.req.some(k=>seen.has(k)));
+ const todo=avail.filter(c=>!SAVE.brew.includes(c.id));
+ const pick=(todo.length?todo:avail)[Math.floor(Math.random()*(todo.length||avail.length))];
+ if(!pick){body.innerHTML=`<h2>ห้องปรุงยา</h2><p style="margin-top:8px">ยังไม่มีสมุนไพรในสมุด ไปเก็บสมุนไพรในการผจญภัยก่อนนะ แล้วกลับมาปรุงยาที่นี่</p><div class="row"><button class="btn alt" id="bClose">กลับแผนที่</button></div>`;$('#bClose').onclick=openMap;showOv('#brew');return}
+ const c=pick,sel=new Set();
+ const render=res=>{body.innerHTML=`<p class="kick">ห้องปรุงยา · ปรุงสำเร็จแล้ว ${SAVE.brew.length}/${BREW.length} เคส</p><h2>ผู้ป่วย: ${c.who}</h2><div class="pcase">อาการ: ${c.sym}</div>
+  <h3>เลือกสมุนไพรที่จะผสม (เลือกได้หลายชนิด)</h3><div class="hchips">${HK.map(k=>seen.has(k)?`<button class="hchip ${sel.has(k)?'on':''}" data-k="${k}">${HERB_ART[k]}<span>${HN(k)}</span></button>`:`<div class="hchip no"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="#cfc2e0"/></svg><span>ยังไม่พบ</span></div>`).join('')}</div>
+  ${res?`<div class="brewres ${res.t}">${res.m}</div>`:''}
+  <div class="row"><button class="btn" id="bMix">ปรุงยา</button><button class="btn alt" id="bRef">ส่งพบแพทย์/เภสัชกร</button></div>
+  <div class="row"><button class="btn ghost" id="bNext">เคสอื่น</button><button class="btn ghost" id="bClose">กลับแผนที่</button></div><p class="note">เกมจำลองเพื่อการเรียนรู้ ไม่ใช่คำแนะนำทางการแพทย์</p>`;
+  body.querySelector('.hchips').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;sfx.ui();const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);render(null)};
+  $('#bClose').onclick=openMap;$('#bNext').onclick=brewOpen;
+  const win=m=>{if(!SAVE.brew.includes(c.id)){SAVE.brew.push(c.id);save()}sfx.win();checkTrophy();gaEvent('brew_ok',{c:c.id});render({t:'ok',m:'✅ '+m})};
+  $('#bRef').onclick=()=>{if(c.refer)win(c.ok);else{sfx.wrong();render({t:'hint',m:'อาการนี้เป็นเรื่องเล็กน้อยที่ดูแลเองได้ ลองปรุงยาด้วยสมุนไพรที่เหมาะสมดูนะ (ถ้าอาการหนักหรือไม่ดีขึ้นต้องพบแพทย์จริงเสมอ)'})}};
+  $('#bMix').onclick=()=>{const s=[...sel];if(!s.length){render({t:'hint',m:'เลือกสมุนไพรอย่างน้อย 1 ชนิดก่อนนะ'});return}
+   const bad=c.refer?s:s.filter(k=>!c.allow.includes(k));
+   if(c.refer){sfx.wrong();render({t:'bad',m:'⚠️ ผู้ป่วยรายนี้ไม่ควรได้ยาสมุนไพรที่ผสมเอง: '+s.map(k=>c.bad[k]||`${HN(k)} ไม่ควรใช้โดยไม่ปรึกษาแพทย์`).join(' · ')+' ลองใหม่โดยกดส่งพบแพทย์/เภสัชกร'});return}
+   if(bad.length){sfx.wrong();render({t:'bad',m:'⚠️ '+bad.map(k=>`${HN(k)}ไม่เหมาะกับอาการนี้ (${HERBS[k].short})`).join(' · ')+' ลองเลือกใหม่ดูนะ'});return}
+   const got=c.req.filter(k=>sel.has(k)).length;
+   if(got>=c.min)win(c.ok);else{sfx.wrong();render({t:'hint',m:'ยังไม่ตรงกับอาการ ลองนึกถึงสรรพคุณในสมุดสมุนไพรดูนะ'})}}};
+ render(null);showOv('#brew')}
+$('#mapBrew').onclick=brewOpen;
 let curNode=0;
 function completeNode(){SAVE.prog=Math.max(SAVE.prog,curNode+1);save()}
 
@@ -601,6 +637,7 @@ const starsOf=k=>!seen.has(k)?0:hcount(k)>=MASTER?3:hcount(k)>=3?2:1;
 const whereFound=k=>CH.filter(c=>c.levels.some(q=>(q.need&&q.need[k])||q.heal===k)).map(c=>c.name);
 const cupSvg=(c1,c2)=>`<svg viewBox="0 0 80 80"><path d="M22 12h36v14c0 12-8 22-18 22S22 38 22 26z" fill="${c1}" stroke="${c2}" stroke-width="2.5"/><path d="M22 18H12c0 10 6 16 12 16M58 18h10c0 10-6 16-12 16" fill="none" stroke="${c2}" stroke-width="3.5"/><path d="M36 48h8v10h-8z" fill="${c2}"/><rect x="24" y="58" width="32" height="10" rx="3" fill="${c1}" stroke="${c2}" stroke-width="2.5"/><path d="M40 18l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#fff8d8"/></svg>`;
 const TROPHY={all:{name:'นักสำรวจแห่งหมู่เกาะ',desc:`ค้นพบสมุนไพรครบทั้ง ${HK.length} ชนิด สมุดภาพของอัญชันสมบูรณ์แล้ว!`,c:['#f0c27a','#9a5a1a'],ok:()=>HK.every(k=>seen.has(k))},
+ brew:{name:'เภสัชกรน้อยฝีมือเยี่ยม',desc:'ปรุงยาผสมเองสำเร็จครบทุกเคสในห้องปรุงยา และรู้ว่าเมื่อไรควรส่งต่อให้แพทย์',c:['#c9a8ff','#5b3fa8'],ok:()=>typeof BREW!=='undefined'&&BREW.every(c=>SAVE.brew.includes(c.id))},
  master:{name:'ปรมาจารย์สมุนไพร',desc:`เก็บสมุนไพรทุกชนิดอย่างน้อยชนิดละ ${MASTER} ครั้ง ได้สามดาวครบทุกหน้า`,c:['#ffe27a','#b8730f'],ok:()=>HK.every(k=>hcount(k)>=MASTER)}};
 function collectHerb(k){SAVE.hc[k]=hcount(k)+1;save();if(hcount(k)===MASTER)toast(`${HERBS[k].name} ได้สามดาวในสมุดภาพแล้ว!`);checkTrophy()}
 function checkTrophy(){Object.entries(TROPHY).forEach(([id,t])=>{if(!SAVE.tro.includes(id)&&t.ok()){SAVE.tro.push(id);SAVE.troNew.push(id);save();gaEvent('trophy',{trophy:id});sfx.win();toast(`🏆 ได้รับถ้วยรางวัล ${t.name}!`);if(state==='play')burst(P.position.clone().setY(2),'#ffe27a',80,8)}})}
@@ -628,7 +665,17 @@ function showPotion(){const q=Q();gaEvent(q.boss?'boss_defeated':'level_complete
  $('#pRecH').style.display=q.boss?'none':'';
  $('#pRec').innerHTML=q.boss?'':Object.keys(q.need).map(k=>{const h=HERBS[k];return `<div class="ing"><svg viewBox="0 0 80 80">${leafIcon(h.col)}</svg><div><b>${h.name}</b><p>${h.use}</p><p class="wn">ข้อควรระวัง: ${h.warn}</p></div></div>`}).join('');
  $('#pTip').textContent=(q.boss?'ความรู้คู่ชัยชนะ: ':'เคล็ดลับนักปรุงยา: ')+q.tip;$('#pGo').textContent=li<C().levels.length-1?'ไปด่านต่อไป':'สรุปผลบทนี้';showOv('#potion');setTimeout(()=>$('#pGo').focus(),50)}
-$('#pGo').onclick=()=>{if(li<C().levels.length-1){li++;showIntro()}else end(true)};
+$('#pGo').onclick=()=>{if(li<C().levels.length-1){li++;showIntro()}else if(Q().quiz)bossQuiz();else end(true)};
+/* ควิซหลังบอส: 3 ข้อ ตอบถูกตั้งแต่ครั้งแรกได้โบนัสคะแนนข้อละ 50 */
+function bossQuiz(){const qz=Q().quiz.map(x=>{const idx=x.o.map((_,i)=>i).sort(()=>Math.random()-.5);return{q:x.q,why:x.why,o:idx.map(i=>x.o[i]),a:idx.indexOf(x.a)}});
+ let qi=0,first=0,missed=false;const body=$('#lessonBody');
+ const ask=()=>{const z=qz[qi];missed=false;body.dataset.lock='';body.innerHTML=`<p class="kick">ควิซหลังศึกบอส · ข้อ ${qi+1} จาก ${qz.length}</p><h2>${z.q}</h2><div class="opts">${z.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div id="lWhy"></div>`;
+  body.querySelector('.opts').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||body.dataset.lock)return;
+   if(+b.dataset.k===z.a){b.classList.add('right');sfx.ok();body.dataset.lock=1;if(!missed)first++;$('#lWhy').innerHTML=`<p class="why">ถูกต้อง! ${z.why}</p><div class="row"><button class="btn" id="lNext">${qi<qz.length-1?'ข้อต่อไป':'ดูผลควิซ'}</button></div>`;$('#lNext').onclick=()=>{qi++;qi<qz.length?ask():done()}}
+   else{b.classList.add('wrong');missed=true;sfx.wrong();$('#lWhy').innerHTML=`<p class="why">ยังไม่ถูก ลองอีกครั้งนะ</p>`}}};
+ const done=()=>{const bonus=first*50;score+=bonus;gaEvent('boss_quiz',{chapter:C().id,first});sfx.win();
+  body.dataset.lock='';body.innerHTML=`<p class="kick">ผลควิซหลังศึกบอส</p><h2>ตอบถูกตั้งแต่ครั้งแรก ${first} จาก ${qz.length} ข้อ</h2><p style="margin-top:8px">${first===qz.length?'เยี่ยมมาก! ความรู้แน่นปึ้ก':'ไม่เป็นไร ทบทวนจากสมุดสมุนไพรได้เสมอ'}</p><p class="note">โบนัสคะแนน +${bonus}</p><div class="row"><button class="btn" id="lDone">สรุปผลบทนี้</button></div>`;$('#lDone').onclick=()=>end(true)};
+ ask();showOv('#lesson')}
 const starSvg=on=>`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="${on?'#e8a317':'#e3d6ec'}"/></svg>`;
 function end(win){gaEvent(win?'chapter_complete':'level_fail',{chapter:C().id,level:li+1,score,difficulty:diff});state='end';document.body.classList.remove('playing');hudShow(false);clearShots();
  if(win){completeNode();SAVE.best[C().id]=Math.max(SAVE.best[C().id]||0,score);if(!SAVE.pages.includes(C().id))SAVE.pages.push(C().id);save();
