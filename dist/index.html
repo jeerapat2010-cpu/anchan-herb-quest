@@ -280,7 +280,7 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
       <button class="mbtn" id="mQual">ภาพ: สูง</button>
     </div>
   </div>
-  <div class="copy">ริเริ่มโดย ภก.จีรภัทร · สสจ.สมุทรปราการ<br><span class="ver">เวอร์ชัน 4.5 · อัปเดต 21 ธ.ค. 2569 10:00 น.</span></div>
+  <div class="copy">ริเริ่มโดย ภก.จีรภัทร · สสจ.สมุทรปราการ<br><span class="ver">เวอร์ชัน 4.6 · อัปเดต 24 ธ.ค. 2569 10:00 น.</span></div>
 </div>
 
 <div class="ov hide" id="credits"><button class="ib" id="credX" aria-label="ปิดเครดิต"><svg viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -294,7 +294,7 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
     <h3>ตัวละคร</h3><p>อัญชัน นักปรุงยาฝึกหัด</p><p>ครูหมอยาบัวคำ · ครูหมอนวดสายใจ · เภสัชกรแก้วตา</p><p>ตาหมอผาหมอก · หมอยาดาวเรือง</p><p>ราชันโรคา และเหล่าอสูรโรคร้าย</p><p>และชาวหมู่เกาะสมุนไพรทุกคน</p>
     <h3>เทคโนโลยี</h3><p>Three.js · Web Audio</p>
     <h3>ข้อควรทราบ</h3><p style="max-width:30em;margin:0 auto">ความรู้ในเกมเป็นข้อมูลเบื้องต้นเพื่อการเรียนรู้<br>ก่อนใช้สมุนไพรควรปรึกษาแพทย์ เภสัชกร หรือแพทย์แผนไทย</p>
-    <h3>เวอร์ชัน</h3><p>เวอร์ชัน 4.5 · อัปเดต 21 ธ.ค. 2569 10:00 น.</p>
+    <h3>เวอร์ชัน</h3><p>เวอร์ชัน 4.6 · อัปเดต 24 ธ.ค. 2569 10:00 น.</p>
     <h3 style="margin-top:60px">ขอบคุณที่ร่วมผจญภัย</h3>
   </div>
 </div>
@@ -302,7 +302,7 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
 <div class="ov hide" id="mapov"><div class="sheet mapsheet">
   <p class="kick" id="mapKick">บันทึกการเดินทาง</p><h2>แผนที่หมู่เกาะสมุนไพร</h2>
   <div class="nodes" id="nodes"></div>
-  <div class="row"><button class="btn ghost" id="mapBook">สมุดภาพสมุนไพร</button><button class="btn ghost" id="mapWeapon">อาวุธวิเศษ</button><button class="btn ghost" id="mapStory">ชมเรื่องราวล่าสุด</button><button class="btn ghost" id="mapTitle">หน้าปก</button><button class="btn ghost" id="mapBrew">ห้องปรุงยา</button><button class="btn ghost" id="mapCert">ใบประกาศนียบัตร</button></div>
+  <div class="row"><button class="btn ghost" id="mapBook">สมุดภาพสมุนไพร</button><button class="btn ghost" id="mapWeapon">อาวุธวิเศษ</button><button class="btn ghost" id="mapStory">ชมเรื่องราวล่าสุด</button><button class="btn ghost" id="mapTitle">หน้าปก</button><button class="btn ghost" id="mapBrew">ห้องปรุงยา</button><button class="btn ghost" id="mapSkills">ภารกิจ &amp; สกิล</button><button class="btn ghost" id="mapCert">ใบประกาศนียบัตร</button></div>
   <div style="text-align:center"><button class="lnk" id="mapReset">ล้างความคืบหน้าแล้วเริ่มใหม่</button></div>
 </div></div>
 
@@ -362,6 +362,8 @@ h1,h2,h3,.hud,button,.kick,.qp{font-family:Mitr,Sarabun,sans-serif}
   <p class="kick">ได้รับถ้วยรางวัล</p><div class="trobig" id="troIcon"></div><h2 id="troName"></h2><p id="troDesc"></p>
   <div class="row"><button class="btn" id="troGo">เยี่ยมไปเลย!</button></div>
 </div></div>
+
+<div class="ov hide" id="skills"><div class="sheet" id="skillsBody"></div></div>
 
 <div class="ov hide" id="brew"><div class="sheet" id="brewBody"></div></div>
 
@@ -477,10 +479,10 @@ const NODES=[{type:'lesson',i:0},{type:'ch',i:0},{type:'lesson',i:1},{type:'ch',
 const DIFF={easy:{name:'ง่าย',foeN:.7,spd:.85,time:1.3,boss:.7,hp:1,wrong:5,spit:0},normal:{name:'ปกติ',foeN:1,spd:1,time:1,boss:1,hp:0,wrong:8,spit:0},hard:{name:'ยาก',foeN:1.4,spd:1.18,time:.82,boss:1.35,hp:0,wrong:12,spit:.35,wrongHeart:true}};
 let diff=(()=>{try{return localStorage.getItem('anchan-diff')}catch(e){}})();if(!DIFF[diff])diff='normal';
 const DF=()=>DIFF[diff];
-let SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[],hc:{},tro:[],troNew:[],brew:[]};
+let SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[],hc:{},tro:[],troNew:[],brew:[],sk:{},dq:null,dqPts:0};
 try{const s=JSON.parse(localStorage.getItem('anchan-save-v2')||'null');if(s)SAVE=Object.assign(SAVE,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('anchan-save-v2',JSON.stringify(SAVE))}catch(e){}};
-SAVE.st=SAVE.st||[];SAVE.pages=SAVE.pages||[];SAVE.hc=SAVE.hc||{};SAVE.tro=SAVE.tro||[];SAVE.brew=SAVE.brew||[];SAVE.troNew=SAVE.troNew||[];(SAVE.seen||[]).forEach(k=>{if(!SAVE.hc[k])SAVE.hc[k]=1});NODES.forEach((n,i)=>{if(n.type==='ch'&&i<SAVE.prog&&!SAVE.pages.includes(CH[n.i].id))SAVE.pages.push(CH[n.i].id)});
+SAVE.st=SAVE.st||[];SAVE.pages=SAVE.pages||[];SAVE.hc=SAVE.hc||{};SAVE.tro=SAVE.tro||[];SAVE.brew=SAVE.brew||[];SAVE.sk=SAVE.sk||{};SAVE.dqPts=SAVE.dqPts||0;SAVE.troNew=SAVE.troNew||[];(SAVE.seen||[]).forEach(k=>{if(!SAVE.hc[k])SAVE.hc[k]=1});NODES.forEach((n,i)=>{if(n.type==='ch'&&i<SAVE.prog&&!SAVE.pages.includes(CH[n.i].id))SAVE.pages.push(CH[n.i].id)});
 const seen=new Set(SAVE.seen);
 const R=46,TIME=120;
 const isTouch=matchMedia('(pointer:coarse)').matches;
@@ -884,7 +886,7 @@ $('#skElem').addEventListener('pointerdown',e=>{e.preventDefault();elemReq=true}
 $('#elemPill').addEventListener('pointerdown',e=>{e.preventDefault();elemReq=true});
 
 /* ---------- ui helpers ---------- */
-const OVS=['#title','#credits','#mapov','#lesson','#intro','#card','#potion','#book','#end','#story','#weapon','#trophy','#cert','#brew'];
+const OVS=['#title','#credits','#mapov','#lesson','#intro','#card','#potion','#book','#end','#story','#weapon','#trophy','#cert','#brew','#skills'];
 const showOv=id=>{OVS.forEach(s=>$(s).classList.toggle('hide',s!==id))};
 const hideAll=()=>OVS.forEach(s=>$(s).classList.add('hide'));
 let toastT;function toast(t,bad){const e=$('#toast');e.textContent=t;e.classList.toggle('bad',!!bad);e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,bad?3200:2400)}
@@ -958,6 +960,7 @@ function openMap(){state='map';document.body.classList.remove('playing');hudShow
   const st=n.type==='soon'?'เร็วๆ นี้':done?'สำเร็จแล้ว':now?'ไปต่อเลย':'ล็อกอยู่';
   return `<button class="node ${done?'done':''} ${now&&n.type!=='soon'?'now':''} ${lock?'lock':''}" data-n="${i}" ${lock?'disabled':''}>${nodeIcon(n.type,c)}<span><b>${t}</b><small>${d}</small></span><span class="st">${st}</span></button>`}).join('');
  $('#mapKick').textContent=`บันทึกการเดินทาง · คัมภีร์ใบลาน ${SAVE.pages.length}/6 หน้า · ความยาก${DF().name}`;
+ {const ms=$('#mapSkills');ms.textContent=dqReady()?'ภารกิจ & สกิล (!)':'ภารกิจ & สกิล'}
  {const mc=$('#mapCert');mc.disabled=!certDone();mc.title=certDone()?'':'เล่นจบทุกบทก่อนจึงจะรับใบประกาศได้'}
  showOv('#mapov');checkTrophy();if(SAVE.troNew.length)setTimeout(()=>showTrophy(openMap),300)}
 $('#nodes').onclick=e=>{const b=e.target.closest('[data-n]');if(!b||b.disabled)return;sfx.ui();const n=NODES[+b.dataset.n];curNode=+b.dataset.n;if(n.type==='lesson')startLesson(n.i);else if(n.type==='ch')startChapter(n.i)};
@@ -965,7 +968,7 @@ $('#mapStory').onclick=()=>{sfx.ui();const ks=['prologue',...CH.flatMap(c=>[c.id
 $('#mapTitle').onclick=()=>{state='title';titleReady=true;showOv('#title');setMusic('title')};
 $('#mapBook').onclick=()=>openBook();
 $('#mapWeapon').onclick=()=>{sfx.ui();showWeapon(null)};
-$('#mapReset').onclick=()=>{const b=$('#mapReset');if(b.dataset.c){SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[],hc:{},tro:[],troNew:[],brew:[]};seen.clear();save();b.dataset.c='';b.textContent='ล้างความคืบหน้าแล้วเริ่มใหม่';openMap()}else{b.dataset.c='1';b.textContent='แตะอีกครั้งเพื่อยืนยันการล้างข้อมูล'}};
+$('#mapReset').onclick=()=>{const b=$('#mapReset');if(b.dataset.c){SAVE={prog:0,skills:[],seen:[],best:{},st:[],pages:[],hc:{},tro:[],troNew:[],brew:[],sk:{},dq:null,dqPts:0};seen.clear();save();b.dataset.c='';b.textContent='ล้างความคืบหน้าแล้วเริ่มใหม่';openMap()}else{b.dataset.c='1';b.textContent='แตะอีกครั้งเพื่อยืนยันการล้างข้อมูล'}};
 
 /* ---------- ใบประกาศนียบัตร ---------- */
 const certDone=()=>SAVE.prog>=NODES.length-NODES.filter(n=>n.type==='soon').length;
@@ -1019,7 +1022,7 @@ function brewOpen(){sfx.ui();gaEvent('brew_open');
   <div class="row"><button class="btn ghost" id="bNext">เคสอื่น</button><button class="btn ghost" id="bClose">กลับแผนที่</button></div><p class="note">เกมจำลองเพื่อการเรียนรู้ ไม่ใช่คำแนะนำทางการแพทย์</p>`;
   body.querySelector('.hchips').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;sfx.ui();const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);render(null)};
   $('#bClose').onclick=openMap;$('#bNext').onclick=brewOpen;
-  const win=m=>{if(!SAVE.brew.includes(c.id)){SAVE.brew.push(c.id);save()}sfx.win();checkTrophy();gaEvent('brew_ok',{c:c.id});render({t:'ok',m:'✅ '+m})};
+  const win=m=>{dqAdd('brew');if(!SAVE.brew.includes(c.id)){SAVE.brew.push(c.id);save()}sfx.win();checkTrophy();gaEvent('brew_ok',{c:c.id});render({t:'ok',m:'✅ '+m})};
   $('#bRef').onclick=()=>{if(c.refer)win(c.ok);else{sfx.wrong();render({t:'hint',m:'อาการนี้เป็นเรื่องเล็กน้อยที่ดูแลเองได้ ลองปรุงยาด้วยสมุนไพรที่เหมาะสมดูนะ (ถ้าอาการหนักหรือไม่ดีขึ้นต้องพบแพทย์จริงเสมอ)'})}};
   $('#bMix').onclick=()=>{const s=[...sel];if(!s.length){render({t:'hint',m:'เลือกสมุนไพรอย่างน้อย 1 ชนิดก่อนนะ'});return}
    const bad=c.refer?s:s.filter(k=>!c.allow.includes(k));
@@ -1029,6 +1032,38 @@ function brewOpen(){sfx.ui();gaEvent('brew_open');
    if(got>=c.min)win(c.ok);else{sfx.wrong();render({t:'hint',m:'ยังไม่ตรงกับอาการ ลองนึกถึงสรรพคุณในสมุดสมุนไพรดูนะ'})}}};
  render(null);showOv('#brew')}
 $('#mapBrew').onclick=brewOpen;
+
+/* ---------- ภารกิจรายวัน + ต้นไม้สกิล ---------- */
+const SKN={power:{name:'พลังไม้เท้า',desc:'ดาเมจโจมตีเพิ่มขึ้นระดับละ 15%',cost:[1,2,3]},
+ mana:{name:'ถังพลังสมุนไพร',desc:'แถบพลังฟื้นเร็วขึ้นระดับละ 25%',cost:[1,2,3]},
+ haste:{name:'ว่องไวดุจสายลม',desc:'ลูกยายิงเร็วขึ้นระดับละ 10%',cost:[1,2]},
+ guard:{name:'ม่านใบบัวหนา',desc:'ม่านใบบัวอยู่นานขึ้นระดับละ 1 วินาที',cost:[1,2]},
+ heart:{name:'ใจกล้า',desc:'เริ่มทุกด่านพร้อมหัวใจเพิ่ม 1 ดวง',cost:[3]}};
+const skLv=k=>(SAVE.sk&&SAVE.sk[k])||0;
+const starTotal=()=>HK.reduce((a,k)=>a+starsOf(k),0);
+const spentPts=()=>Object.entries(SKN).reduce((a,[k,s])=>a+s.cost.slice(0,skLv(k)).reduce((x,y)=>x+y,0),0);
+const earnedPts=()=>SAVE.pages.length*2+Math.floor(starTotal()/2)+Math.floor(SAVE.brew.length/3)+(SAVE.dqPts||0);
+const freePts=()=>earnedPts()-spentPts();
+const DQT={herb:{t:'เก็บสมุนไพรในด่าน',n:[5,8,12]},kill:{t:'กำจัดภูตโรคร้าย',n:[8,12,18]},level:{t:'ผ่านด่านให้สำเร็จ',n:[1,2,3]},brew:{t:'ปรุงยาสำเร็จในห้องปรุงยา',n:[1,2,2]},quiz:{t:'ตอบควิซหลังบอสให้จบ',n:[1,1,1]}};
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function dqEnsure(){const k=todayKey();if(SAVE.dq&&SAVE.dq.d===k)return SAVE.dq;
+ let h=0;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;const ks=Object.keys(DQT),pick=[];while(pick.length<3){const t=ks[h%ks.length];h=(h*1103515245+12345)>>>0;if(!pick.includes(t))pick.push(t)}
+ SAVE.dq={d:k,m:pick.map((t,i)=>({t,n:DQT[t].n[(h>>>(i*3))%3],p:0,c:0}))};save();return SAVE.dq}
+function dqAdd(t,n=1){const q=dqEnsure();let ch=false;q.m.forEach(m=>{if(m.t===t&&m.p<m.n){m.p=Math.min(m.n,m.p+n);ch=true;if(m.p>=m.n)toast('ภารกิจรายวันสำเร็จ! ไปรับรางวัลที่แผนที่ได้เลย')}});if(ch)save()}
+const dqReady=()=>dqEnsure().m.filter(m=>m.p>=m.n&&!m.c).length;
+function skillsOpen(){sfx.ui();gaEvent('skills_open');const body=$('#skillsBody'),q=dqEnsure();
+ const render=()=>{const free=freePts();
+  body.innerHTML=`<p class="kick">ภารกิจรายวัน · ต้นไม้สกิล</p><h2>แต้มสกิลคงเหลือ ${free} <small style="font-size:15px">(สะสมทั้งหมด ${earnedPts()})</small></h2>
+  <p class="note">แต้มได้จากการผ่านบท สะสมดาวในสมุดภาพสมุนไพร ปรุงยาในห้องปรุงยา และภารกิจรายวัน</p>
+  <h3>ภารกิจวันนี้ (รีเซ็ตทุกเที่ยงคืน)</h3>${q.m.map((m,i)=>`<div class="pcase dq"><b>${DQT[m.t].t}</b> ${m.p}/${m.n}<div class="bar"><i style="width:${m.p/m.n*100}%"></i></div>${m.c?'<small>รับรางวัลแล้ว ✓</small>':m.p>=m.n?`<button class="btn" data-claim="${i}">รับ +1 แต้มสกิล</button>`:''}</div>`).join('')}
+  <h3>ต้นไม้สกิล</h3>${Object.entries(SKN).map(([k,s])=>{const lv=skLv(k),mx=s.cost.length,nx=s.cost[lv];return `<div class="pcase"><b>${s.name}</b> ระดับ ${lv}/${mx}<br><small>${s.desc}</small>${nx!==undefined?`<div><button class="btn ${free>=nx?'':'ghost'}" data-up="${k}" ${free>=nx?'':'disabled'}>อัปเกรด (${nx} แต้ม)</button></div>`:'<div><small>สูงสุดแล้ว ✓</small></div>'}</div>`}).join('')}
+  <div class="row"><button class="btn alt" id="skClose">กลับแผนที่</button></div>`;
+  body.onclick=e=>{const c=e.target.closest('[data-claim]'),u=e.target.closest('[data-up]');
+   if(c){const m=q.m[+c.dataset.claim];if(m&&m.p>=m.n&&!m.c){m.c=1;SAVE.dqPts=(SAVE.dqPts||0)+1;if(q.m.every(x=>x.c))SAVE.dqPts++,toast('ครบทั้ง 3 ภารกิจ! โบนัสอีก +1 แต้ม');save();sfx.win();gaEvent('daily_claim',{t:m.t});render()}}
+   else if(u){const k=u.dataset.up,s=SKN[k],nx=s.cost[skLv(k)];if(nx!==undefined&&freePts()>=nx){SAVE.sk[k]=skLv(k)+1;save();sfx.ok();gaEvent('skill_up',{k,lv:SAVE.sk[k]});render()}}};
+  $('#skClose').onclick=openMap};
+ render();showOv('#skills')}
+$('#mapSkills').onclick=skillsOpen;
 let curNode=0;
 function completeNode(){SAVE.prog=Math.max(SAVE.prog,curNode+1);save()}
 
@@ -1067,7 +1102,7 @@ $('#iGo').onclick=()=>{if(!SAVE.wp){SAVE.wp=1;save();showWeapon(()=>$('#iGo').on
 function clearShots(){shots.forEach(s=>scene.remove(s.m));shots.length=0;drops.forEach(s=>scene.remove(s.m));drops.length=0;waves.forEach(w=>scene.remove(w.m));waves.length=0;quakes.forEach(w=>scene.remove(w.m));quakes.length=0}
 function setupLevel(){const q=Q();clearPicks();clearFoes();clearShots();if(boss){scene.remove(boss.g);boss=null}
  have={};HK.forEach(k=>have[k]=0);ready=false;potBeam.visible=false;jumpReq=shotReq=pressReq=guardReq=elemReq=false;shield.visible=false;mana=Math.max(mana,35);comboN=0;comboT=0;$('#combo').style.opacity=0;if(!elemOK(elem))elem='none';setElem(elem,true);
- maxHearts=(q.boss?5:3)+DF().hp;hearts=maxHearts;tLeft=Math.round((q.boss?180:(C().time||TIME))*DF().time);inv=0;vy=0;combo=0;cdShot=0;cdPress=0;cdGuard=0;guardT=0;healT=0;P.position.set(0,0,8);P.rotation.y=0;vel.set(0,0,0);kb.set(0,0,0);camYaw=0;camPitch=.5;
+ maxHearts=(q.boss?5:3)+DF().hp+skLv('heart');hearts=maxHearts;tLeft=Math.round((q.boss?180:(C().time||TIME))*DF().time);inv=0;vy=0;combo=0;cdShot=0;cdPress=0;cdGuard=0;guardT=0;healT=0;P.position.set(0,0,8);P.rotation.y=0;vel.set(0,0,0);kb.set(0,0,0);camYaw=0;camPitch=.5;
  if(q.boss){for(let i=0;i<3;i++){const [x,z]=freeSpot(2.4,12);spawnPick(q.heal||'fa',x,z)}boss=makeBoss(q);boss.g.position.set(0,0,-24);P.position.set(0,0,20);$('#bossName').textContent=q.foe[0];$('#boss').style.display='block';updBoss()}
  else{const list=[];HK.forEach(k=>{const n=q.need[k]?q.need[k]+1:q.riddle?2:1;for(let i=0;i<n;i++)list.push(k)});
   if(!q.riddle&&Object.keys(q.need).length===1)HK.filter(k=>!q.need[k]).sort(()=>Math.random()-.5).slice(0,3).forEach(k=>list.push(k));
@@ -1118,7 +1153,7 @@ $('#bookBtn').onclick=()=>{if(state==='play')openBook('play')};
 $('#bookClose').onclick=()=>{if(bookFrom==='play'){hideAll();state='play'}else if(bookFrom==='end')showOv('#end');else openMap()};
 function markSeen(k){if(!seen.has(k)){seen.add(k);SAVE.seen=[...seen];save();return true}return false}
 
-function showPotion(){const q=Q();gaEvent(q.boss?'boss_defeated':'level_complete',{chapter:C().id,level:li+1,score});state='potion';document.body.classList.remove('playing');hudShow(false);setMusic('calm');
+function showPotion(){const q=Q();dqAdd('level');gaEvent(q.boss?'boss_defeated':'level_complete',{chapter:C().id,level:li+1,score});state='potion';document.body.classList.remove('playing');hudShow(false);setMusic('calm');
  $('#pIcon').innerHTML=q.boss?swordIcon:bottleIcon(q.pc);$('#pNo').textContent=q.boss?'ชนะบอสแล้ว':`ปรุงสำเร็จ ด่าน ${ch+1}-${li+1}`;$('#pT').textContent=q.potion;
  $('#pFor').textContent=q.boss?q.win:`${q.who} อาการดีขึ้นแล้ว ขอบคุณอัญชันมาก`;
  $('#pRecH').style.display=q.boss?'none':'';
@@ -1132,7 +1167,7 @@ function bossQuiz(){const qz=Q().quiz.map(x=>{const idx=x.o.map((_,i)=>i).sort((
   body.querySelector('.opts').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||body.dataset.lock)return;
    if(+b.dataset.k===z.a){b.classList.add('right');sfx.ok();body.dataset.lock=1;if(!missed)first++;$('#lWhy').innerHTML=`<p class="why">ถูกต้อง! ${z.why}</p><div class="row"><button class="btn" id="lNext">${qi<qz.length-1?'ข้อต่อไป':'ดูผลควิซ'}</button></div>`;$('#lNext').onclick=()=>{qi++;qi<qz.length?ask():done()}}
    else{b.classList.add('wrong');missed=true;sfx.wrong();$('#lWhy').innerHTML=`<p class="why">ยังไม่ถูก ลองอีกครั้งนะ</p>`}}};
- const done=()=>{const bonus=first*50;score+=bonus;gaEvent('boss_quiz',{chapter:C().id,first});sfx.win();
+ const done=()=>{dqAdd('quiz');const bonus=first*50;score+=bonus;gaEvent('boss_quiz',{chapter:C().id,first});sfx.win();
   body.dataset.lock='';body.innerHTML=`<p class="kick">ผลควิซหลังศึกบอส</p><h2>ตอบถูกตั้งแต่ครั้งแรก ${first} จาก ${qz.length} ข้อ</h2><p style="margin-top:8px">${first===qz.length?'เยี่ยมมาก! ความรู้แน่นปึ้ก':'ไม่เป็นไร ทบทวนจากสมุดสมุนไพรได้เสมอ'}</p><p class="note">โบนัสคะแนน +${bonus}</p><div class="row"><button class="btn" id="lDone">สรุปผลบทนี้</button></div>`;$('#lDone').onclick=()=>end(true)};
  ask();showOv('#lesson')}
 const starSvg=on=>`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="${on?'#e8a317':'#e3d6ec'}"/></svg>`;
@@ -1176,23 +1211,23 @@ function attack(){const t=nearestTarget();const e=ELEM[elem],useE=elem!=='none'&
  const base=t?t.g.position.clone().setY(t.boss?2.6:.9).sub(P.position.clone().setY(P.position.y+1.3)).normalize():new THREE.Vector3(Math.sin(P.rotation.y),0,Math.cos(P.rotation.y));if(t)P.rotation.y=Math.atan2(base.x,base.z);
  const angs=ek==='takrai'?[-.28,0,.28]:[0];
  angs.forEach(a=>{const v=base.clone().applyAxisAngle(new THREE.Vector3(0,1,0),a),m=fx(shotGeo,shotMats[ek],ELEM[ek].col,ek==='none'?1.6:2.3);m.position.set(P.position.x,P.position.y+1.3,P.position.z);if(ek!=='none')m.scale.setScalar(1.3);shots.push({m,v:v.multiplyScalar(24),life:1.1,ek,hitSet:new Set()})});
- sfx.shot();if(ek!=='none')tone(ek==='khing'?180:ek==='aloe'?1400:ek==='takrai'?700:500,.25,ek==='khing'?'sawtooth':'sine',.05,0,ek==='aloe'?2200:undefined);RIG.arms[1].rotation.x=-1.6;return SKILLS.shot.cd}
+ sfx.shot();if(ek!=='none')tone(ek==='khing'?180:ek==='aloe'?1400:ek==='takrai'?700:500,.25,ek==='khing'?'sawtooth':'sine',.05,0,ek==='aloe'?2200:undefined);RIG.arms[1].rotation.x=-1.6;return SKILLS.shot.cd*(1-.1*skLv('haste'))}
 const ECOL={khing:'#ff8a3c',aloe:'#8fe6ff'};
 function applyElem(f,ek){if(!f.alive)return;if(ek==='khing'){f.burn=3;f.burnT=.6}else if(ek==='aloe'){f.slow=3.5}}
 function statusTick(f,dt){if(f.burn>0){f.burn-=dt;f.burnT-=dt;if(Math.random()<dt*12)burst(f.g.position.clone().setY(1.2*f.sz),'#ff9a3c',2,2);if(f.burnT<=0){f.burnT=.6;hurtFoe(f,f.boss?1:.7,null,null,true)}}
  if(f.slow>0){f.slow-=dt;f.mat.emissive.set(f.flash>0?'#ffffff':'#1a4a5a');if(f.slow<=0)f.mat.emissive.setScalar(0)}
  if(f.bar){const r=Math.max(0,f.hp/f.max);f.bar.visible=f.bg.visible=r<1&&f.alive;f.bar.scale.x=Math.max(.001,1.6*r);f.bar.center.x=.5/(r||1)*1;f.bar.material.color.set(r>.5?'#7be07a':r>.25?'#ffcf3a':'#ff5d6c')}}
-function hurtFoe(f,dmg,from,ek,dot){if(!f.alive)return;if(ek==='fa'&&!f.boss)dmg*=1.5;f.hp-=dmg;f.flash=.15;if(!dot){sfx.hit();addCombo();if(ek&&ek!=='none')applyElem(f,ek)}
+function hurtFoe(f,dmg,from,ek,dot){if(!f.alive)return;if(!dot)dmg*=1+.15*skLv('power');if(ek==='fa'&&!f.boss)dmg*=1.5;f.hp-=dmg;f.flash=.15;if(!dot){sfx.hit();addCombo();if(ek&&ek!=='none')applyElem(f,ek)}
  pop(f.g.position.clone().setY(2.2*f.sz+.3),(dot?'':'-')+Math.round(dmg*10)/10,dot?'#ffb070':ek&&ek!=='none'?ELEM[ek].col:'#ffffff');if(from){const d=f.g.position.clone().sub(from).setY(0).normalize();if(!f.boss)f.g.position.addScaledVector(d,1.2)}
  if(f.boss)updBoss();
- if(f.hp<=0){f.alive=false;scene.remove(f.g);kills++;addMana(12);score+=f.boss?1000:40;sfx.pop();burst(f.g.position.clone().setY(1*f.sz),f.boss?'#e8ffa0':'#ffffff',f.boss?120:26,f.boss?10:5);pop(f.g.position.clone().setY(2*f.sz),f.boss?'+1000 พิชิตจอมมาร!':'+40','#fff3b0');
+ if(f.hp<=0){f.alive=false;scene.remove(f.g);kills++;dqAdd('kill');addMana(12);score+=f.boss?1000:40;sfx.pop();burst(f.g.position.clone().setY(1*f.sz),f.boss?'#e8ffa0':'#ffffff',f.boss?120:26,f.boss?10:5);pop(f.g.position.clone().setY(2*f.sz),f.boss?'+1000 พิชิตจอมมาร!':'+40','#fff3b0');
   if(f.boss){boss=null;$('#boss').style.display='none';foes.forEach(o=>{if(o.alive){o.alive=false;scene.remove(o.g);burst(o.g.position.clone().setY(1),'#fff',12)}});state='brew';brewT=2.2;sfx.win()}}}
 function doPress(){const ring=new THREE.Mesh(new THREE.RingGeometry(.8,1.3,48),new THREE.MeshBasicMaterial(Object.assign({color:'#ffb347',opacity:.9,side:THREE.DoubleSide},ADD)));ring.rotation.x=-Math.PI/2;ring.position.set(P.position.x,.2,P.position.z);scene.add(ring);waves.push({m:ring,t:0});
  burst(P.position.clone().setY(.8),'#ffcf6b',40,7);sfx.press();shake=.25;
  foes.forEach(f=>{if(f.alive&&f.g.position.distanceTo(P.position)<6){hurtFoe(f,3,P.position);if(f.alive)f.stun=1.5}});
  if(boss&&boss.g.position.distanceTo(P.position)<8.5)hurtFoe(boss,4,P.position);
  drops.forEach(d=>{if(d.m.position.distanceTo(P.position)<6)d.life=0})}
-function doGuard(){guardT=4;shield.visible=true;sfx.guard();burst(P.position.clone().setY(1.2),'#9fe8f0',36,5);if(hearts<maxHearts){hearts++;pop(P.position.clone().setY(2.6),'+1 พลังใจ','#ffb3d0')}else pop(P.position.clone().setY(2.6),'ม่านใบบัว!','#bff4ff')}
+function doGuard(){guardT=4+skLv('guard');shield.visible=true;sfx.guard();burst(P.position.clone().setY(1.2),'#9fe8f0',36,5);if(hearts<maxHearts){hearts++;pop(P.position.clone().setY(2.6),'+1 พลังใจ','#ffb3d0')}else pop(P.position.clone().setY(2.6),'ม่านใบบัว!','#bff4ff')}
 function hurtPlayer(from){if(guardT>0){if(inv<=0){inv=.5;sfx.hit();pop(P.position.clone().setY(2.4),'ป้องกันได้!','#bff4ff')}return}if(inv>0)return;hearts--;inv=1.6;sfx.hurt();shake=.35;const d=P.position.clone().sub(from).setY(0);const l=d.length()||1;kb.set(d.x/l*16,0,d.z/l*16);vy=6;if(hearts<=0)end(false);else toast('โอ๊ย! ระวังหน่อยอัญชัน',true)}
 
 /* ---------- loop ---------- */
@@ -1259,7 +1294,7 @@ function tick(){requestAnimationFrame(tick);let dt=Math.min(clock.getDelta(),.05
   $('#skShot .cd').style.setProperty('--p',Math.min(1,cdShot/SKILLS.shot.cd)*100+'%');$('#skPress .cd').style.setProperty('--p',cdPress/SKILLS.press.cd*100+'%');$('#skGuard .cd').style.setProperty('--p',cdGuard/SKILLS.guard.cd*100+'%');
   if(guardReq&&hasGuard&&cdGuard<=0){doGuard();cdGuard=SKILLS.guard.cd}guardReq=false;
   if(shotReq&&cdShot<=0)cdShot=attack();shotReq=false;if(elemReq){cycleElem()}elemReq=false;
-  if(mana<100){mana=Math.min(100,mana+dt*2.5);if(Math.random()<dt*4)updElem()}
+  if(mana<100){mana=Math.min(100,mana+dt*2.5*(1+.25*skLv('mana')));if(Math.random()<dt*4)updElem()}
   if(comboT>0){comboT-=dt;if(comboT<=0){$('#combo').style.opacity=0;comboN=0}}
   if(pressReq&&hasPress&&cdPress<=0){doPress();cdPress=SKILLS.press.cd}pressReq=false;
   let ix=0,iz=0;if(keys.KeyW||keys.ArrowUp)iz-=1;if(keys.KeyS||keys.ArrowDown)iz+=1;if(keys.KeyA||keys.ArrowLeft)ix-=1;if(keys.KeyD||keys.ArrowRight)ix+=1;
@@ -1287,7 +1322,7 @@ function tick(){requestAnimationFrame(tick);let dt=Math.min(clock.getDelta(),.05
   const q=Q();let near=null,nd=1e9;
   for(let i=picks.length-1;i>=0;i--){const p=picks[i],d=Math.hypot(p.gp.position.x-P.position.x,p.gp.position.z-P.position.z);if(d<nd){nd=d;near=p}
    if(d<2){const h=HERBS[p.k],first=markSeen(p.k),pos=p.gp.position.clone().setY(1.5);removePick(p);picks.splice(i,1);if(near===p){near=null;nd=1e9}
-    if(q.boss||q.need[p.k])collectHerb(p.k);
+    if(q.boss||q.need[p.k]){collectHerb(p.k);dqAdd('herb')}
     if(q.boss){addMana(12);if(hearts<maxHearts){hearts++;pop(pos,'+1 พลังใจ','#ffb3d0')}else{score+=50;pop(pos,'+50','#fff')}sfx.herb();burst(pos,h.col,30);toast(q.healMsg||'ฟื้นพลังใจ!');healT=diff==='hard'?13:9}
     else if(q.need[p.k]){const n=q.need[p.k];if(have[p.k]<n){have[p.k]++;score+=100;addMana(15);sfx.herb();burst(pos,h.col,36);pop(pos,`+100 ${h.name}`,'#fff2b0');toast(`${h.name}: ${h.short}`+(first?' (เพิ่มในสมุดแล้ว)':''))}
      else{score+=20;sfx.dew(2);pop(pos,'+20 สำรองไว้','#fff')}
